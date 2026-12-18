@@ -13,8 +13,10 @@ function link(label,href,cls='link'){
  const a=el('a',cls,label);a.href=href;return a;
 }
 const web=!document.body.dataset.offline;
-const short={element:'元素',valence:'化合价',redox:'氧化还原',rate:'平衡',ion:'电离',conservation:'守恒',titration:'滴定',ksp:'溶度积',application:'沉淀应用',electrode:'电极',transfer:'迁移',challenge:'综合'};
+const short={element:'元素',valence:'化合价',redox:'半反应',bridge:'单线桥',strength:'比强弱',balance:'配平',writing:'半反应',rate:'平衡',ion:'电离',conservation:'守恒',titration:'滴定',ksp:'溶度积',application:'沉淀应用',electrode:'电极',transfer:'迁移',challenge:'综合'};
 const desc={
+ writing:'从锌铜原电池开始，在空白处写出两条半反应。',bridge:'用单线桥找出电子的去向，数清哪些原子变了价。',
+ strength:'比较两种氧化剂或还原剂，推断反应的先后顺序。',balance:'先把电子数配平，再检查原子与电荷守恒。',
  element:'前 40 号元素，英译中和中译英各 5 个。英文全名不计大小写。',
  valence:'从整体电荷出发，留意过氧化物和单质。',redox:'配平电子，再核对原子数和电荷。',
  rate:'区分速率、平衡和转化率，练习把条件换成数量关系。',ion:'追踪弱电解质和离子的去向，判断溶液的酸碱性。',
@@ -43,7 +45,7 @@ function history(){
   box.append(el('h3','','最近的课堂进度'));
   for(const x of state.history.slice(0,7))box.append(el('p','',x.day+'　'+L[x.current]+' · 完成 '+x.count+'/5 题'));
  }
- const old=['element','valence',...P.previous(state)].filter(t=>t!==P.nextTopic(state.current,state.next)&&state.memory[t]);
+ const old=['element','valence',...(state.recall?['writing']:[]),...P.previous(state)].filter(t=>t!==P.nextTopic(state.current,state.next)&&state.memory[t]);
  old.sort((a,b)=>state.memory[a].due.localeCompare(state.memory[b].due));
  if(old.length){
   box.append(el('h3','','旧课复习日历'));
@@ -66,11 +68,12 @@ function record(status){
 function option(title,value){
  const o=el('option','',title);o.value=value;return o;
 }
-for(const t of P.sequence)$('now').append(option(L[t],t));
+const caption=t=>P.chapter[t]?P.chapter[t]+'　'+L[t]:L[t];
+for(const t of P.sequence)$('now').append(option(caption(t),t));
 function settings(){
  const t=$('now').value,next=$('upcoming'),auto=P.nextTopic(t,'auto');
  next.replaceChildren(option('按顺序 · '+(L[auto]||'本节拓展'),'auto'));
- for(const j of P.sequence)if(j!==t)next.append(option(L[j],j));
+ for(const j of P.sequence)if(j!==t)next.append(option(caption(j),j));
  next.append(option('还没定 · 本节拓展','none'));
  next.value=t===state.current?state.next:'auto';
  $('scope').replaceChildren();
@@ -83,7 +86,7 @@ function settings(){
 function showSettings(open){
  $('settings').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));
  $('coverage').open=false;
- if(open){$('now').value=state.current;settings()}
+ if(open){$('now').value=state.current;$('recall').checked=state.recall;settings()}
 }
 $('now').onchange=settings;
 $('toggle').onclick=()=>showSettings($('settings').hidden);
@@ -92,7 +95,7 @@ $('apply').onclick=()=>{
  const scope=Array.from($('scope').querySelectorAll('input')).filter(x=>x.checked).map(x=>x.value);
  const defaultTopics=P.sequence.slice(0,P.sequence.indexOf(t));
  if(scope.join(',')===defaultTopics.join(','))delete state.scopes[t];else state.scopes[t]=scope;
- state.current=t;state.next=$('upcoming').value;
+ state.current=t;state.next=$('upcoming').value;state.recall=$('recall').checked;
  save();route();
 };
 function start(k,session){
@@ -105,7 +108,16 @@ function start(k,session){
 function today(){
  const set=P.plan(state),next=L[set.next];
  $('current').textContent=L[set.current];
- $('date').textContent=human(set.day)+'　今天学到 · 约 20–25 分钟';
+ $('date').textContent=human(set.day)+'　'+(P.chapter[set.current]||'今日进度')+' · 约 20 分钟';
+ const course=$('course');course.replaceChildren();
+ course.hidden=!P.chapter[set.current]&&set.current!=='application';
+ if(!course.hidden)for(const t of Object.keys(P.chapter)){
+  const b=button(short[t],'',()=>{
+   if(t===state.current)return;
+   state.current=t;state.next='auto';save();route();
+  });
+  b.setAttribute('aria-label','切换到'+caption(t));b.setAttribute('aria-pressed',String(t===set.current));course.append(b);
+ }
  $('subtitle').replaceChildren(el('span','','复习 2 题 · 巩固 2 题 · '),el('span','',(next?'预习 1 题（'+next+'）':'本节拓展 1 题')));
  start(P.dailyKey(state),set);history();
 }
@@ -126,7 +138,7 @@ function topics(){
   $('hub').append(row);
  }
  const menu=el('div','menu');$('hub').append(menu);
- for(const t of ['element','valence',...P.sequence,'transfer']){
+ for(const t of ['element','valence','writing',...P.sequence,'transfer']){
   const n=t==='element'?10:t==='valence'?5:3;
   tile(menu,n+' 题',L[t],desc[t],'练一组',()=>{
    const q=P.draw(t,n,P.dateKey()+'-'+t+'-'+(++state.round));
@@ -137,7 +149,11 @@ function topics(){
 function challenge(){
  intro('综合挑战','先做基础题，再改一个条件。两题都能看推导，留意哪一步需要重算。');
  const menu=el('div','menu');$('hub').append(menu);
- for(const pair of globalThis.ChemPairs){
+ for(const pair of [...globalThis.ChemPairs,
+  {id:'peroxide',title:'过氧化氢会换边吗？',subtitle:'先遇到 Fe²⁺，再遇到 ClO₃⁻。写出半反应，检查电子的去向。',questions:globalThis.ChemRecall.samples.slice(1,3)},
+  {id:'copper',title:'锌、铜和银',subtitle:'先写锌铜原电池，再把铜丝放进硝酸银溶液。铜的角色变了吗？',questions:['cell','silver'].map(globalThis.ChemRecall.byId)}
+ ]){
+
   const k='pair-'+pair.id,prev=state.sets[k];
   tile(menu,'原题 + 变式',pair.title,pair.subtitle,prev?(done(prev)?'回看这一组':'接着做'):'开始挑战',()=>{
    start(k,prev||P.session(pair.title,pair.questions,P.dateKey()));
@@ -194,12 +210,29 @@ function path(){
   bar.append(b);
  });
 }
+function keypad(field,input,f){
+ const pad=el('div','formula-keys');
+ function put(token){
+  const v=input.value,a=input.selectionStart??v.length,b=input.selectionEnd??a;
+  const from=token===''&&a===b?Math.max(0,a-1):a;
+  const next=v.slice(0,from)+token+v.slice(b);
+  if(next.length>input.maxLength)return;
+  input.value=next;input.setSelectionRange?.(from+token.length,from+token.length);input.oninput();
+ }
+ for(const key of [...[...f.tokens].sort(),'e⁻','+','→','2','3','4','5','8','⌫']){
+  const b=button(key,'',()=>put(key==='⌫'?'':key));
+  b.setAttribute('aria-label',key==='⌫'?'退格':'输入 '+key);
+  b.onmousedown=e=>e.preventDefault();pad.append(b);
+ }
+ const helper=el('details','keys');helper.append(el('summary','','打开化学键盘'),pad);
+ field.append(helper);
+}
 function answerField(form,f,i,r){
  const field=el('fieldset','field'+(i===r.miss&&!r.status?' bad':''));
  const label=(r.values.length>1?(i+1)+'．':'')+f.label;
  const chosen=value=>{
   r.values[i]=value;
-  if(r.miss===i){r.miss=-1;field.className='field';$('feedback').hidden=true}
+  if(r.miss===i){r.miss=-1;field.className='field'+(f.mode==='equation'?' formula':'');$('feedback').hidden=true}
   save();
  };
  if(f.options){
@@ -217,13 +250,17 @@ function answerField(form,f,i,r){
   input.type='text';input.id='field'+i;text.htmlFor=input.id;
   input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','off');
   input.value=r.values[i];input.disabled=!!r.status;input.maxLength=90;
-  input.placeholder=f.mode==='number'?'填写数值':'填写名称';
+  input.placeholder=f.mode==='equation'?'输入半反应式':f.mode==='number'?'填写数值':'填写名称';
   input.oninput=()=>chosen(input.value);
   box.append(input);
   if(f.unit){
    const unit=el('span','',f.unit);unit.id='unit'+i;input.setAttribute('aria-describedby',unit.id);box.append(unit);
   }
   field.append(text,box);
+  if(f.mode==='equation'){
+   field.className+=' formula';
+   if(!r.status)keypad(field,input,f);
+  }
  }
  form.append(field);return field;
 }
@@ -275,6 +312,14 @@ function explanation(box,q,r){
  const block=el('section','explain'),list=el('ol');
  block.append(el('h3','',q.preview?'参考解答':notes[r.status]+' · 解题步骤'));
  const answer=q.fields.map(f=>f.label+'　'+f.answer+(f.unit?' '+f.unit:'')).join('\n');
+ if(q.flow){
+  const [from,to,n]=q.flow;
+  const flow=el('div','flow');
+  for(const [main,foot] of [[from,from==='Zn'?'失电子':'像锌 · 失电子'],[n+'e⁻','⟶'],[to,to==='Cu²⁺'?'得电子':'像铜离子 · 得电子']]){
+   const half=el('div');half.append(el('b','',main),el('span','',foot));flow.append(half);
+  }
+  block.append(flow);
+ }
  block.append(el('p','worked',answer));
  for(const t of q.steps)list.append(el('li','',t));
  block.append(list);
@@ -321,6 +366,7 @@ function drawCard(){
  if(q.badge){const badge=el('div','element');badge.append(el('b','',q.badge.word));box.append(badge)}
  box.append(el('p','stem',q.stem));
  if(q.id==='rate-intersection')box.append($('curves').content.cloneNode(true));
+ if(!r.status&&q.fields.some(f=>f.mode==='equation'))box.append(el('p','quiet','试着先默写。用 = 或 →，电子可以打 e-。需要上下标时可展开化学键盘。'));
  const form=el('form');box.append(form);
  const fields=q.fields.map((f,j)=>answerField(form,f,j,r));
  const live=el('div','warning');live.id='feedback';live.setAttribute('role','status');form.append(live);
@@ -328,7 +374,8 @@ function drawCard(){
   live.hidden=r.miss<0;
   if(r.miss>=0){
    const f=q.fields[r.miss];
-   live.textContent='再看「'+f.label+'」。'+(f.hint||q.hint||'先确认题目要算的是哪一个量。');
+   const why=f.mode==='equation'?globalThis.ChemEquation.check(f.answer,r.values[r.miss]).hint:f.hint;
+   live.textContent='再看「'+f.label+'」。'+(why||q.hint||'先确认题目要算的是哪一个量。');
   }
  };
  live.hidden=true;
@@ -356,7 +403,7 @@ function drawCard(){
     fields[result.at].querySelector('input,button').focus();return;
    }
    if(result.type==='wrong'){
-    fields.forEach((f,j)=>f.className='field'+(j===r.miss?' bad':''));
+    fields.forEach((f,j)=>f.className='field'+(q.fields[j].mode==='equation'?' formula':'')+(j===r.miss?' bad':''));
     feedback();record('assisted');live.scrollIntoView({block:'nearest'});return;
    }
    if(result.type==='correct'){

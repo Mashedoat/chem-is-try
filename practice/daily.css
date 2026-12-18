@@ -136,3 +136,24 @@ template{display:none}
 .bar .used{background:#3657cd}.bar .left{background:#22b296}.bar .lost{background:#ffd063}
 .acid .key{font-size:13px;color:var(--hint)}
 @media(max-width:460px){.acid{padding:12px}.acid label,.bars b{font-size:13px}}
+#course{display:flex;padding:4px;gap:4px;background:#cddffb;border-radius:12px;margin-top:15px;max-width:530px}
+#course button{flex:1;min-width:0;font-size:14px;padding:3px 0;min-height:38px;border-radius:9px;color:#344e7a}
+#course button[aria-pressed="true"]{color:#2046be;background:white;box-shadow:0 1px 4px #284bd021}
+.focus-line{display:flex;align-items:center;gap:10px;border-top:1px solid #c6d7f0;padding-top:12px;font-size:15px;font-weight:600}
+.focus-line input{flex:none;width:19px;height:19px;accent-color:var(--blue)}
+.formula .input,.formula .input input{max-width:100%}
+.formula input{letter-spacing:.02em;font-family:"Segoe UI",Arial,"PingFang SC",sans-serif;font-size:18px}
+.formula-keys{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.formula-keys button{padding:4px 10px;color:#214695;font-weight:500;border-radius:8px;border:1px solid #d4e0f9;background:#f3f7ff;min-width:37px;min-height:40px}
+.formula-keys button:active{background:#d3e0ff}
+.formula-keys button:last-child{color:#903b24;background:#fff4e8;border-color:#ffe2c7}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 18% minmax(0,1fr);margin:15px 0;text-align:center;align-items:center;color:#253c69;gap:4px}
+.flow>div{padding:10px 4px;border-radius:11px;background:#eaf1ff}
+.flow>div:nth-child(2){background:none;color:#3555b4;padding:0}
+.flow>div:nth-child(3){background:#def7ef;color:#06675a}
+.flow span{display:block;font-size:13px}.flow b{font-size:18px}
+.flow>div:nth-child(2) span{font-size:28px;line-height:1}
+@media(max-width:500px){.flow span{font-size:11px}.flow b{font-size:16px}.formula-keys button{min-width:33px;padding:4px 8px}.focus-line{font-size:14px}#course button{font-size:13px}}
+
+.keys{margin-top:6px;font-size:14px;color:#315091}
+.keys summary{padding:5px 0}.keys button{font-size:16px}

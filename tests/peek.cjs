@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 require('../practice/peek.js');
 const bank = globalThis.ChemPeek;
-const expected = ['redox','rate','ion','conservation','titration','ksp','application','electrode'];
+const expected = ['bridge','redox','strength','balance','rate','ion','conservation','titration','ksp','application','electrode'];
 assert.deepEqual(Object.keys(bank), expected);
 const prompts = new Set();
 for (const subject of expected) {
@@ -23,9 +23,9 @@ for (const subject of expected) {
     assert(new Set(options).size === options.length && options.includes(answer));
   }
 }
-assert.equal(prompts.size,16);
+assert.equal(prompts.size,22);
 assert.equal(bank.rate[1][4],(5-2)/5*100+'%');
 assert.equal(bank.application[0][4],(8-2)/8*100+'%');
 assert.equal(bank.titration[0][4],(21.40-1.30).toFixed(2)+' mL');
 assert.equal(bank.electrode[1][4],2*3+' mmol');
-console.log('16 additional previews verified · 8 topics, lesson links, unique prompts and answer choices');
+console.log('22 additional previews verified · 11 topics, lesson links, unique prompts and answer choices');

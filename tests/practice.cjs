@@ -12,10 +12,10 @@ const files = fs.readdirSync(path.join(root, 'practice')).filter(f=>f.endsWith('
 assert.deepEqual([...scripts].sort(), files.sort());
 for (const file of scripts) require('../practice/'+file);
 const { ChemPractice:P, ChemBasics:B, ChemPairs:pairs } = globalThis;
-const topics = ['redox','rate','ion','conservation','titration','ksp','application','electrode'];
+const topics = ['rate','ion','conservation','titration','ksp','application','bridge','redox','strength','balance','electrode'];
 assert.deepEqual(P.sequence, topics);
 const day = '2028-02-28';
-const fresh = (current='application',next='auto')=>({...P.restore(null),current,next});
+const fresh = (current='application',next='auto')=>({...P.restore(null),current,next,recall:false});
 const roundTrip = state=>P.restore(JSON.stringify(state));
 const answers = q=>q.fields.map(f=>f.answer);
 assert.equal(P.dateKey(new Date(2028,1,28,23,59)),day);
@@ -54,6 +54,9 @@ function check(q,topic) {
       assert(Number.isFinite(Number(f.answer)));
       if (f.tolerance!=null) assert(Number.isFinite(f.tolerance) && f.tolerance>=0);
       if (f.unit) assert(P.matches(f,f.answer+' '+f.unit),q.id);
+    } else if(f.mode==='equation'){
+      assert(P.matches(f,f.answer.normalize('NFKC').replaceAll('−','-').replaceAll(' ','').replace('→','=')));
+      assert(!P.matches(f,f.answer.replace('e⁻','e⁺')));
     } else {
       assert.equal(topic,'element');
       for(const alias of f.aliases||[]) assert(P.matches(f,alias.toUpperCase()));
@@ -71,7 +74,7 @@ function check(q,topic) {
   assert.deepEqual(state.queue,[]);
 }
 
-for(const topic of ['element','valence',...topics,'transfer']) {
+for(const topic of ['element','valence','writing',...topics,'transfer']) {
   const ids = new Set();
   for(let i=0;i<48;i++) {
     const seed='exercise-'+i;
@@ -224,7 +227,7 @@ assert.deepEqual(sameLesson.queue,[]);
 const previewTitles=new Map(topics.map(t=>[t,new Set()]));
 for(const [i,current] of topics.entries()) {
   for(const next of ['none','auto',...topics.filter(t=>t!==current)]) {
-    const target=next==='auto'?(topics[i+1]||'none'):next;
+    const target=next==='auto'?(current==='balance'?'none':topics[i+1]||'none'):next;
     assert.equal(P.nextTopic(current,next),target);
     for(let offset=0;offset<4;offset++) {
       const when=P.addDays(day,offset), st=fresh(current,next);
@@ -256,4 +259,44 @@ for(const [i,current] of topics.entries()) {
   }
 }
 for(const [topic,titles] of previewTitles) assert(titles.size>=3,'需要轮换预习题 '+topic);
-console.log('Daily practice · 8 topics, '+seen.size+' question IDs, grading, prompts, scheduling and reload verified.');
+console.log('Daily practice · 11 topics, '+seen.size+' question IDs, grading, prompts, scheduling and reload verified.');
+// The school lesson and an earlier, pre-taught skill are independent.
+const start='2026-12-19', firstVisit=P.restore(null), introduction=P.plan(firstVisit,start);
+assert.deepEqual(introduction.questions.map(q=>q.id).slice(0,4),['valence-0','write-cell','bridge-peroxide-iron-write','bridge-peroxide-chlorate-write']);
+for (const item of introduction.questions)check(item,item.topic);
+assert.deepEqual(introduction.questions.slice(2,4).map(q=>q.fields[1].answer),['氧化剂','还原剂']);
+const reaction=ChemRecall.byId('cell');
+for(const q of ChemRecall.samples)check(q,'writing');
+P.advance(firstVisit,reaction,'independent',start);
+const transferred=roundTrip(firstVisit);
+transferred.current='balance';
+const tomorrow=P.plan(transferred,P.addDays(start,1));
+assert.equal(tomorrow.questions[0].id,'write-silver');
+assert.equal(tomorrow.questions[2].id,'balance-carbon');
+assert.equal(tomorrow.questions[3].id,'balance-copper-conc');
+assert.equal(tomorrow.questions[4].slot,'拓展');
+P.advance(transferred,tomorrow.questions[0],'independent',tomorrow.day);
+assert(!P.plan(transferred,P.addDays(start,2)).questions.some(q=>q.topic==='writing'));
+assert.equal(P.plan(transferred,P.addDays(start,4)).questions[0].id,'write-iodide');
+const assisted=P.restore(null);
+P.add(assisted,reaction,'用过提示',start);
+P.advance(assisted,reaction,'assisted',start);
+assert.equal(P.plan(assisted,P.addDays(start,1)).questions[0].id,reaction.id);
+const legacy=roundTrip({current:'application',next:'auto',sets:{drill},memory:firstVisit.memory});
+assert.equal(legacy.current,'application');assert.equal(legacy.recall,false);assert.deepEqual(legacy.sets.drill,drill);
+assert.equal(P.plan(legacy,start).next,'bridge');
+for(const t of topics){
+ const timeline=P.restore(null);
+ timeline.current=t;
+ for(let i=0;i<35;i++){
+  const d=P.addDays(start,i);
+  const set=P.plan(timeline,d);
+  assert.equal(set.questions.length,5);assert.equal(set.questions[4].preview,true);
+  for(const item of set.questions.slice(0,4)){
+   assert(!item.preview);
+   P.advance(timeline,item,'independent',d);
+  }
+  assert.deepEqual(P.plan(roundTrip(timeline),d),set);
+ }
+}
+console.log('Lesson and recall settings · 35-day progress simulations, staged transfer and opt-out verified.');

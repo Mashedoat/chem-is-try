@@ -18,6 +18,7 @@
 <div class="row"><div><p class="eyebrow" id="date"></p><h1 id="current"></h1></div>
 <button type="button" id="toggle" class="outline" aria-controls="settings" aria-expanded="false">调整进度 <span aria-hidden="true">⌄</span></button></div>
 <p class="quiet" id="subtitle"></p>
+<div id="course" role="group" aria-label="选择第四章的课堂进度"></div>
 <div id="settings" hidden>
 <div class="two">
 <label>今天学到<select id="now"></select></label>
@@ -27,6 +28,8 @@
 <details id="coverage"><summary>调整可复习的旧课</summary>
 <p class="quiet">按本节保存。可以去掉没学过的内容，或勾选提前学过的课。元素和化合价作为基础补充，下一节留给预习。</p>
 <div id="scope" class="two"></div></details>
+<label class="focus-line"><input type="checkbox" id="recall">我以前学过半反应，安排间隔复习</label>
+<p class="quiet">在两道旧题里留一个到期名额，先回忆锌铜原电池，之后换反应独立写。学校进度按上面的选择保留。</p>
 <button class="primary" id="apply">按这个进度出题</button>
 </div>
 </section>
@@ -69,6 +72,10 @@
 <script src="practice/titration.js"></script>
 <script src="practice/challenges.js"></script>
 <script src="practice/peek.js"></script>
+<script src="practice/bridge.js"></script>
+<script src="practice/balancing.js"></script>
+<script src="practice/equation.js"></script>
+<script src="practice/recall.js"></script>
 <script src="practice/engine.js"></script>
 <script src="practice/plan.js"></script>
 <script src="practice/app.js"></script>

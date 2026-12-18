@@ -57,9 +57,21 @@ function load(storage={},offline=false){
 }
 const storage={};
 let ui=load(storage);
-assert.equal(ui.daily().questions[2].topic,'application');
+assert.equal(ui.daily().questions[2].topic,'bridge');
+assert.equal(ui.daily().questions[1].topic,'writing');
+ui.get('path').children[1].onclick();
+const halves=ui.get('card').querySelectorAll('input');
+for(const b of ['Zn','→','Zn²⁺','+','e⁻'])ui.click(b);
+halves[1].value='Cu2++2e-=Cu';halves[1].oninput();ui.submit();
+assert(ui.get('feedback').textContent.includes('电子数'));
+halves[0].value='Zn-2e-=Zn2+';halves[0].oninput();ui.submit();
+assert.equal(ui.daily().records[1].status,'assisted');
+assert(ui.get('card').querySelector('.flow'));
+ui.get('course').children[3].onclick();assert.equal(ui.daily().current,'balance');assert(ui.daily().questions[4].preview);
+ui.get('course').children[0].onclick();assert.equal(ui.daily().records[1].values[0],'Zn-2e-=Zn2+');
+ui.get('clear').onclick();
 ui.get('toggle').onclick();ui.get('now').value='titration';ui.get('now').onchange();
-ui.get('upcoming').value='ksp';
+ui.get('upcoming').value='ksp';ui.get('recall').checked=false;
 for(const input of ui.get('scope').querySelectorAll('input'))input.checked=input.value==='redox';
 ui.get('apply').onclick();
 const all=ui.daily().questions;
@@ -99,7 +111,7 @@ const acidText=()=>ui.get('card').querySelector('.acid').walk().map(x=>x.textCon
 assert(acidText().includes('75.0%'));getSlider().value='0.20';getSlider().oninput();
 assert(acidText().includes('74.5%')&&acidText().includes('1.02'));
 getSlider().value='0.05';getSlider().oninput();assert(acidText().includes('74.875%')&&acidText().includes('1.005'));
-ui.get('clear').onclick();assert.equal(ui.read().queue.length,0);assert.equal(ui.read().current,'application');
+ui.get('clear').onclick();assert.equal(ui.read().queue.length,0);assert.equal(ui.read().current,'bridge');
 const restricted=load(null,true);
 assert(!restricted.get('warning').hidden);
 restricted.click('看解答');restricted.click('下一题 →');

@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const B=globalThis.ChemBasics;
-const labels={rate:'速率与化学平衡',titration:'酸碱滴定与返滴定',application:'沉淀平衡的应用',electrode:'原电池与电解池',element:'元素互译',valence:'化合价',redox:'氧化还原半反应',conservation:'水溶液三大守恒',ion:'电离与水解',ksp:'沉淀与溶度积',transfer:'综合迁移',challenge:'综合挑战'};
+const labels={bridge:'电子转移与单线桥',writing:'写半反应',strength:'氧化性与还原性强弱',balance:'氧化还原方程式配平',rate:'速率与化学平衡',titration:'酸碱滴定与返滴定',application:'沉淀平衡的应用',electrode:'原电池与电解池',element:'元素互译',valence:'化合价',redox:'半反应的书写',conservation:'水溶液三大守恒',ion:'电离与水解',ksp:'沉淀与溶度积',transfer:'综合迁移',challenge:'综合挑战'};
 const key='chem-is-try.practice.v1';
 function dateKey(d=new Date()){
  const pad=x=>String(x).padStart(2,'0');
@@ -31,7 +31,7 @@ function draw(topic,n,seed){
  const rng=random(seed);
  if(topic==='element')return indices(B.elements,rng).slice(0,n).map((i,j)=>B.element(i,n===1?rng()<0.5:j%2===0));
  if(topic==='valence')return indices(B.valences,rng).slice(0,n).map(B.valence);
- const generate=globalThis.ChemCore[topic]||globalThis.ChemTransfer[topic]||globalThis.ChemExtension[topic]||globalThis.ChemTitration[topic];
+ const generate=globalThis.ChemCore[topic]||globalThis.ChemTransfer[topic]||globalThis.ChemExtension[topic]||globalThis.ChemTitration[topic]||globalThis.ChemBridge[topic]||globalThis.ChemBalancing[topic]||globalThis.ChemRecall[topic];
  if(!generate)throw new Error('未知题型');
  const seen=new Set(),titles=new Set(),qs=[],reserve=[];
  for(let i=0;i<250&&qs.length<n;i++){
@@ -53,6 +53,7 @@ function matches(f,v){
  const raw=normalize(v);
  if(!raw)return false;
  if(f.options)return String(v)===f.answer;
+ if(f.mode==='equation')return globalThis.ChemEquation.matches(f.answer,v);
  if(f.mode!=='number') return [f.answer,...(f.aliases||[])].some(a=>normalize(a)===raw);
  let value=raw;
  const unit=normalize(f.unit);
@@ -74,11 +75,13 @@ function validSession(s){
   Number.isInteger(s.pos)&&s.pos>=0&&s.pos<s.records.length&&s.questions.every((q,i)=>validQuestion(q)&&Array.isArray(s.records[i]?.values)&&s.records[i].values.length===q.fields.length);
 }
 function restore(raw){
- const state={sets:{},queue:[],memory:{},round:0,current:'application',next:'auto',history:[],scopes:{}};
+ const state={sets:{},queue:[],memory:{},round:0,current:'bridge',recall:true,next:'auto',history:[],scopes:{}};
  try{
   const data=JSON.parse(raw);
+  if(typeof data?.recall==='boolean')state.recall=data.recall;
+  else if(globalThis.ChemPractice.sequence.includes(data?.current))state.recall=false; // Existing learners opt in independently of the new lesson order.
   for(const [k,v] of Object.entries(data?.sets||{})){
-   if(/^(daily-[a-z]+-[a-z]+(?:-[a-z]+)?|drill|review|pair-[a-z]+)$/.test(k)&&validSession(v))state.sets[k]=v;
+   if(/^(daily-[a-z]+-[a-z]+(?:-[a-z]+)?(?:-v2[yn])?|drill|review|pair-[a-z]+)$/.test(k)&&validSession(v))state.sets[k]=v;
   }
   const seq=globalThis.ChemPractice.sequence;
   for(const t of seq)if(Array.isArray(data?.scopes?.[t]))state.scopes[t]=seq.filter(x=>x!==t&&data.scopes[t].includes(x));
