@@ -9,5 +9,5 @@ for (const name of entries) {
   assert(!/data:image|libfile_|file_0{5}|<img\b|<script[^>]+src[= ]/i.test(html), name+' needs a media and privacy review');
   for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/gi)) new vm.Script(code, {filename:name});
 }
-for (const file of ['catalog-lab', 'study', 'handbook', 'lessons', 'core', 'extension', 'transfer', 'titration', 'peek', 'challenges', 'equation', 'bridge', 'balancing', 'recall', 'practice', 'ui']) require('./'+file+'.cjs');
+for (const file of ['catalog-lab', 'study', 'handbook', 'lessons', 'core', 'extension', 'transfer', 'titration', 'peek', 'challenges', 'equation', 'bridge', 'balancing', 'recall', 'reverse', 'micro', 'reactions', 'practice', 'adapt', 'ui']) require('./'+file+'.cjs');
 console.log('Checked '+entries.length+' lesson files.');

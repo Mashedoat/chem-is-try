@@ -24,7 +24,8 @@ const desc={
  ksp:'写出 Ksp，比较离子积，判断沉淀的先后。',application:'计算最低用量和去除率，确定除杂的 pH 范围。',
  electrode:'从电子流向判断电极，联系半反应和电路。',transfer:'换一个情境，用学过的数量关系判断变化。'
 };
-const notes={independent:'独立完成',assisted:'提示后完成',revealed:'看过解答'};
+const formula=f=>f.mode==='equation'||f.mode==='net';
+const notes={linked:'同日跟练',independent:'独立完成',assisted:'提示后完成',revealed:'看过解答'};
 const count=s=>s.records.filter(r=>r.status).length;
 const done=s=>count(s)===s.questions.length;
 const human=d=>d.slice(5).replace('-','/');
@@ -86,7 +87,7 @@ function settings(){
 function showSettings(open){
  $('settings').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));
  $('coverage').open=false;
- if(open){$('now').value=state.current;$('recall').checked=state.recall;settings()}
+ if(open){$('now').value=state.current;$('recall').checked=state.recall;$('newContext').checked=state.allowNew;settings()}
 }
 $('now').onchange=settings;
 $('toggle').onclick=()=>showSettings($('settings').hidden);
@@ -96,6 +97,7 @@ $('apply').onclick=()=>{
  const defaultTopics=P.sequence.slice(0,P.sequence.indexOf(t));
  if(scope.join(',')===defaultTopics.join(','))delete state.scopes[t];else state.scopes[t]=scope;
  state.current=t;state.next=$('upcoming').value;state.recall=$('recall').checked;
+ state.allowNew=$('newContext').checked;
  save();route();
 };
 function start(k,session){
@@ -147,21 +149,26 @@ function topics(){
  }
 }
 function challenge(){
- intro('综合挑战','先做基础题，再改一个条件。两题都能看推导，留意哪一步需要重算。');
+ intro('综合挑战','选一组练习，每题都可以重试或查看推导。');
  const menu=el('div','menu');$('hub').append(menu);
  for(const pair of [...globalThis.ChemPairs,
   {id:'peroxide',title:'过氧化氢会换边吗？',subtitle:'先遇到 Fe²⁺，再遇到 ClO₃⁻。写出半反应，检查电子的去向。',questions:globalThis.ChemRecall.samples.slice(1,3)},
-  {id:'copper',title:'锌、铜和银',subtitle:'先写锌铜原电池，再把铜丝放进硝酸银溶液。铜的角色变了吗？',questions:['cell','silver'].map(globalThis.ChemRecall.byId)}
+  {id:'copper',title:'锌、铜和银',subtitle:'先写锌铜原电池，再把铜丝放进硝酸银溶液。铜的角色变了吗？',questions:['cell','silver'].map(globalThis.ChemRecall.byId)},
+  {id:'reverse',title:'半反应四步练习',tag:'4 题 · 逐步练习',subtitle:'先默写，再换物质找角色，试着把两条半反应合起来，最后给同学改一行错式。',questions:P.reverseRound()},
+  {id:'check',title:'给半反应挑错',tag:'3 题 · 纠错',subtitle:'分别检查原子数、总电荷、电子方向。每行只需做一处修改。',questions:['repair-fe2-fe3','repair-zn-zn2','repair-iodide'].map(globalThis.ChemReverse.byId)},
+  {id:'sum',title:'把半反应合起来',tag:'2 题 · 合并',subtitle:'先配好电子数，再自己写出两条半反应和总反应。',questions:[globalThis.ChemReverse.byId('join-fe-iodide'),P.combined()]},
+  {id:'roles',title:'谁在扮演锌？',tag:'3 题 · 找角色',subtitle:'换三组反应，找出谁送走电子、谁接收电子。',questions:globalThis.ChemReverse.samples.filter(q=>q.kind==='roles')},
+  {id:'acidic',title:'在酸性溶液里合并',tag:'3 题 · 进阶',subtitle:'给出两条半反应，配好电子数，再约掉相同的微粒。',questions:['join-fe-peroxide','join-chlorate-peroxide','join-permanganate-iron'].map(globalThis.ChemReverse.byId)}
  ]){
 
   const k='pair-'+pair.id,prev=state.sets[k];
-  tile(menu,'原题 + 变式',pair.title,pair.subtitle,prev?(done(prev)?'回看这一组':'接着做'):'开始挑战',()=>{
+  tile(menu,pair.tag||'原题 + 变式',pair.title,pair.subtitle,prev?(done(prev)?'回看这一组':'接着做'):'开始挑战',()=>{
    start(k,prev||P.session(pair.title,pair.questions,P.dateKey()));
   });
  }
 }
 function review(){
- intro('错题重练',state.queue.length?'每组最多 5 题。这里独立答对后，题目会自动移出。':'还没有待重练的题。答错、用过提示或看过答案的正式题会出现在这里。');
+ intro('错题重练',state.queue.length?'每组最多 5 题。当天看过解答可以跟练，隔天独立答对后再移出。':'还没有待重练的题。答错、用过提示或看过答案的正式题会出现在这里。');
  const repeat=x=>{
   const list=[x,...state.queue.filter(y=>y!==x)].slice(0,5);
   start('review',P.session('错题重练',list.map(y=>y.q),P.dateKey()));
@@ -177,9 +184,11 @@ function review(){
  }else $('hub').append(link('去做今日小练 →','#today'));
  for(const x of state.queue){
   const row=el('div','entry'),text=el('div'),actions=el('div','row');
-  text.append(el('b','',x.q.title),el('p','quiet',x.date+' · '+L[x.q.topic]+' · '+x.why));
+  text.append(el('b','',x.q.title),el('p','quiet',x.date+' · '+(x.q.kind==='unseen'?'试一试':L[x.q.topic])+' · '+x.why+(x.error?' · '+(P.skills[x.error]||'错因待确认'):'')));
   actions.append(button('重练','link',()=>repeat(x)),button('移出','link',()=>{
-   state.queue=state.queue.filter(y=>y!==x);delete state.sets.review;save();route();
+   state.queue=state.queue.filter(y=>y!==x);
+   for(const [skill,n] of Object.entries(state.needs))if(n.id===x.q.id)delete state.needs[skill];
+   delete state.sets.review;save();route();
   }));
   row.append(text,actions);$('hub').append(row);
  }
@@ -198,14 +207,25 @@ function route(){
 function go(i){
  s.pos=i;s.summary=false;save();drawCard();$('path').scrollIntoView({block:'start'});
 }
+function phaseName(q,i){
+ if(page==='review')return '重练';
+ if(page!=='challenge')return q.slot||'专项';
+ if(key==='pair-reverse')return ['默写','辨角色','合并','纠错'][i];
+ if(key==='pair-roles')return '辨角色';
+ if(key==='pair-acidic')return '合并';
+ if(key==='pair-check')return '纠错';
+ if(key==='pair-sum')return i?'独立写':'合并';
+ return i?'变式':'原题';
+}
 function path(){
  const bar=$('path'),n=s.questions.length;
+ const concealed=!s.summary&&s.questions[s.pos].kind==='unseen'&&!s.records[s.pos].status;
  bar.replaceChildren();bar.style.setProperty('--count',String(n));bar.className=n>5?'many':'';
  s.questions.forEach((q,i)=>{
-  const r=s.records[i],kind=page==='review'?'重练':page==='challenge'?(i?'变式':'原题'):q.slot||'专项';
+  const r=s.records[i],kind=phaseName(q,i);
   const b=button('',r.status?(r.status==='independent'||q.preview?'done':'seen'):'',()=>go(i));
-  b.append(el('span','',String(i+1).padStart(2,'0')+' '+(r.status?'✓':kind)),el('b','',page==='challenge'?kind:short[q.topic]));
-  b.setAttribute('aria-label','第 '+(i+1)+' 题，'+kind+'，'+L[q.topic]+'，'+(notes[r.status]||'待完成'));
+  b.append(el('span','',String(i+1).padStart(2,'0')+' '+(r.status?'✓':page==='challenge'?'挑战':kind)),el('b','',concealed||q.kind==='unseen'?'试一试':page==='challenge'?kind:short[q.topic]));
+  b.setAttribute('aria-label','第 '+(i+1)+' 题，'+kind+'，'+(concealed||q.kind==='unseen'?'试一试':L[q.topic])+'，'+(notes[r.status]||'待完成'));
   if(!s.summary&&i===s.pos)b.setAttribute('aria-current','step');
   bar.append(b);
  });
@@ -219,7 +239,7 @@ function keypad(field,input,f){
   if(next.length>input.maxLength)return;
   input.value=next;input.setSelectionRange?.(from+token.length,from+token.length);input.oninput();
  }
- for(const key of [...[...f.tokens].sort(),'e⁻','+','→','2','3','4','5','8','⌫']){
+ for(const key of [...[...f.tokens].sort(),...(f.mode==='net'?[]:['e⁻']),'+','→','1','2','3','4','5','6','7','8','9','0','⌫']){
   const b=button(key,'',()=>put(key==='⌫'?'':key));
   b.setAttribute('aria-label',key==='⌫'?'退格':'输入 '+key);
   b.onmousedown=e=>e.preventDefault();pad.append(b);
@@ -232,7 +252,7 @@ function answerField(form,f,i,r){
  const label=(r.values.length>1?(i+1)+'．':'')+f.label;
  const chosen=value=>{
   r.values[i]=value;
-  if(r.miss===i){r.miss=-1;field.className='field'+(f.mode==='equation'?' formula':'');$('feedback').hidden=true}
+  if(r.miss===i){r.miss=-1;field.className='field'+(formula(f)?' formula':'');$('feedback').hidden=true}
   save();
  };
  if(f.options){
@@ -250,14 +270,14 @@ function answerField(form,f,i,r){
   input.type='text';input.id='field'+i;text.htmlFor=input.id;
   input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','off');
   input.value=r.values[i];input.disabled=!!r.status;input.maxLength=90;
-  input.placeholder=f.mode==='equation'?'输入半反应式':f.mode==='number'?'填写数值':'填写名称';
+  input.placeholder=f.mode==='net'?'输入总离子方程式':f.mode==='equation'?'输入半反应式':f.mode==='number'?'填写数值':'填写名称';
   input.oninput=()=>chosen(input.value);
   box.append(input);
   if(f.unit){
    const unit=el('span','',f.unit);unit.id='unit'+i;input.setAttribute('aria-describedby',unit.id);box.append(unit);
   }
   field.append(text,box);
-  if(f.mode==='equation'){
+  if(formula(f)){
    field.className+=' formula';
    if(!r.status)keypad(field,input,f);
   }
@@ -330,14 +350,16 @@ function finish(){
  s.summary=true;save();drawCard();$('path').scrollIntoView({block:'start'});
 }
 function summary(box){
- const assessed=s.records.filter((r,i)=>!s.questions[i].preview);
+ const assessed=s.records.filter((r,i)=>!s.questions[i].preview&&r.status!=='linked');
+ const linked=s.records.filter(r=>r.status==='linked').length;
  const independent=assessed.filter(r=>r.status==='independent').length;
  box.append(el('h2','',page==='today'?'今天的五题完成了':'这一组完成了'));
  const stats=el('div','summary');
- for(const [v,k] of [[independent+' / '+assessed.length,'独立完成'],[String(assessed.length-independent),'用过提示或解答']]){
+ for(const [v,k] of [[assessed.length?independent+' / '+assessed.length:'—','独立完成'],[String(assessed.length-independent),'用过提示或解答']]){
   const cell=el('div');cell.append(el('strong','',v),el('span','quiet',k));stats.append(cell);
  }
  box.append(stats);
+ if(linked)box.append(el('p','quiet','另有 '+linked+' 题同日跟练，单独记录，复习间隔不变。'));
  if(page==='today'){
   box.append(el('p','quiet',s.questions[4].slot+'题不计入上面的统计。明天打开会有新题，学校进度由你更新。'));
  }
@@ -354,11 +376,14 @@ function summary(box){
 }
 function drawCard(){
  path();
+ const hidden=!s.summary&&s.questions[s.pos].kind==='unseen'&&!s.records[s.pos].status;
+ $('plan').hidden=$('more').hidden=page!=='today'||hidden;
  const box=$('card');box.replaceChildren();
  if(s.summary&&done(s)){summary(box);return}
  const i=s.pos,q=s.questions[i],r=s.records[i],top=el('div','topline');
- const phase=page==='today'?q.slot:page==='challenge'?(i?'变式':'原题'):page==='review'?'重练':'专项';
- top.append(el('span','tag',phase+' · '+L[q.topic]),el('span','sub',page==='today'?q.reason:'第 '+(i+1)+' / '+s.questions.length+' 题'));
+ P.visit(state,s,P.dateKey(),page==='review');save();
+ const phase=phaseName(q,i);
+ top.append(el('span','tag',q.kind==='unseen'?'试一试':phase+' · '+L[q.topic]),el('span','sub',page==='today'?q.reason:'第 '+(i+1)+' / '+s.questions.length+' 题'));
  box.append(top,el('h2','',q.title));
  if(q.example){
   const worked=el('div','worked');worked.append(el('h3','','先看一个例子'),el('p','',q.example));box.append(worked);
@@ -366,7 +391,7 @@ function drawCard(){
  if(q.badge){const badge=el('div','element');badge.append(el('b','',q.badge.word));box.append(badge)}
  box.append(el('p','stem',q.stem));
  if(q.id==='rate-intersection')box.append($('curves').content.cloneNode(true));
- if(!r.status&&q.fields.some(f=>f.mode==='equation'))box.append(el('p','quiet','试着先默写。用 = 或 →，电子可以打 e-。需要上下标时可展开化学键盘。'));
+ if(!r.status&&q.fields.some(formula))box.append(el('p','quiet',q.fields.some(f=>f.mode==='net')?'方程式用 = 或 → 连接。合并时记得消去电子，系数尽量化简。':q.kind==='repair'?'前三问都检查同学写的原式。最后一空填改正后的完整式子，可以用 e- 表示电子。':'试着先默写。用 = 或 →，电子可以打 e-。需要上下标时可展开化学键盘。'));
  const form=el('form');box.append(form);
  const fields=q.fields.map((f,j)=>answerField(form,f,j,r));
  const live=el('div','warning');live.id='feedback';live.setAttribute('role','status');form.append(live);
@@ -374,7 +399,7 @@ function drawCard(){
   live.hidden=r.miss<0;
   if(r.miss>=0){
    const f=q.fields[r.miss];
-   const why=f.mode==='equation'?globalThis.ChemEquation.check(f.answer,r.values[r.miss]).hint:f.hint;
+   const why=f.mode==='net'?globalThis.ChemEquation.checkNet(f.answer,r.values[r.miss]).hint:f.mode==='equation'?globalThis.ChemEquation.check(f.answer,r.values[r.miss]).hint:f.hint;
    live.textContent='再看「'+f.label+'」。'+(why||q.hint||'先确认题目要算的是哪一个量。');
   }
  };
@@ -386,24 +411,25 @@ function drawCard(){
   const check=el('button','primary','核对答案');check.type='submit';
   const hint=button('给我提示','link',()=>{
    r.help=r.tip=true;tip.hidden=false;hint.disabled=true;
+   P.expose(state,q,P.dateKey());
    if(!q.preview)P.add(state,q,'用过提示');
    record('assisted');
   });
   hint.disabled=!!r.tip;
   actions.append(check,hint,button('看解答','link',()=>{
-   P.reveal(state,s);record(r.status);drawCard();
+   P.reveal(state,s,P.dateKey());record(r.status);drawCard();
    $('card').querySelector('.explain').scrollIntoView({block:'nearest'});
   }));
   form.onsubmit=e=>{
    e.preventDefault();
    if(page==='today'&&s.day!==P.dateKey()){route();return}
-   const result=P.grade(state,s,page==='review');
+   const result=P.grade(state,s,page==='review',P.dateKey());
    if(result.type==='empty'){
     live.hidden=false;live.textContent='还有一处没填，先看「'+q.fields[result.at].label+'」。';
     fields[result.at].querySelector('input,button').focus();return;
    }
    if(result.type==='wrong'){
-    fields.forEach((f,j)=>f.className='field'+(q.fields[j].mode==='equation'?' formula':'')+(j===r.miss?' bad':''));
+    fields.forEach((f,j)=>f.className='field'+(formula(q.fields[j])?' formula':'')+(j===r.miss?' bad':''));
     feedback();record('assisted');live.scrollIntoView({block:'nearest'});return;
    }
    if(result.type==='correct'){
@@ -412,7 +438,7 @@ function drawCard(){
   };
  }else{
   form.onsubmit=e=>e.preventDefault();
-  if(r.status!=='revealed')box.append(el('p','worked',q.preview?'答对了，看看理由。':r.status==='independent'?'答对了！对照下面的步骤，看看你的思路。':'这次答对了。稍后可以再独立试一次。'));
+  if(r.status!=='revealed')box.append(el('p','worked',q.preview?'答对了，看看理由。':r.status==='independent'?'答对了！对照下面的步骤，看看你的思路。':r.status==='linked'?'答对了。今天已经练过这道题或看过相关反应，这次记为同日跟练，复习间隔不变。':'这次答对了。隔天再独立试一次。'));
   explanation(box,q,r);
   if(!done(s)){
    let j=(i+1)%s.records.length;
@@ -423,7 +449,7 @@ function drawCard(){
  (r.status?box:form).append(actions);
  const links=el('div','links');
  links.append(button('复制到豆包陪练','link',()=>coach(q)));
- if(web&&/^\d{2}$/.test(q.lesson)){
+ if(!hidden&&web&&/^\d{2}$/.test(q.lesson)){
   const a=link('看关联讲解 ↗','lessons/'+q.lesson+'.html');a.target='_blank';a.rel='noopener';links.append(a);
  }
  if(r.status&&!q.preview&&!state.queue.some(x=>x.q.id===q.id)){

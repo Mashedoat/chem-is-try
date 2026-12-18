@@ -46,3 +46,55 @@ assert.match(check(bank[1][0],'Zn=Zn2++e-').hint,/电子数/);
 assert.match(check(bank[5][0],'H2O2+2e-=2H2O').hint,/酸碱/);
 assert.match(check(bank[0][0],'Fe2+=Fe3+').hint,/电子/);
 console.log('Half-equation input · 14 reactions, keyboard and school notation, coefficient multiples, invalid products/charges and focused feedback checked.');
+
+// Net equations are checked against their own key without using the half-equation
+// path. Electron bookkeeping must disappear in the final answer.
+const {checkNet,matchesNet}=globalThis.ChemEquation;
+const net=[
+ ['Zn + Cu²⁺ → Zn²⁺ + Cu','Zn+Cu2+=Zn2++Cu','Cu²⁺ + Zn → Cu + Zn²⁺','2Cu^2++2Zn=2Cu+2Zn^{2+}'],
+ ['Cu + 2Ag⁺ → Cu²⁺ + 2Ag','Cu+2Ag+=Cu2++2Ag','４Ａｇ＋＋２Ｃｕ＝４Ａｇ＋２Ｃｕ２＋'],
+ ['2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂','2I-+2Fe3+=I2+2Fe2+','2Fe3++2I-->2Fe2++I2'],
+ ['2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O','2H++H2O2+2Fe2+=2H2O+2Fe3+'],
+ ['H₂O₂ + 2ClO₃⁻ + 2H⁺ → O₂ + 2ClO₂ + 2H₂O','H2O2+2ClO3-+2H+=O2+2ClO2+2H2O'],
+ ['MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺','5Fe2++MnO4-+8H+=4H2O+5Fe3++Mn2+']
+];
+for(const [answer,...forms] of net){
+ for(const raw of [answer,...forms]){
+  assert.deepEqual(checkNet(answer,raw),{ok:true,hint:''},raw);
+  assert(matchesNet(answer,raw));
+  assert(!check(answer,raw).ok);
+ }
+ for(const raw of [answer.split(' → ').reverse().join(' → '),answer+' + e⁻',answer+' + Na⁺',answer.replace('→',''),null,'','  ','x'.repeat(9999)]){
+  const result=checkNet(answer,raw);
+  assert(!result.ok&&result.hint&&!('code'in result),String(raw).slice(0,80));
+ }
+}
+assert(!checkNet(bank[1][0],bank[1][0]).ok);
+assert.match(checkNet(net[0][0],'Zn+Cu2++2e-=Zn2++Cu+2e-').hint,/电子/);
+const diagnose=(fn,answer,raw,code)=>{
+ const result=fn(answer,raw);
+ assert(!result.ok&&result.hint,raw);
+ assert.equal(result.code,code,raw);
+ if(!code)assert(!('code'in result),raw);
+};
+for(const [i,raw,code] of [
+ [0,'Fe2++e-=Fe3+','direction'],[1,'2Zn+4e-=2Zn2+','direction'],[2,'Cu2+=Cu+2e-','direction'],
+ [2,'Cu+2e-=Cu2+','species'],[13,'Cu2+=Cu+2e-','species'],[1,'Zn2+-2e-=Zn','species'],
+ [9,'Cl2+e-=2Cl-','atoms'],[6,'2I-=I2+e-','atoms'],[4,'H2O2=O2+2H++e-','atoms'],
+ [12,'O2+2H2O+2e-=4OH-','atoms'],[5,'H2O2+2e-=2H2O','hydrogen'],
+ [10,'MnO4-+8H++5e-=Mn2+','hydrogen'],[5,'H2O2+2e-=2H2O+2H+','hydrogen'],
+ [5,'H2O2+H++2e-=H2O','hydrogen'],
+ // No error label on a lone arbitrary number, misspelling, absent electron,
+ // whole reverse reaction, wrong sign and magnitude, or mixed discrepancies.
+ [0,'Fe2+=Fe3++2e-'],[1,'Zn=Zn2++e-'],[2,'Cu+e-=Cu2+'],[2,'Cu=Cu2++2e-'],
+ [0,'Fe3++e-=Fe2+'],[0,'Fe2+=Fe3+'],[0,'Fe2++3e-=Fe3+'],[1,'Zn=Zn++e-'],
+ [9,'Cl2+e-=Cl-'],[9,'Cl2=2Cl-+e-'],[5,'H2O2+e-=H2O'],[5,'H2O2+2H++2e-=H2O'],
+ [5,'H2O2+2H+=2H2O+e-'],[10,'MnO4-+8H++5e-=Mn2++3H2O'],[10,'MnO4-+8H++4e-=Mn2++4H2O']
+])diagnose(check,bank[i][0],raw,code);
+for(const [i,raw,code] of [
+ [0,'Zn+Cu=Zn2++Cu2+','species'],[3,'2Fe2++H2O2=2Fe3++2H2O','hydrogen'],
+ [0,'Zn=Zn2++Cu'],[1,'Cu+Ag+=Cu2++Ag'],[2,'Fe3++2I-=Fe2++I2'],
+ [3,'Fe2++H2O2+2H+=Fe3++2H2O'],[3,'2Fe2++H2O2+3H+=2Fe3++2H2O'],
+ [5,'MnO4-+8H++Fe2+=Mn2++4H2O+Fe3+']
+])diagnose(checkNet,net[i][0],raw,code);
+console.log('Net ionic input · 6 reactions, electron cancellation and conservative diagnosis verified.');

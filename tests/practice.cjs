@@ -32,7 +32,7 @@ function check(q,topic) {
     assert.match(q.lesson,/^\d{2}$/);
     assert(lessons.has(q.lesson+'.html'),q.id);
   }
-  assert(q.fields.length>=1 && q.fields.length<=3);
+  assert(q.fields.length>=1 && q.fields.length<=(q.kind==='repair'?4:3));
   const prompt = P.prompt(q);
   assert(prompt.includes(q.title) && prompt.includes(q.stem));
   if(q.example) assert(prompt.includes(q.example));
@@ -54,6 +54,8 @@ function check(q,topic) {
       assert(Number.isFinite(Number(f.answer)));
       if (f.tolerance!=null) assert(Number.isFinite(f.tolerance) && f.tolerance>=0);
       if (f.unit) assert(P.matches(f,f.answer+' '+f.unit),q.id);
+    } else if(f.mode==='net'){
+      assert(P.matches(f,f.answer.replace('→','=')));
     } else if(f.mode==='equation'){
       assert(P.matches(f,f.answer.normalize('NFKC').replaceAll('−','-').replaceAll(' ','').replace('→','=')));
       assert(!P.matches(f,f.answer.replace('e⁻','e⁺')));
@@ -140,6 +142,12 @@ assert.equal(state.queue.length,1);
 const again=P.session('复习',[q],day);
 again.records[0].values=answers(q);
 P.grade(state,again,true);
+assert.equal(again.records[0].status,'linked');
+assert.equal(state.queue.length,1);
+const afterSleep=P.session('复习',[q],P.addDays(day,1));
+afterSleep.records[0].values=answers(q);
+P.grade(state,afterSleep,true);
+assert.equal(afterSleep.records[0].status,'independent');
 assert.deepEqual(state.queue,[]);
 
 assert.deepEqual(P.restore('broken'),P.restore(null));

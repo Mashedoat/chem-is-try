@@ -37,7 +37,7 @@ function previous(state,t=state.current){
 function dailyKey(state){
  const scope=state.scopes?.[state.current];
  const suffix=scope?'-'+(scope.map(t=>String.fromCharCode(97+sequence.indexOf(t))).join('')||'z'):'';
- return 'daily-'+state.current+'-'+state.next+suffix+'-v2'+(state.recall?'y':'n');
+ return 'daily-'+state.current+'-'+state.next+suffix+'-v2'+(state.recall?'y':'n')+(state.allowNew===false?'x':'');
 }
 function nextTopic(current,next){
  if(next!=='auto')return next;
@@ -46,7 +46,9 @@ function nextTopic(current,next){
  return sequence[sequence.indexOf(current)+1]||'none';
 }
 function advance(state,q,status,day){
- if(q.preview||q.topic==='challenge'||q.topic==='transfer')return;
+ if(q.preview||status==='linked'||q.topic==='challenge'||q.topic==='transfer')return;
+ // A single step or a correction cannot establish fluent half-equation writing.
+ if(['micro','roles','repair','synthesize'].includes(q.kind))return;
  const prev=state.memory[q.topic],success=status==='independent';
  // A missed question takes precedence over another success on the same day.
  if(prev?.day===day && success)return;
@@ -79,7 +81,7 @@ function starter(t,recall){
   });
  }
  if(t==='redox')return ['iron','chlorate'].map(id=>({...W.byId(id),id:'half-'+id,topic:'redox'}));
- if(t==='strength')return [sample('strength-iodide'),sample('strength-iodide-reverse')];
+ if(t==='strength')return [sample('strength-iodide'),sample('strength-chain')];
  if(t==='balance')return ['carbon','copper-conc'].map(name=>globalThis.ChemBalancing.byId('balance-'+name));
  return [];
 }
@@ -94,14 +96,25 @@ function plan(state,day=P.dateKey()){
  if(dueWriting)past.push('writing');
  const before=past.filter(t=>t!==next);
  const choices=before.length>=2?before:past;
- const missed=state.queue.filter(x=>x.date<day&&choices.includes(x.q.topic)&&!x.q.preview).sort((a,b)=>a.date.localeCompare(b.date));
+ const allowed=[...choices,current];
+ if(state.recall)allowed.push('writing');
+ const target=P.target(state,day,allowed);
+ const special=target||((chapter[current]&&state.recall)?P.hiddenTask(state,day):null);
+ const focus=target&&state.needs[target.skill];
+ const blocked=q=>focus&&(q.id===focus.id||globalThis.ChemReactions.ids(q).some(id=>focus.avoid.includes(id)));
+ const missed=state.queue.filter(x=>x.date<day&&choices.includes(x.q.topic)&&!x.q.preview&&!blocked(x.q)).sort((a,b)=>a.date.localeCompare(b.date));
  const due=choices.filter(t=>state.memory[t]?.due<=day).sort((a,b)=>state.memory[a].due.localeCompare(state.memory[b].due));
  const fallback=[...new Set([...prerequisites[current],...choices.slice().reverse()])].filter(t=>choices.includes(t));
  const unseen=fallback.filter(t=>!state.memory[t]);
  const future=fallback.filter(t=>state.memory[t]?.due>day).sort((a,b)=>state.memory[a].due.localeCompare(state.memory[b].due));
  const prior=[...new Set([...(dueWriting?['writing']:[]),...missed.map(x=>x.q.topic),...due,...unseen,...future])];
  if(cold&&current==='bridge'&&!missed.length&&!due.length&&prior[1]==='valence') [prior[0],prior[1]]=['valence','writing'];
- const review=prior.slice(0,2).map(t=>{
+ const review=special?[special]:[];
+ const clear=(q,used)=>!blocked(q)&&!P.exposed(state,q,day)&&!used.some(old=>P.collision(old,q));
+ // Keep yesterday's full question for a separate check after a focused exercise.
+ for(const t of prior){
+  if(review.length===2)break;
+  if(t===focus?.topic||t===special?.topic)continue;
   const err=missed.find(x=>x.q.topic===t);
   let q;
   if(err)q={...err.q};
@@ -113,14 +126,47 @@ function plan(state,day=P.dateKey()){
    q=globalThis.ChemRecall.byId(ladder[idx]);
   }else if(cold&&current==='bridge'&&t==='valence')q=globalThis.ChemBasics.valence(0);
   else q=P.draw(t,1,day+'past'+t)[0];
+  if(!clear(q,review)){
+   const alt=P.draw(t,5,day+'alternate'+t).find(x=>clear(x,review));
+   if(!alt)continue;
+   q=alt;
+  }
   const last=state.memory[t]?.day;
-  return {...q,slot:'复习',reason:err?'上次需要再练的题':t==='writing'?(writing?'换个反应，独立回忆':'先试着自己写，忘了再看提示'):due.includes(t)?last.slice(5).replace('-','/')+' 练过，今天到期':prerequisites[current].includes(t)?'本节要用到的旧知识':'回顾学过的内容'};
- });
- // If the class stays on a topic, bring back at most one earlier miss.
- const retry=state.queue.filter(x=>x.date<day&&x.q.topic===current&&!x.q.preview).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  review.push({...q,slot:'复习',reason:err?.q.id===q.id?'上次需要再练的题':t==='writing'?(writing?'换个反应，独立回忆':'先试着自己写，忘了再看提示'):due.includes(t)?last.slice(5).replace('-','/')+' 练过，今天到期':prerequisites[current].includes(t)?'本节要用到的旧知识':'回顾学过的内容'});
+ }
+ for(const t of ['element','valence']){
+  if(review.length===2)break;
+  if(!review.some(q=>q.topic===t))review.push({...P.draw(t,1,day+t)[0],slot:'复习',reason:'回顾基础'});
+ }
+ const retry=state.queue.filter(x=>x.date<day&&x.q.topic===current&&!x.q.preview&&!blocked(x.q)).sort((a,b)=>a.date.localeCompare(b.date))[0];
  const first=(!state.memory[current]&&!state.history.some(x=>x.current===current&&x.count>2))?starter(current,state.recall):[];
- const fresh=[...first,...P.draw(current,3,day+current).filter(q=>!first.some(f=>f.title===q.title))];
- const learn=retry?[{...retry.q,repeat:true},...fresh.filter(q=>q.title!==retry.q.title)]:fresh;
+ const candidates=retry?[{...retry.q,repeat:true}]:[];
+ candidates.push(...first.map(q=>({...q,intro:true})));
+ if(current==='redox'){
+  const W=globalThis.ChemRecall;
+  if(first.length){
+   for(const id of ['iodide','silver','cell'])candidates.push({...W.byId(id),id:'half-'+id,topic:current});
+  }else{
+   // One short reverse problem alongside one ordinary class exercise.
+   const bank=globalThis.ChemReverse;
+   const cycle=['repair-fe2-fe3','join-cu-ag','roles-sn-iron','repair-iodide','join-fe-iodide','combine-silver'];
+   const offset=Math.floor(Date.parse(day+'T00:00:00Z')/86400000)%cycle.length;
+   for(const id of [...cycle.slice(offset),...cycle.slice(0,offset)]){
+    const q=id==='combine-silver'?P.combined():bank.byId(id);
+    if(clear(q,[...review,...candidates])){candidates.push({...q,topic:current});break}
+   }
+  }
+ }
+ candidates.push(...P.draw(current,6,day+current));
+ const learn=[];
+ for(const strict of [true,false]){
+  for(const q of candidates){
+   if(learn.length===3)break;
+   if(learn.some(x=>x.id===q.id||x.title===q.title))continue;
+   if(strict&&!clear(q,[...review,...learn]))continue;
+   learn.push(q);
+  }
+ }
  const main=learn.slice(0,2).map(q=>({...q,slot:'巩固',reason:q.repeat?'再做一次上次卡住的题':'今天的课堂内容'}));
  const end=next==='none'?{...learn[2],slot:'拓展',preview:true,reason:'本节加练，不计分'}:
   {...preview(next,day),slot:'预习',reason:'先看例子再试，不计分'};

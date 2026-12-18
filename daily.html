@@ -30,6 +30,8 @@
 <div id="scope" class="two"></div></details>
 <label class="focus-line"><input type="checkbox" id="recall">我以前学过半反应，安排间隔复习</label>
 <p class="quiet">在两道旧题里留一个到期名额，先回忆锌铜原电池，之后换反应独立写。学校进度按上面的选择保留。</p>
+<label class="focus-line"><input type="checkbox" id="newContext">准备好后，偶尔换个情境试试</label>
+<p class="quiet">先在不同日子独立写对两组不同反应，再独立拼对一次总反应。没有待重练题时，每七天最多用一道复习题试试新情境。先从简单的数量关系开始。</p>
 <button class="primary" id="apply">按这个进度出题</button>
 </div>
 </section>
@@ -41,8 +43,8 @@
 </section>
 <details id="more">
 <summary>复习怎么排？</summary>
-<p>每天先看以前学过的内容。优先安排先前答错、看过答案或用过提示的题，然后选到期的知识点。没有记录时，从今天用得上的基础开始。</p>
-<p>同一知识点独立答对后，复习间隔从 1 天逐步延长到 3、7、14 天。答错或用过提示，隔天就可再练。一天最多选两个复习主题，排不下的顺延。预习或拓展只体验，不计入掌握情况。</p>
+<p>每天先看以前学过的内容。如果能从错答里看出具体哪一步出了问题，先换个例子练这一步，原题仍在错题本。其余错题和到期的知识点依次安排。没有记录时，从今天用得上的基础开始。</p>
+<p>同一知识点独立答对后，复习间隔从 1 天逐步延长到 3、7、14 天。答错或用过提示，隔天就可再练。当天已看过同一反应或相应半反应的讲解，再答对记为「同日跟练」，不会延长复习间隔。一天最多选两个复习主题，排不下的顺延。预习或拓展只体验，不计入掌握情况。</p>
 <div id="history"></div>
 </details>
 <footer><span>记录仅保存在当前浏览器</span><button type="button" class="link" id="clear">清除练习记录</button></footer>
@@ -76,7 +78,11 @@
 <script src="practice/balancing.js"></script>
 <script src="practice/equation.js"></script>
 <script src="practice/recall.js"></script>
+<script src="practice/reverse.js"></script>
+<script src="practice/micro.js"></script>
+<script src="practice/reactions.js"></script>
 <script src="practice/engine.js"></script>
+<script src="practice/learning.js"></script>
 <script src="practice/plan.js"></script>
 <script src="practice/app.js"></script>
 </body></html>

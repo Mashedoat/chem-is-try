@@ -27,6 +27,47 @@ function indices(count,rng){
  }
  return arr;
 }
+// Always copy before mixing. A saved set keeps its exact layout on reload.
+function fixedOrder(options){
+ return options.join('|')==='是|否'||options.every(v=>/^[+−-]?[0-9]+$/.test(v))||['增大','偏大','低于饱和'].includes(options[0]);
+}
+function prepare(q,seed){
+ const rng=random(seed+'|'+q.id),reactionId=globalThis.ChemReactions.id(q);
+ const fields=q.fields.map(f=>{
+  if(!f.options)return {...f};
+  const options=fixedOrder(f.options)?[...f.options]:indices(f.options.length,rng).map(j=>f.options[j]);
+  return {...f,options};
+ });
+ return {...q,fields,...(reactionId?{reactionId}:{})};
+}
+function arrange(questions,day,title){
+ const seed=day+'|'+title;
+ const qs=questions.map((q,i)=>prepare(q,seed+'|'+i));
+ // Within blocks of N dates each starter blank gets each of its N positions
+ // once, in a random order. The distractors are still shuffled separately.
+ const ordinal=Math.floor(Date.parse(day+'T00:00:00Z')/86400000);
+ for(const q of qs){
+  if(!q.intro||!Number.isInteger(ordinal))continue;
+  q.fields.forEach((f,i)=>{
+   const n=f.options?.length;
+   if(!n||fixedOrder(f.options))return;
+   const block=Math.floor(ordinal/n),rng=random(q.id+'|'+i+'|'+block);
+   const from=f.options.indexOf(f.answer),to=indices(n,rng)[ordinal-block*n];
+   [f.options[from],f.options[to]]=[f.options[to],f.options[from]];
+  });
+ }
+ // Avoid a constant column winning an entire curated round, even by chance.
+ const choices=qs.filter(q=>q.slot==='巩固').flatMap(q=>q.fields).filter(f=>f.options&&f.options.length>=2&&!fixedOrder(f.options));
+ if(choices.length>=3){
+  const at=choices[0].options.indexOf(choices[0].answer);
+  if(choices.every(f=>f.options.indexOf(f.answer)===at)){
+   const rng=random(seed+'|contrast'),a=choices[Math.floor(rng()*choices.length)].options;
+   const j=(at+1+Math.floor(rng()*(a.length-1)))%a.length;
+   [a[at],a[j]]=[a[j],a[at]];
+  }
+ }
+ return qs;
+}
 function draw(topic,n,seed){
  const rng=random(seed);
  if(topic==='element')return indices(B.elements,rng).slice(0,n).map((i,j)=>B.element(i,n===1?rng()<0.5:j%2===0));
@@ -38,21 +79,18 @@ function draw(topic,n,seed){
   const q=generate(rng);
   if(!seen.has(q.id)){
    seen.add(q.id);
-   // Preserve order for numeric trends and shuffle other answers to prevent position cues.
-   for(const field of q.fields)if(field.options&&!['增大','偏大','低于饱和'].includes(field.options[0])){
-    field.options=indices(field.options.length,rng).map(j=>field.options[j]);
-   }
    if(titles.has(q.title))reserve.push(q);
    else {titles.add(q.title);qs.push(q)}
   }
  }
- return qs.concat(reserve).slice(0,n);
+ return qs.concat(reserve).slice(0,n).map(q=>prepare(q,seed));
 }
 function normalize(v){return String(v??'').normalize('NFKC').trim().replaceAll('−','-').toLowerCase()}
 function matches(f,v){
  const raw=normalize(v);
  if(!raw)return false;
  if(f.options)return String(v)===f.answer;
+ if(f.mode==='net')return globalThis.ChemEquation.matchesNet(f.answer,v);
  if(f.mode==='equation')return globalThis.ChemEquation.matches(f.answer,v);
  if(f.mode!=='number') return [f.answer,...(f.aliases||[])].some(a=>normalize(a)===raw);
  let value=raw;
@@ -63,7 +101,7 @@ function matches(f,v){
  return Number.isFinite(n)&&Math.abs(n-t)<=tol+4*Number.EPSILON*Math.max(Math.abs(t),Math.abs(n));
 }
 function session(title,questions,day){
- return {title,day,questions,pos:0,summary:false,
+ return {title,day,questions:arrange(questions,day,title),layout:3,pos:0,summary:false,
   records:questions.map(q=>({values:q.fields.map(()=>''),tries:0,help:false,status:'',miss:-1}))};
 }
 function validQuestion(q){
@@ -76,12 +114,26 @@ function validSession(s){
 }
 function restore(raw){
  const state={sets:{},queue:[],memory:{},round:0,current:'bridge',recall:true,next:'auto',history:[],scopes:{}};
+ globalThis.ChemPractice.history(state,null);
  try{
   const data=JSON.parse(raw);
+  globalThis.ChemPractice.history(state,data);
   if(typeof data?.recall==='boolean')state.recall=data.recall;
   else if(globalThis.ChemPractice.sequence.includes(data?.current))state.recall=false; // Existing learners opt in independently of the new lesson order.
   for(const [k,v] of Object.entries(data?.sets||{})){
-   if(/^(daily-[a-z]+-[a-z]+(?:-[a-z]+)?(?:-v2[yn])?|drill|review|pair-[a-z]+)$/.test(k)&&validSession(v))state.sets[k]=v;
+   if(/^(daily-[a-z]+-[a-z]+(?:-[a-z]+)?(?:-v2[yn]x?)?|drill|review|pair-[a-z]+)$/.test(k)&&validSession(v)){
+    if(v.layout!==3){
+     // Migrate untouched questions only. Keep any answers/drafts in place.
+     const fresh=arrange(v.questions,v.day,v.title);
+     v.questions=v.questions.map((q,i)=>v.records[i].status||v.records[i].tries||v.records[i].values.some(Boolean)?q:fresh[i]);
+     v.layout=3;
+     if(v.day===dateKey())v.questions.forEach((q,i)=>{
+      const r=v.records[i];
+      if(r.status||r.help||r.tries)globalThis.ChemPractice.expose(state,q,v.day);
+     });
+    }
+    state.sets[k]=v;
+   }
   }
   const seq=globalThis.ChemPractice.sequence;
   for(const t of seq)if(Array.isArray(data?.scopes?.[t]))state.scopes[t]=seq.filter(x=>x!==t&&data.scopes[t].includes(x));
@@ -97,12 +149,14 @@ function restore(raw){
  }catch{}
  return state;
 }
-function add(state,q,why,date=dateKey()){
+function add(state,q,why,date=dateKey(),code){
  const prev=state.queue.findIndex(x=>x.q.id===q.id);
+ const error=code||state.queue[prev]?.error;
  if(prev!==-1)state.queue.splice(prev,1);
- state.queue.unshift({q,why,date});
+ state.queue.unshift({q,why,date,...(error?{error}:{})});
 }
-function grade(state,s,isReview=false){
+function grade(state,s,isReview=false,day=s.day||dateKey()){
+ const P=globalThis.ChemPractice;
  const q=s.questions[s.pos],r=s.records[s.pos];
  if(r.status)return {type:'finished'};
  const blank=r.values.findIndex(v=>!normalize(v));
@@ -110,19 +164,29 @@ function grade(state,s,isReview=false){
  const bad=q.fields.findIndex((f,i)=>!matches(f,r.values[i]));
  r.tries++;r.miss=bad;
  if(bad>=0){
-  r.help=true;if(!q.preview)add(state,q,'答错过');return {type:'wrong',at:bad};
+  r.help=true;
+  P.miss(state,q,r,bad,day);
+  if(!q.preview)add(state,q,'答错过',day,r.error);
+  P.expose(state,q,day);
+  return {type:'wrong',at:bad};
  }
- r.status=r.help?'assisted':'independent';
- if(!q.preview&&!r.help&&(isReview||q.slot==='复习'||q.repeat))state.queue=state.queue.filter(x=>x.q.id!==q.id);
+ r.status=r.help?'assisted':!q.preview&&P.exposed(state,q,day)?'linked':'independent';
+ P.report(state,q,r,day,isReview);
+ P.expose(state,q,day);
+ if(!q.preview&&r.status==='independent'&&(isReview||q.slot==='复习'||q.repeat))state.queue=state.queue.filter(x=>x.q.id!==q.id);
  return {type:'correct'};
 }
-function reveal(state,s){
+function reveal(state,s,day=s.day||dateKey()){
  const q=s.questions[s.pos],r=s.records[s.pos];
- if(!r.status){r.status='revealed';if(!q.preview)add(state,q,'看过解答')}
+ if(!r.status){
+  r.status='revealed';
+  if(!q.preview)add(state,q,'看过解答',day,r.error);
+  globalThis.ChemPractice.expose(state,q,day);
+ }
 }
 function prompt(q){
  return ['请陪我做一道高中化学题。每次只问一个小问题，先等我回答。答错时只指出第一处问题，给一个具体提示，允许我重试。我说“看解答”或完成后，请给出完整答案、逐步推导和单位检查。不要替我编造作答。','',q.title,q.example||'',q.stem,
   ...q.fields.map((f,i)=>(i+1)+'）'+f.label+(f.unit?'（'+f.unit+'）':'')+(f.options?'　'+f.options.join(' ／ '):''))].join('\n');
 }
-globalThis.ChemPractice={labels,key,dateKey,draw,matches,session,restore,add,grade,reveal,prompt};
+globalThis.ChemPractice={labels,key,dateKey,draw,prepare,matches,session,restore,add,grade,reveal,prompt};
 })();
