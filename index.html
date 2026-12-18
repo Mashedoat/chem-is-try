@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chem is Try · 高中化学互动学案</title>
-<meta name="description" content="高中化学互动学案与变式练习。用图解、手写推导和短实验学会追踪物质的去向。">
+<meta name="description" content="五道题跟上高中化学课堂进度。复习旧知识、巩固当堂内容，再看一例、试一题。">
 <style>
 *{box-sizing:border-box}
 :root{--blue:#274bce;--ink:#15294a;--dim:#536581;--line:#dbe3f0;--paper:#f8fafd}
@@ -23,12 +23,31 @@ nav{gap:32px;font-weight:550;font-size:15px} nav a,nav button{width:auto;display
 nav button:hover,nav a:hover,nav button[aria-pressed=true]{color:var(--blue)}
 nav button[aria-pressed=true]:after{content:"";height:3px;position:absolute;bottom:-16px;left:0;right:0;background:var(--blue)}
 nav svg{width:18px}
-.hero{margin:32px 0 39px;border-radius:26px;position:relative;overflow:hidden;background:#e2ecff;isolation:isolate;display:grid;grid-template-columns:1.04fr 1fr;align-items:center}
+.hero{margin:32px 0 16px;border-radius:26px;position:relative;overflow:hidden;background:#e2ecff;isolation:isolate;display:grid;grid-template-columns:1.04fr 1fr;align-items:center}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#91aeea 1.05px, transparent 1.25px);background-size:18px 18px;opacity:.53;mask-image:linear-gradient(to right,transparent 26%,#000 87%)}
 .pitch{padding:40px 0 40px 9%;z-index:1}.kicker{color:var(--blue);font-size:14px;letter-spacing:.03em;display:flex;align-items:center;gap:10px;font-weight:650}.kicker:before{content:"";height:2px;background:var(--blue);width:26px}
 h1{font-size:clamp(32px,3.75vw,49px);line-height:1.27;margin:16px 0 13px;font-weight:800;letter-spacing:-.04em}.pitch p{font-size:16px;color:#3f577b}
 .primary{display:inline-flex;width:fit-content;max-width:194px;min-height:46px;margin-top:27px;padding:10px 23px;gap:20px;border-radius:12px;background:var(--blue);color:white;font-weight:600;box-shadow:0 4px 9px #264acb18}
-.primary:hover{background:#1737ac}.primary:hover svg{transform:translateX(3px)}.art{width:100%;padding:3% 4% 0 0}
+.primary:hover{background:#1737ac}.primary:hover svg{transform:translateX(3px)}
+.experiment{display:block;text-align:center;padding:18px 6% 21px 0;color:#183f9f}
+.art{width:100%;max-width:450px;margin:0 auto}
+.experiment span{display:inline-block;background:#ffffffd9;font-size:14px;font-weight:600;padding:8px 16px;border-radius:12px;line-height:1.6}
+.experiment:hover span{background:white;text-decoration:underline;text-underline-offset:4px}
+.experiment svg{height:auto}
+.experiment i{font-style:normal;color:var(--blue)}
+.schedule{display:flex;align-items:center;gap:18px;margin:12px 0 8px;flex-wrap:wrap}
+.schedule span{font-size:16px;font-weight:550;white-space:nowrap}
+.schedule b{font:bold 22px/1.2 Arial,sans-serif;color:var(--blue);margin-right:4px}
+.shortcuts{margin:0 0 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shortcuts a{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px 20px}
+.shortcuts a:hover{border-color:#9bb2e8;box-shadow:0 4px 12px #274bce0c}
+.shortcuts a:after{content:'›';font:25px/1 Arial,sans-serif;margin-left:auto;color:#6e82a8}
+.shortcuts strong{font-size:17px;display:block}
+.shortcuts small{color:var(--dim);font-size:13px;display:block;margin-top:2px}
+.shortcuts svg{width:44px;height:44px;padding:10px;flex-shrink:0;border-radius:12px;color:#3159b5;background:#e9efff}
+.shortcuts a:nth-child(2) svg{background:#e1f6ed;color:#11765d}
+.shortcuts a:nth-child(3) svg{background:#fff0df;color:#a85617}
+#hero[hidden]+.shortcuts{display:none}
 .headline{justify-content:space-between;gap:18px;flex-wrap:wrap}
 h2{font-size:27px;display:flex;gap:13px;align-items:center}
 #total{font-size:14px;color:var(--dim);font-weight:400}
@@ -54,10 +73,21 @@ summary{cursor:pointer}details a{display:block;padding:6px 0;color:var(--blue);t
 footer{justify-content:space-between;gap:1em;font-size:13px;color:var(--dim);padding:22px 0 38px;border-top:1px solid var(--line);margin-top:44px}
 #catalog{scroll-margin-top:16px}
 #notice{font-size:14px;color:#8e4117}
-@media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}.pitch{padding:32px 0 32px 8%}.hero{margin:22px 0 32px}.pitch p{font-size:14px}.categories button{padding:6px 13px}nav{gap:20px}}
-@media(max-width:700px){header .wrap{min-height:64px}.logo{font-size:19px;gap:6px}.logo svg{width:31px;height:31px}nav{font-size:14px;gap:16px;display:grid;width:144px;grid-template-columns:3em 2em 3em}nav svg{display:none}nav button,nav a{width:auto;min-width:0;font-size:inherit}nav button[aria-pressed=true]:after{bottom:-9px}.hero{display:flex;flex-direction:column;align-items:stretch;margin-top:17px;border-radius:20px}.pitch{padding:24px 23px 0}.kicker{font-size:13px}h1{font-size:clamp(25px,7.5vw,39px);margin:12px 0 9px}.primary{margin-top:17px;font-size:15px;min-height:43px;padding:8px 16px}.art{width:min(95%,365px);align-self:center;margin:-5px auto 0;padding:0}.hero:before{mask-image:linear-gradient(140deg,transparent 33%,#000)}.headline{gap:12px}.search{width:100%}.grid{grid-template-columns:1fr;gap:12px}article{padding:17px 19px}article h3{margin-top:11px;font-size:19px}article p{margin-bottom:10px}h2{font-size:23px}.categories{margin:14px 0 18px;gap:7px}.categories{display:grid;grid-template-columns:repeat(3,1fr)}.categories button{width:100%;font-size:13px;min-height:36px;padding:5px 4px}footer{flex-wrap:wrap}.tile{padding:9px}}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}.pitch{padding:32px 0 32px 8%}.hero{margin:22px 0 14px}.pitch p{font-size:14px}.categories button{padding:6px 13px}nav{gap:20px}.shortcuts{gap:10px}.shortcuts a{padding:14px;gap:10px}.shortcuts small{font-size:12px}.shortcuts a:after{display:none}.experiment span{font-size:13px;padding:8px 10px}}
+@media(max-width:700px){header .wrap{min-height:64px}.logo{font-size:19px;gap:6px}.logo svg{width:31px;height:31px}nav{font-size:14px;gap:16px;display:grid;width:144px;grid-template-columns:3em 2em 3em}nav svg{display:none}nav button,nav a{width:auto;min-width:0;font-size:inherit}nav button[aria-pressed=true]:after{bottom:-9px}.hero{display:flex;flex-direction:column;align-items:stretch;margin-top:17px;border-radius:20px}.pitch{padding:24px 23px 0}.kicker{font-size:13px}h1{font-size:clamp(25px,7.5vw,39px);margin:12px 0 9px}.primary{margin-top:17px;font-size:15px;min-height:43px;padding:8px 16px}
+.experiment{padding:5px 12px 16px}
+.art{width:min(95%,365px);max-height:160px}
+.schedule{gap:14px;margin:9px 0}
+.schedule span{font-size:14px}
+.schedule b{font-size:19px}
+.shortcuts{gap:8px;margin-bottom:27px}
+.shortcuts a{flex-direction:column;gap:6px;text-align:center;padding:12px 4px;border-radius:14px}
+.shortcuts svg{width:36px;height:36px;padding:8px;border-radius:11px}
+.shortcuts strong{font-size:14px}
+.shortcuts small{display:none}
+.hero:before{mask-image:linear-gradient(140deg,transparent 33%,#000)}.headline{gap:12px}.search{width:100%}.grid{grid-template-columns:1fr;gap:12px}article{padding:17px 19px}article h3{margin-top:11px;font-size:19px}article p{margin-bottom:10px}h2{font-size:23px}.categories{margin:14px 0 18px;gap:7px}.categories{display:grid;grid-template-columns:repeat(3,1fr)}.categories button{width:100%;font-size:13px;min-height:36px;padding:5px 4px}footer{flex-wrap:wrap}.tile{padding:9px}}
 @media(max-width:390px){.logo{font-size:17px}nav{width:128px;gap:12px;font-size:13px}.pitch{padding:20px 17px 0}.categories button{padding:5px 3px}}
-@media print{header,footer,.hero,.fav,.search,.categories{display:none}.grid{display:block}article{break-inside:avoid}}
+@media print{header,footer,.hero,.shortcuts,.fav,.search,.categories{display:none}.grid{display:block}article{break-inside:avoid}}
 </style></head>
 <body>
 <header><div class="wrap">
@@ -68,10 +98,12 @@ footer{justify-content:space-between;gap:1em;font-size:13px;color:var(--dim);pad
 </div></header>
 <main class="wrap">
 <section class="hero" id="hero">
-<div class="pitch"><div class="kicker">互动实验　/　沉淀溶解平衡</div>
-<h1>水量翻倍，<br>沉淀剂也要加倍吗？</h1>
-<p>两杯水含有等量的镁离子。改变水量，追踪氟离子的去向。</p>
-<a href="lab.html" class="primary">动手试一试 <svg width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div>
+<div class="pitch"><div class="kicker">高中化学　/　每天 5 题</div>
+<h1>今日小练</h1>
+<div class="schedule"><span><b>2</b> 题复习</span><span><b>2</b> 题巩固</span><span><b>1</b> 题预习</span></div>
+<p>可调整课堂进度。预习有例题，不计分。</p>
+<a href="daily.html#today" class="primary">开始今日小练 <svg width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div>
+<a class="experiment" href="lab.html" aria-label="互动实验，水量翻倍，沉淀剂也要加倍吗？">
 <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 327" role="img" aria-label="两个烧杯，甲中有 1 升水样，乙中有 2 升水样，镁离子物质的量相同">
 <path d="M55 287H545" stroke="#3155b5" opacity=".26" stroke-width="1.4"/>
 <g stroke="#3052a3" fill="none" stroke-width="2"><path d="M40 152h16m-8-8v16M504 35h16m-8-8v16M268 213h19m-9.5-9.5v19"/><path stroke-dasharray="5 5" d="M251 138q20-18 47 0"/><path d="M288 138l10 1-1-10"/></g>
@@ -110,10 +142,16 @@ footer{justify-content:space-between;gap:1em;font-size:13px;color:var(--dim);pad
 </g>
 <g transform="translate(252 61) rotate(11 31 25)"><rect x="0" y="0" rx="14" width="65" height="34" fill="#ffdf71" stroke="#27468d" stroke-width="2"/><text x="32" y="23" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#243c76">Mg²⁺</text></g>
 <g transform="translate(471 181) rotate(-13 25 20)"><rect rx="15" width="49" height="34" fill="white" stroke="#27468d" stroke-width="2"/><text x="25" y="23" font-family="Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="bold" fill="#243c76">F⁻</text></g></svg>
-
+<span>水量翻倍，沉淀剂也要加倍吗？ <i>试一试 →</i></span>
+</a>
 </section>
+<div class="shortcuts" role="group" aria-label="练习入口">
+<a href="daily.html#topics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4.5"/><path d="M11 13 21 3m-4 0v4h4"/></svg><span><strong>专项练习</strong><small>选一个知识点集中练</small></span></a>
+<a href="daily.html#challenge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-13 4 7 3-5 6 11ZM9 6V2h5v3H9m4 8 1.5 2.5M6 12h6"/></svg><span><strong>综合挑战</strong><small>改一个条件，再做一次</small></span></a>
+<a href="daily.html#review"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.6 9a9 9 0 1 1-.3 5m5.2-1.5 2.5 2.5 5-5"/></svg><span><strong>错题重练</strong><small>遮住答案，独立重做</small></span></a>
+</div>
 <section id="catalog">
-<div class="headline"><h2><span id="name">全部学案</span><span role="status" id="total"></span></h2>
+<div class="headline"><h2><span id="name">知识课堂</span><span role="status" id="total"></span></h2>
 <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="搜索学案" placeholder="搜索知识点，如滴定、Ksp" autocomplete="off"></label></div>
 <div class="categories" aria-label="学案主题"></div>
 <p id="notice" role="status"></p>
@@ -166,7 +204,7 @@ function render(){
  const q=$('#query').value.trim().toLowerCase();
  const show=lessons.filter(([id,t,title,intro,meta,extra,versions])=>
  (!savedOnly||bookmarks.has(id))&&(!topic||topic===t)&&[topics[t],title,intro,meta,extra,...(versions||[]).map(a=>a[1])].join(' ').toLowerCase().includes(q));
- $('#name').textContent=savedOnly?'我的收藏':'全部学案';
+ $('#name').textContent=savedOnly?'我的收藏':'知识课堂';
  $('#total').textContent=show.length+' 组';
  $('#empty').hidden=show.length>0;
  $('#empty p').textContent=savedOnly&&!bookmarks.size?'还没收藏学案。点学案右上方的书签就能放到这里。':'没有匹配的学案，试试其他关键词。';
@@ -190,7 +228,8 @@ function go(saved){
  $('#stars').setAttribute('aria-pressed',saved);$('#all').setAttribute('aria-pressed',!saved);
  $('#query').value='';cats[0].click();
 }
-$('#stars').onclick=()=>go(true);$('#all').onclick=()=>go(false);$('#reset').onclick=()=>go(false);
+$('#stars').onclick=()=>go(true);
+$('#all').onclick=$('#reset').onclick=()=>{go(false);$('#catalog').scrollIntoView?.()};
 $('#query').oninput=render;
 cats[0].click();
 </script>

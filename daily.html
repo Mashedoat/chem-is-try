@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="按今天的课堂进度，每天复习两题、巩固两题、预习一题。">
+<meta name="color-scheme" content="light">
+<title>今日小练 · Chem is Try</title>
+<link rel="stylesheet" href="practice/daily.css">
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#284bd0"/><g fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8h10m-8 0v10l-7 11q-1 3 2 3h16q3 0 2-3l-7-11V8"/><path d="M14 23q4-2 6 0t6 0"/></g><circle cx="18" cy="27" r="1.6" fill="#8eefd1"/><circle cx="27" cy="15" r="2.2" fill="#ffdc66"/></svg>Chem <b>is</b> Try</a>
+<a href="index.html#catalog" class="quiet web">知识课堂 ↗</a></div></header>
+<main class="wrap">
+<nav aria-label="切换练习"><a href="#today">今日小练</a><a href="#topics">专项练习</a><a href="#challenge">综合挑战</a><a href="#review">错题重练<span id="badge"></span></a></nav>
+<p class="warning" id="warning" role="status" hidden></p>
+<section id="plan" hidden>
+<div class="row"><div><p class="eyebrow" id="date"></p><h1 id="current"></h1></div>
+<button type="button" id="toggle" class="outline" aria-controls="settings" aria-expanded="false">调整进度 <span aria-hidden="true">⌄</span></button></div>
+<p class="quiet" id="subtitle"></p>
+<div id="settings" hidden>
+<div class="two">
+<label>今天学到<select id="now"></select></label>
+<label>下一节<select id="upcoming"></select></label>
+</div>
+<p class="quiet">按老师实际讲课顺序选。下节还没定时，可以先选本节拓展。切回同一进度可接着做今天的题。</p>
+<details id="coverage"><summary>调整可复习的旧课</summary>
+<p class="quiet">按本节保存。可以去掉没学过的内容，或勾选提前学过的课。元素和化合价作为基础补充，下一节留给预习。</p>
+<div id="scope" class="two"></div></details>
+<button class="primary" id="apply">按这个进度出题</button>
+</div>
+</section>
+<div id="hub"></div>
+<section id="session" hidden>
+<div class="row" id="sessionHeader"><button id="leave" class="link">← 返回</button><b id="sessionTitle"></b></div>
+<div id="path" aria-label="练习进度"></div>
+<div id="card"></div>
+</section>
+<details id="more">
+<summary>复习怎么排？</summary>
+<p>每天先看以前学过的内容。优先安排先前答错、看过答案或用过提示的题，然后选到期的知识点。没有记录时，从今天用得上的基础开始。</p>
+<p>同一知识点独立答对后，复习间隔从 1 天逐步延长到 3、7、14 天。答错或用过提示，隔天就可再练。一天最多选两个复习主题，排不下的顺延。预习或拓展只体验，不计入掌握情况。</p>
+<div id="history"></div>
+</details>
+<footer><span>记录仅保存在当前浏览器</span><button type="button" class="link" id="clear">清除练习记录</button></footer>
+<noscript>请在浏览器中打开，并允许 JavaScript 运行。</noscript>
+</main>
+<dialog id="coach" aria-labelledby="coachTitle">
+<div class="row"><h2 id="coachTitle">带去豆包陪练</h2><button id="close" aria-label="关闭">×</button></div>
+<p class="quiet">这里只复制题目和陪练要求。你的答案、错题记录和课堂进度都不会发送给外部服务。</p>
+<textarea id="prompt" rows="9" readonly aria-label="可以复制的陪练提示词"></textarea>
+<div class="row"><button class="primary" id="copy">复制题目和要求</button><span id="copied" role="status"></span></div>
+</dialog>
+<template id="curves">
+<svg class="plot" viewBox="0 0 340 200" role="img" aria-label="SO₂ 的量逐渐下降，SO₃ 的量逐渐上升。两条曲线在第 2 分钟相交，第 4 分钟后均保持水平。">
+<g stroke="#bdcde9" stroke-dasharray="4 4" fill="none"><path d="M126 26V164M218 26V164"/></g>
+<path d="M34 24V164H318" stroke="#59749a" fill="none" stroke-width="1.4"/>
+<g font-size="12" fill="#334f79"><text x="12" y="16">n / mol</text><text x="22" y="181">0</text><text x="122" y="181">2</text><text x="214" y="181">4</text><text x="280" y="181">t / min</text></g>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M34 33 Q80 73 126 93 Q172 113 218 113 H308" stroke="#284bd0"/>
+<path d="M34 153 Q80 113 126 93 Q172 73 218 73 H308" stroke="#007e6c" stroke-dasharray="7 4"/>
+</g><g font-size="14" font-weight="600"><text x="266" y="64" fill="#007564">SO₃</text><text x="266" y="134" fill="#284bd0">SO₂</text></g>
+</svg>
+</template>
+<script src="practice/basics.js"></script>
+<script src="practice/core.js"></script>
+<script src="practice/transfer.js"></script>
+<script src="practice/extension.js"></script>
+<script src="practice/titration.js"></script>
+<script src="practice/challenges.js"></script>
+<script src="practice/peek.js"></script>
+<script src="practice/engine.js"></script>
+<script src="practice/plan.js"></script>
+<script src="practice/app.js"></script>
+</body></html>
