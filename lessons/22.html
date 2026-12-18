@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>化学错题本 · 逐步自查｜Chem is Try</title>
+<style>
+:root{--ink:#223a4b;--red:#993e36;--line:#ded7cd;--muted:#605d58;--sage:#2f675b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 'Songti SC','Noto Serif CJK SC','STSong',serif;background:#ece9e4;color:#292929}
+main{max-width:930px;margin:28px auto;padding:28px clamp(18px,5.3vw,64px) 44px;background:#fcfaf6;box-shadow:0 8px 28px #2b180a0d}
+nav,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}
+nav,footer,.micro,small,select,input,button,progress{font-family:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+nav,footer,.micro,small{color:var(--muted);font-size:14px;line-height:1.65}
+nav{border-bottom:1px solid var(--line);padding-bottom:14px}
+nav span{color:var(--red);letter-spacing:.08em;font-size:12px;font-weight:bold}
+a{color:var(--ink);text-underline-offset:4px}
+h1,h3,strong,b{color:var(--ink)}
+h1{font-size:clamp(25px,5vw,33px);letter-spacing:.035em;text-align:center;margin:28px 0 5px;line-height:1.45}
+.lead{margin:0 auto 24px;text-align:center;color:var(--muted);font-size:15px}
+h2{font-size:21px;color:var(--red);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin:26px 0 14px;line-height:1.5}
+h3,p{margin:5px 0}
+h3{font-size:17px}
+section{break-inside:avoid}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.paper,.callout{padding:15px 18px;margin-top:12px}
+.paper{background:white;border:1px solid var(--line);border-radius:9px}
+.callout{background:#f3eee8;border-left:4px solid var(--red)}
+label{display:flex;gap:10px;align-items:baseline;min-height:39px;padding:6px 0;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;align-self:flex-start;margin:5px 0 0;accent-color:var(--sage);cursor:pointer;flex-shrink:0}
+button,input:not([type=checkbox]),select{font-size:16px;border:1px solid #c7c0b7;border-radius:6px;color:var(--ink);background:white;padding:8px 12px;min-height:44px}
+button,select{cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}
+button.primary{background:var(--ink);color:white;border-color:var(--ink);font-weight:600}
+button.primary:hover{background:#365668}
+button.minor{background:none;border-color:transparent;color:var(--red);font-size:14px}
+button.minor:hover{border-color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #b26034;outline-offset:3px}
+summary{color:var(--ink);cursor:pointer;font-weight:700;padding:8px 0}
+details p{margin-bottom:12px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+#storage{margin-top:6px}
+
+.field{display:block;font-size:15px;padding:4px 0}
+.field input,.field select{display:block;width:100%;min-width:0;max-width:100%;margin-top:4px}
+#steps label+label{border-top:1px dotted var(--line)}
+#steps label:has(:checked){color:var(--sage)}
+#trace{font-size:15px;margin-bottom:12px}
+#status{color:var(--sage);font-weight:bold}
+#log article{break-inside:avoid}
+#log article.done{border-left:4px solid var(--sage)}
+#log b{margin-right:8px}
+#log .flex{margin-top:6px}
+#log label{color:var(--sage);font-size:15px}
+@media print{form,.clear{display:none}}
+
+@media(max-width:660px){main{margin:0;padding:18px 16px 32px}.grid{grid-template-columns:1fr;gap:4px}.paper,.callout{padding:12px 14px}nav span{font-size:11px}.lead{text-align:left}h2{font-size:19px}}
+@media print{body,main{padding:0;margin:0;background:white;box-shadow:none}nav,footer,button,#storage{display:none}h1{margin-top:0}details[open]{break-inside:avoid}body{font-size:11pt}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<nav><a href="../index.html">← 返回学案库</a><span>CHEM IS TRY　/　自主学习</span></nav>
+<h1>化学错题本 · 逐步自查</h1>
+<p class="lead">找出原答案里第一处走偏的地方，再给这道题安排一次独立重做。</p>
+
+<form id="record">
+<h2>一、回看原来的步骤</h2>
+<div class="grid">
+<label class="field">作答日期<input type="date" id="date" required></label>
+<label class="field">题号（选填）<input type="number" id="number" min="1" max="9999" inputmode="numeric" placeholder="如 12"></label>
+<label class="field">知识模块<select id="area">
+<option>基础概念</option><option>元素与化合物</option><option>氧化还原</option><option>化学反应速率与平衡</option><option>水溶液中的离子平衡</option><option>电化学</option><option>化学实验</option><option>其他</option>
+</select></label>
+<label class="field">题型<select id="kind"></select></label>
+</div>
+<div class="paper">
+<div class="flex"><b>原作答里做到了哪些？</b><small id="count" aria-live="polite"></small></div>
+<p class="micro">只勾选第一次做题时完成的步骤。改换题型会换一份清单。</p>
+<div id="steps"></div>
+</div>
+<div class="callout" id="trace" aria-live="polite"></div>
+<h2>二、记录主要错因</h2>
+<label class="field">这次最先出错的环节<select id="cause" required>
+<option value="">选择一项</option>
+<option>A　概念或方法不熟</option><option>B　跳过必要步骤</option><option>C　计算或配平失误</option><option>D　解释或表达不完整</option><option>E　漏读条件或设问</option>
+</select></label>
+<p class="micro">所有步骤都做了却仍然答错，记录会额外标上 P。下次先复查原理、计算和表达。</p>
+<div class="flex" style="margin-top:16px"><button type="submit" class="primary">记入错题本</button><span id="status" role="status"></span></div>
+</form>
+<h2>三、遮住答案，再做一遍</h2>
+<div class="flex"><span id="stats" class="micro"></span><button class="minor clear" type="button" id="clear">清除全部记录</button></div>
+<div id="log"></div>
+<details><summary>积累两三批记录后，怎么复盘？</summary>
+<p>先看同类题里是否反复漏掉某一步。假如工业流程题总是在过滤后跟错物质，下次先分别写出滤液和滤渣。如果同一模块多次标有 P，就带上原题和推导，针对具体知识点请教老师。</p>
+</details>
+
+<footer><a href="23.html">化学两周训练计划 →</a><span>本页无上传功能</span></footer>
+<p class="micro" id="storage" role="status">记录仅存于当前浏览器，清除网站数据后会丢失。共用设备请在离开前清除记录。</p>
+<noscript>请在浏览器中启用 JavaScript 后使用互动功能。</noscript>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const key = 'cit.practice.22.v1'
+function warn() {
+  $('storage').textContent = '当前浏览器无法保存记录，刷新或关闭页面后改动会丢失。'
+}
+function read(){
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || '[]')
+    return Array.isArray(data) ? data : []
+  } catch { warn(); return [] }
+}
+function save(data){
+  try {
+    if (data.length) localStorage.setItem(key,JSON.stringify(data))
+    else localStorage.removeItem(key)
+  } catch { warn() }
+}
+
+const checks = {
+  '选择题': ['读完题干，圈出“正确”“错误”“一定”等限定词。','读到最后一个选项再作决定。','每个选项都标出 √、× 或 ？。','回查存疑项的依据，再核对单选或多选要求。'],
+  '氧化还原与方程式': ['标出关键元素反应前后的化合价。','判断化合价升降，指出谁被氧化、谁被还原。','配平得失电子数。','按反应介质补齐其他微粒，配平系数。','回查两边的原子数和电荷总数。'],
+  '实验设计': ['说明实验要检验或测定什么。','写清试剂、操作顺序与必要的条件。','写出可观察的实验现象。','检查干扰因素，必要时增加排除步骤。','用实验现象和化学原理推出结论。'],
+  '工业流程': ['圈出原料、杂质、目标产物和题目所求。','在每个箭头旁写明加入的物质与反应条件。','写清各步反应或分离的目的。','标明滤液、滤渣和循环物各自的去向。','沿目标元素走一遍，核对守恒关系。'],
+  '图像与综合推导': ['读出横纵轴、单位与曲线对应的物质。','说清起点、交点、转折处和终点的含义。','分清纵坐标的值、变化量和斜率。','写出所用的化学原理或守恒关系。','将推导结果与题目所求的物质和单位逐项核对。']
+}
+for (const name of Object.keys(checks)) $('kind').add(new Option(name,name))
+const today = new Date()
+$('date').value = new Date(today - today.getTimezoneOffset()*60000).toISOString().slice(0,10)
+function refresh(){
+  const boxes = Array.from($('steps').querySelectorAll('input'))
+  const missed = boxes.map((box,i) => box.checked ? -1 : i).filter(i => i >= 0)
+  $('count').textContent = (boxes.length - missed.length)+' / '+boxes.length
+  $('trace').textContent = missed.length ? '优先回看第 '+(missed[0]+1)+' 步。'+checks[$('kind').value][missed[0]] : 'P　步骤齐全仍出错。请在下面选出具体错因。'
+  return missed
+}
+function change(){
+  $('steps').replaceChildren()
+  for(const prompt of checks[$('kind').value]){
+    const label=document.createElement('label'), box=document.createElement('input')
+    box.type='checkbox'
+    label.append(box,prompt)
+    $('steps').append(label)
+  }
+  refresh()
+}
+$('kind').onchange=change
+$('steps').onchange=refresh
+let entries=read().filter(row=>row && Object.hasOwn(checks,row.kind) && Array.isArray(row.missed))
+function commit(){ save(entries); render() }
+function render(){
+  const log=$('log')
+  log.replaceChildren()
+  $('clear').disabled=!entries.length
+  const todo=entries.filter(row=>!row.done).length
+  $('stats').textContent='待重做 '+todo+' 题　已独立重做 '+(entries.length-todo)+' 题'
+  if(!entries.length) log.textContent='记入第一题后，这里会列出要回看的步骤。'
+  entries.forEach((row,i)=>{
+    const item=document.createElement('article')
+    item.className='paper'+(row.done ? ' done':'')
+    function part(tag,text,cls=''){
+      const el=document.createElement(tag)
+      el.className=cls
+      el.textContent=text
+      item.append(el)
+      return el
+    }
+    part('small',row.date+'　'+row.area+' · '+row.kind+(row.number ? '  第 '+row.number+' 题':''))
+    part('h3',row.cause)
+    part('p',row.missed.length ? '回看第 '+row.missed.map(n=>n+1).join('、')+' 步。'+checks[row.kind][row.missed[0]] : 'P　步骤齐全仍出错。复核每一步使用的依据。')
+    const actions=part('div','','flex')
+    const label=document.createElement('label'), done=document.createElement('input'), del=document.createElement('button')
+    done.type='checkbox'
+    done.checked=row.done
+    done.onchange=()=>{row.done=done.checked;commit();$('log').querySelectorAll('input')[i].focus({preventScroll:true})}
+    label.append(done,'已独立重做')
+    del.type='button'
+    del.textContent='删除'
+    del.className='minor'
+    del.onclick=()=>{if(confirm('删除这一条记录？')){entries.splice(i,1);commit();$('status').textContent='已删除这一条。'}}
+    actions.append(label,del)
+    log.append(item)
+  })
+}
+$('record').onsubmit=event=>{
+  event.preventDefault()
+  entries.unshift({date:$('date').value, number:$('number').value, area:$('area').value,kind:$('kind').value,cause:$('cause').value,missed:refresh(),done:false})
+  commit()
+  $('status').textContent='已记入，共 '+entries.length+' 题。'
+  $('cause').value=''
+  $('number').value=''
+  change()
+}
+$('clear').onclick=()=>{if(confirm('清除本页的全部错题记录？清除后无法恢复。')){entries=[];commit();$('status').textContent='错题记录已清除。'}}
+change()
+render()
+
+</script></body></html>

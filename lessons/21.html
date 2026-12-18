@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>工业制硫酸｜一股气体走到底</title>
+<style>
+  :root{
+    --bg:#f7f8fb;
+    --paper:#ffffff;
+    --ink:#20242b;
+    --muted:#667085;
+    --line:#d9dee8;
+    --soft:#eef2f7;
+    --accent:#3f5f8f;
+    --accent2:#7a5c45;
+    --good:#2f6b4f;
+    --warn:#9a6b2f;
+    --bad:#8c4a4a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.65;
+  }
+  .wrap{max-width:1080px;margin:28px auto;padding:0 18px 56px}
+  header{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 30px 24px;
+    box-shadow:0 10px 30px rgba(32,36,43,.06);
+  }
+  h1{margin:0 0 10px;font-size:34px;letter-spacing:.5px}
+  h2{margin:0 0 14px;font-size:24px}
+  h3{margin:0 0 10px;font-size:18px}
+  p{margin:8px 0}
+  .lead{font-size:18px;color:#3b4250}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tag{padding:5px 10px;border-radius:999px;background:var(--soft);color:#4f5968;font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 24px;
+    box-shadow:0 8px 22px rgba(32,36,43,.045);
+  }
+  .callout{
+    border-left:4px solid var(--accent);
+    background:#f5f8fc;
+    padding:13px 16px;
+    border-radius:10px;
+    margin:12px 0;
+  }
+  .warn{border-left-color:var(--warn);background:#fbf7f0}
+  .bad{border-left-color:var(--bad);background:#fbf3f3}
+  .good{border-left-color:var(--good);background:#f3f8f5}
+  .eq{
+    font-family:"Cambria Math","Times New Roman",serif;
+    font-size:20px;
+    background:#fafbfc;
+    border:1px solid #e7eaf0;
+    border-radius:10px;
+    padding:8px 12px;
+    display:inline-block;
+    margin:5px 0;
+  }
+  .mini{font-size:14px;color:var(--muted)}
+  .k4{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin:14px 0;
+  }
+  .k4 > div{
+    padding:12px 10px;
+    background:#fafbfc;
+    border:1px solid var(--line);
+    border-radius:12px;
+    min-height:86px;
+  }
+  .k4 b{display:block;margin-bottom:5px}
+  svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+  .flowbox{fill:#fff;stroke:#c8cfda;stroke-width:2}
+  .flowtitle{font-size:17px;font-weight:700;fill:#20242b}
+  .flowsub{font-size:13px;fill:#667085}
+  .arrow{stroke:#667085;stroke-width:3;fill:none;marker-end:url(#arrow)}
+  .chem{font-size:13px;fill:#3f5f8f;font-weight:600}
+  .stepchip{font-size:12px;fill:#fff}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  button{
+    appearance:none;border:1px solid #cbd2df;background:#fff;color:#263243;
+    border-radius:10px;padding:9px 13px;font-size:14px;cursor:pointer
+  }
+  button:hover{background:#f6f8fb}
+  .hidden{display:none}
+  .quiz{counter-reset:q}
+  .q{
+    border-top:1px dashed #d9dee8;
+    padding:14px 0;
+  }
+  .q:first-child{border-top:none;padding-top:0}
+  .q b::before{counter-increment:q;content:counter(q) "．";color:#667085}
+  details{
+    margin-top:8px;background:#fafbfc;border:1px solid #e5e8ef;
+    border-radius:10px;padding:8px 12px
+  }
+  summary{cursor:pointer;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  th,td{border:1px solid #dce1e9;padding:9px 10px;vertical-align:top}
+  th{background:#f6f8fb;text-align:left}
+  .footer{color:var(--muted);font-size:13px;margin-top:20px;text-align:center}
+  .teacher{margin-top:16px;padding-top:16px;border-top:1px dashed #d9dee8}
+  .bigQ{font-size:22px;font-weight:800;color:#34445c}
+  .em{font-weight:700;color:#34445c}
+  @media (max-width:760px){
+    h1{font-size:28px}
+    .k4{grid-template-columns:1fr 1fr}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;margin:0;padding:0}
+    header,.card{box-shadow:none;border-color:#cfd5df}
+    button{display:none}
+    .grid{gap:10px}
+    .card{break-inside:avoid}
+    details{display:block}
+    details > *{display:block !important}
+    summary{list-style:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>工业制硫酸：一股气体走到底</h1>
+  <p class="lead">这份讲义只做一件事：<b>不背散点，顺着气体和物料一步一步走。</b></p>
+  <div class="tagrow">
+    <span class="tag">主线：SO₂ → SO₃ → H₂SO₄</span>
+    <span class="tag">重点：转化器</span>
+    <span class="tag">重点：催化剂与平衡</span>
+    <span class="tag">重点：工业条件为什么这样选</span>
+  </div>
+</header>
+
+<div class="grid">
+
+<section class="card">
+  <h2>先记住做工业流程题的“四问”</h2>
+  <div class="k4">
+    <div><b>① 进来什么？</b>先看原料、气体组成、是否含杂质。</div>
+    <div><b>② 发生反应了吗？</b>没反应时，可能只是在换热、净化、干燥。</div>
+    <div><b>③ 变了什么？</b>若反应：写方程式；若不反应：看温度、压强、状态。</div>
+    <div><b>④ 为什么这样选？</b>兼顾速率、平衡、成本、安全、设备。</div>
+  </div>
+  <div class="callout good"><b>考试时最重要的习惯：</b>看到复杂装置，不要先猜选项。先用手指沿箭头把气体走一遍。</div>
+</section>
+
+<section class="card">
+  <h2>三件套①｜总流程：从矿石/硫到硫酸</h2>
+
+  <svg viewBox="0 0 980 330" role="img" aria-label="工业制硫酸总流程图">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#667085"/>
+      </marker>
+    </defs>
+
+    <rect x="25" y="90" rx="14" ry="14" width="155" height="110" class="flowbox"/>
+    <text x="102" y="120" text-anchor="middle" class="flowtitle">原料</text>
+    <text x="102" y="150" text-anchor="middle" class="flowsub">硫 / 硫铁矿 FeS₂</text>
+    <text x="102" y="176" text-anchor="middle" class="chem">目标：制 SO₂</text>
+
+    <path d="M180 145 L240 145" class="arrow"/>
+
+    <rect x="240" y="70" rx="14" ry="14" width="165" height="150" class="flowbox"/>
+    <text x="322" y="104" text-anchor="middle" class="flowtitle">造气</text>
+    <text x="322" y="134" text-anchor="middle" class="flowsub">燃烧 / 焙烧</text>
+    <text x="322" y="162" text-anchor="middle" class="chem">S + O₂ → SO₂</text>
+    <text x="322" y="188" text-anchor="middle" class="flowsub">或 FeS₂ + O₂ → SO₂</text>
+
+    <path d="M405 145 L465 145" class="arrow"/>
+
+    <rect x="465" y="55" rx="14" ry="14" width="175" height="180" class="flowbox"/>
+    <text x="553" y="92" text-anchor="middle" class="flowtitle">净化 + 干燥</text>
+    <text x="553" y="122" text-anchor="middle" class="flowsub">除尘、除杂、除水</text>
+    <text x="553" y="152" text-anchor="middle" class="flowsub">保护催化剂</text>
+    <text x="553" y="182" text-anchor="middle" class="flowsub">避免副反应 / 腐蚀</text>
+    <text x="553" y="211" text-anchor="middle" class="chem">组成仍以 SO₂、O₂、N₂ 为主</text>
+
+    <path d="M640 145 L700 145" class="arrow"/>
+
+    <rect x="700" y="55" rx="14" ry="14" width="235" height="180" class="flowbox"/>
+    <text x="818" y="90" text-anchor="middle" class="flowtitle">接触氧化</text>
+    <text x="818" y="120" text-anchor="middle" class="chem">2SO₂ + O₂ ⇌ 2SO₃</text>
+    <text x="818" y="148" text-anchor="middle" class="flowsub">V₂O₅ 催化剂</text>
+    <text x="818" y="176" text-anchor="middle" class="flowsub">约 400～500 ℃（教材常写 400～600 ℃）</text>
+    <text x="818" y="205" text-anchor="middle" class="flowsub">常压附近；O₂适量过量</text>
+
+    <path d="M818 235 L818 280" class="arrow"/>
+    <rect x="670" y="280" rx="12" ry="12" width="295" height="38" class="flowbox"/>
+    <text x="818" y="305" text-anchor="middle" class="flowtitle">SO₃ → 用 98.3% H₂SO₄ 吸收 → 成品酸</text>
+  </svg>
+
+  <div class="callout warn">
+    <b>两个最常见坑：</b><br>
+    ① 沸腾炉出来的气体<b>不能直接</b>送进转化器，先净化、干燥；<br>
+    ② SO₃ 一般不用水直接吸收，因为容易形成酸雾，吸收效果差。
+  </div>
+
+  <p class="mini">补充：若原料为硫铁矿，常见方程式为 4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂。</p>
+</section>
+
+<section class="card">
+  <h2>三件套②｜转化器：真正看懂 a → b → c → 催化剂 → d</h2>
+
+  <svg viewBox="0 0 980 470" role="img" aria-label="转化器气体路线图">
+    <defs>
+      <marker id="arrow2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#667085"/>
+      </marker>
+    </defs>
+
+    <rect x="325" y="55" width="330" height="350" rx="28" fill="#fbfcfe" stroke="#bfc8d6" stroke-width="3"/>
+    <text x="490" y="88" text-anchor="middle" class="flowtitle">转化器</text>
+
+    <!-- heat exchanger -->
+    <rect x="380" y="205" width="220" height="120" rx="12" fill="#f6f8fb" stroke="#cbd2dd" stroke-width="2"/>
+    <text x="490" y="230" text-anchor="middle" class="flowtitle">热交换器</text>
+    <g stroke="#9ca7b7" stroke-width="6">
+      <line x1="405" y1="255" x2="575" y2="255"/>
+      <line x1="405" y1="280" x2="575" y2="280"/>
+      <line x1="405" y1="305" x2="575" y2="305"/>
+    </g>
+
+    <!-- catalyst beds -->
+    <rect x="385" y="110" width="210" height="58" rx="8" fill="#f7f2ec" stroke="#c7b39f" stroke-width="2"/>
+    <text x="490" y="136" text-anchor="middle" class="flowtitle">催化剂层</text>
+    <text x="490" y="158" text-anchor="middle" class="chem">SO₂ → SO₃</text>
+
+    <!-- gas path -->
+    <path d="M150 310 L325 310 L380 300" fill="none" stroke="#3f5f8f" stroke-width="7" marker-end="url(#arrow2)"/>
+    <text x="165" y="292" class="flowtitle">a</text>
+    <text x="125" y="340" class="flowsub">冷的 SO₂/O₂/N₂</text>
+
+    <path d="M600 300 L735 300 L735 150 L655 150" fill="none" stroke="#3f5f8f" stroke-width="7" marker-end="url(#arrow2)"/>
+    <text x="680" y="290" class="flowtitle">b</text>
+    <text x="760" y="220" class="flowtitle">c</text>
+
+    <path d="M595 140 L595 185 L700 185 L700 390 L655 390" fill="none" stroke="#7a5c45" stroke-width="7" marker-end="url(#arrow2)"/>
+    <text x="676" y="378" class="flowtitle">d</text>
+    <text x="712" y="405" class="flowsub">含 SO₃ 的反应后气体</text>
+
+    <text x="65" y="70" class="flowtitle">先问：哪里发生化学反应？</text>
+    <text x="65" y="100" class="flowsub">热交换器：只换热，不改变组成。</text>
+    <text x="65" y="128" class="flowsub">催化剂层：发生 SO₂ 氧化，组成改变。</text>
+
+    <rect x="70" y="170" width="205" height="105" rx="12" fill="#f5f8fc" stroke="#cbd6e4"/>
+    <text x="172" y="200" text-anchor="middle" class="flowtitle">所以：</text>
+    <text x="172" y="228" text-anchor="middle" class="flowsub">a、b、c 组成相同</text>
+    <text x="172" y="252" text-anchor="middle" class="flowsub">温度不同</text>
+  </svg>
+
+  <div class="callout good">
+    <b>一句话拿下装置题：</b>先沿箭头走；<b>经过催化剂层之前，组成不变；经过催化剂层之后，组成才改变。</b>
+  </div>
+</section>
+
+<section class="card">
+  <h2>三件套③｜为什么工业条件是这个样子？</h2>
+  <p class="eq">2SO₂(g) + O₂(g) ⇌ 2SO₃(g)　ΔH &lt; 0</p>
+
+  <svg viewBox="0 0 980 430" role="img" aria-label="工业条件选择三角图">
+    <polygon points="490,60 175,360 805,360" fill="#fafbfc" stroke="#ccd3df" stroke-width="3"/>
+    <text x="490" y="42" text-anchor="middle" class="flowtitle">速率</text>
+    <text x="140" y="390" text-anchor="middle" class="flowtitle">平衡产率</text>
+    <text x="840" y="390" text-anchor="middle" class="flowtitle">成本 / 设备</text>
+
+    <circle cx="490" cy="205" r="72" fill="#f5f8fc" stroke="#9eacc0" stroke-width="2"/>
+    <text x="490" y="190" text-anchor="middle" class="flowtitle">工业折中</text>
+    <text x="490" y="220" text-anchor="middle" class="flowsub">约 400～500 ℃</text>
+    <text x="490" y="245" text-anchor="middle" class="flowsub">常压附近 + V₂O₅</text>
+
+    <rect x="70" y="80" width="250" height="100" rx="12" fill="#fbf7f0" stroke="#dbc9ad"/>
+    <text x="195" y="108" text-anchor="middle" class="flowtitle">温度</text>
+    <text x="195" y="136" text-anchor="middle" class="flowsub">低温：平衡有利，但太慢</text>
+    <text x="195" y="160" text-anchor="middle" class="flowsub">高温：快，但平衡不利</text>
+
+    <rect x="660" y="80" width="250" height="100" rx="12" fill="#f5f8fc" stroke="#cbd6e4"/>
+    <text x="785" y="108" text-anchor="middle" class="flowtitle">压强</text>
+    <text x="785" y="136" text-anchor="middle" class="flowsub">增压：平衡有利</text>
+    <text x="785" y="160" text-anchor="middle" class="flowsub">但收益有限、设备更贵</text>
+
+    <rect x="345" y="320" width="290" height="78" rx="12" fill="#f3f8f5" stroke="#bdd0c4"/>
+    <text x="490" y="348" text-anchor="middle" class="flowtitle">催化剂</text>
+    <text x="490" y="375" text-anchor="middle" class="flowsub">加快速率；不改变平衡位置与平衡产率</text>
+  </svg>
+
+  <table>
+    <thead>
+      <tr><th>因素</th><th>对速率</th><th>对平衡</th><th>工业结论</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>升高温度</td><td>加快</td><td>放热反应：SO₃平衡产率下降</td><td>选“中等温度”折中</td></tr>
+      <tr><td>增大压强</td><td>一般可加快</td><td>向气体物质的量较少一侧移动，有利于 SO₃</td><td>理论有利，但通常不值得上高压</td></tr>
+      <tr><td>V₂O₅ 催化剂</td><td>显著加快</td><td>不改变平衡位置</td><td>必需，但不能说“提高平衡产率”</td></tr>
+      <tr><td>适量过量 O₂</td><td>提高碰撞机会</td><td>有利于 SO₂ 转化</td><td>工业上常用空气并使 O₂ 适量过量</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>把刚才卷子里的坑一次性填上</h2>
+  <div class="quiz">
+    <div class="q">
+      <b>“催化剂能提高 SO₃ 的平衡产率。” 对吗？</b>
+      <details><summary>看答案</summary>
+        不对。催化剂同时加快正、逆反应，只让系统更快到达平衡；平衡组成不变。
+      </details>
+    </div>
+
+    <div class="q">
+      <b>“温度越高，工业生产越好。” 对吗？</b>
+      <details><summary>看答案</summary>
+        不对。升温可加快速率，但 SO₂ → SO₃ 是放热反应，升温会使平衡向逆反应方向移动。因此工业上选折中温度。
+      </details>
+    </div>
+
+    <div class="q">
+      <b>为什么不把压力拼命加高？</b>
+      <details><summary>看答案</summary>
+        加压确实有利于生成 SO₃，但额外收益有限，而高压设备、能耗和安全成本明显增加，所以工业上通常不采用高压。
+      </details>
+    </div>
+
+    <div class="q">
+      <b>沸腾炉出来的气体，为什么不能直接进转化器？</b>
+      <details><summary>看答案</summary>
+        炉气中可能有粉尘、杂质和水分，需要净化、干燥，避免催化剂中毒、设备腐蚀或副反应。
+      </details>
+    </div>
+
+    <div class="q">
+      <b>转化器中 a、b、c 三处气体组成为什么相同？</b>
+      <details><summary>看答案</summary>
+        因为它们都还没有经过催化剂层。热交换器只改变温度，不发生化学反应，所以组成不变。
+      </details>
+    </div>
+
+    <div class="q">
+      <b>为什么 SO₃ 不直接用水吸收？</b>
+      <details><summary>看答案</summary>
+        SO₃ 与水反应剧烈，容易形成大量硫酸酸雾，反而不利于充分吸收。工业上通常用约 98.3% 的浓硫酸吸收。
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>5 分钟自测｜先不要点开答案</h2>
+
+  <p><span class="bigQ">1.</span> 某段装置中，气体从入口到出口只经过换热器。入口和出口相比，<span class="em">一定可能变化</span>的是 ______；<span class="em">一定不因换热而变化</span>的是 ______。</p>
+  <details><summary>答案</summary>温度；气体组成。</details>
+
+  <p><span class="bigQ">2.</span> SO₂ 氧化反应为放热可逆反应。若只从平衡角度考虑，应该选低温还是高温？为什么工业上不真的选很低温？</p>
+  <details><summary>答案</summary>低温有利于放热反应向正反应方向移动；但温度太低时反应速率太慢，所以实际选折中温度。</details>
+
+  <p><span class="bigQ">3.</span> 判断：“V₂O₅ 使 SO₂ 的平衡转化率提高。”</p>
+  <details><summary>答案</summary>错误。催化剂只改变达到平衡的速率，不改变平衡转化率。</details>
+
+  <p><span class="bigQ">4.</span> 工业题里看到“理论上更有利，但设备成本高”，你应该想到哪类条件？</p>
+  <details><summary>答案</summary>常见的是高压：有时热力学上有利，但设备、能耗和安全成本更高。</details>
+
+  <p><span class="bigQ">5.</span> 用一句话解释工业制硫酸的主线。</p>
+  <details><summary>答案</summary>先制得并净化干燥 SO₂，再在 V₂O₅ 催化下将 SO₂ 氧化为 SO₃，最后用浓硫酸吸收 SO₃ 制得硫酸。</details>
+</section>
+
+<section class="card">
+  <h2>最后只背这 6 句</h2>
+  <ol>
+    <li><b>矿石粉碎：</b>增大接触面积，使反应更充分、更快。</li>
+    <li><b>炉气净化干燥：</b>保护催化剂和设备。</li>
+    <li><b>SO₂ → SO₃：</b>V₂O₅ 催化，约 400～500 ℃，常压附近。</li>
+    <li><b>催化剂：</b>只改速率，不改平衡。</li>
+    <li><b>热交换器：</b>只换热，没经过反应区前组成不变。</li>
+    <li><b>SO₃ 吸收：</b>用约 98.3% 浓硫酸，不直接用水。</li>
+  </ol>
+
+  <div class="teacher">
+    <p class="mini"><b>给家长/老师：</b>如果学生还没读完图就开始猜答案，先不要讲答案，只问一句：<b>“气体现在走到哪儿了？这一步发生反应了吗？”</b> 请学生把路径说完再做判断。</p>
+  </div>
+</section>
+
+</div>
+
+<div class="footer">工业制硫酸复习讲义｜适合高一阶段工业流程题、化学平衡与反应速率综合复习</div>
+</div>
+</body>
+</html>

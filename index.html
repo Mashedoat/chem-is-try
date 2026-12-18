@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chem is Try · 高中化学互动学案</title>
+<meta name="description" content="高中化学互动学案与变式练习。用图解、手写推导和短实验学会追踪物质的去向。">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#274bce;--ink:#15294a;--dim:#536581;--line:#dbe3f0;--paper:#f8fafd}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif}
+button,a,input{font:inherit;color:inherit}
+button{appearance:none;width:auto;border:0;background:none;padding:0;cursor:pointer}
+a{text-decoration:none}svg{display:block}h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid #315fe5;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1152px,91%);margin:auto}
+.logo,nav a,nav button,h2 span,.categories button,.primary{white-space:nowrap;flex-shrink:0}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap,.logo,nav,.primary,.headline,.categories,.search,.meta,footer,.bottom{display:flex;align-items:center}
+header .wrap{justify-content:space-between;min-height:78px}
+.logo{gap:10px;font:bold 24px/1.2 Arial,sans-serif;letter-spacing:-1px}
+.logo b{color:var(--blue)}
+nav{gap:32px;font-weight:550;font-size:15px} nav a,nav button{width:auto;display:flex;gap:7px;align-items:center;position:relative;min-height:46px}
+nav button:hover,nav a:hover,nav button[aria-pressed=true]{color:var(--blue)}
+nav button[aria-pressed=true]:after{content:"";height:3px;position:absolute;bottom:-16px;left:0;right:0;background:var(--blue)}
+nav svg{width:18px}
+.hero{margin:32px 0 39px;border-radius:26px;position:relative;overflow:hidden;background:#e2ecff;isolation:isolate;display:grid;grid-template-columns:1.04fr 1fr;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#91aeea 1.05px, transparent 1.25px);background-size:18px 18px;opacity:.53;mask-image:linear-gradient(to right,transparent 26%,#000 87%)}
+.pitch{padding:40px 0 40px 9%;z-index:1}.kicker{color:var(--blue);font-size:14px;letter-spacing:.03em;display:flex;align-items:center;gap:10px;font-weight:650}.kicker:before{content:"";height:2px;background:var(--blue);width:26px}
+h1{font-size:clamp(32px,3.75vw,49px);line-height:1.27;margin:16px 0 13px;font-weight:800;letter-spacing:-.04em}.pitch p{font-size:16px;color:#3f577b}
+.primary{display:inline-flex;width:fit-content;max-width:194px;min-height:46px;margin-top:27px;padding:10px 23px;gap:20px;border-radius:12px;background:var(--blue);color:white;font-weight:600;box-shadow:0 4px 9px #264acb18}
+.primary:hover{background:#1737ac}.primary:hover svg{transform:translateX(3px)}.art{width:100%;padding:3% 4% 0 0}
+.headline{justify-content:space-between;gap:18px;flex-wrap:wrap}
+h2{font-size:27px;display:flex;gap:13px;align-items:center}
+#total{font-size:14px;color:var(--dim);font-weight:400}
+.search{gap:10px;border:1px solid #cfd9e8;background:white;border-radius:12px;padding:10px 15px;width:310px;color:var(--dim);font-size:15px}
+.search input{min-width:0;width:100%;padding:0;outline:0;border:0;background:none}
+.search:focus-within{outline:2px solid #819bfc}.search svg{flex:none}
+.categories{flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.categories button{font-size:14px;min-height:38px;color:#405371;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 18px}
+.categories button:hover{border-color:#738cdf}.categories button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+article{position:relative;border:1px solid var(--line);border-radius:18px;padding:21px 23px 18px;background:white;display:flex;flex-direction:column;min-width:0;transition:border-color .18s,box-shadow .18s}
+article:hover{border-color:#adc1ea;box-shadow:0 6px 22px #1237810c}
+.meta{gap:13px;color:var(--t);font-size:13px;font-weight:600;letter-spacing:.04em}.tile{background:var(--c);border-radius:13px;padding:11px;display:inline-flex}
+.fav{color:#7988a2;position:relative;z-index:1;margin-left:auto;display:grid;place-items:center;width:42px;height:42px;margin-right:-8px;border-radius:12px}
+.fav:hover,.fav[aria-pressed=true]{color:var(--blue);background:#eef3ff}.fav[aria-pressed=true] svg{fill:currentColor}
+article h3{font-size:20px;line-height:1.5;margin:16px 0 7px}
+article h3 a:after{position:absolute;content:"";inset:0;border-radius:18px}article h3 a:hover{color:var(--blue)}
+article p{color:var(--dim);font-size:14px;line-height:1.75;margin-bottom:18px;flex:1}
+.bottom{font-size:13px;color:#596880;gap:8px;min-height:31px}.bottom svg{margin-left:auto;color:var(--blue)}
+details{position:relative;font-size:14px;border-top:1px solid #e8edf7;margin-top:10px;padding-top:9px;color:var(--dim)}
+summary{cursor:pointer}details a{display:block;padding:6px 0;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+#empty{padding:50px 12px;text-align:center;color:var(--dim)}#reset{color:var(--blue);font-weight:600;margin-top:12px}
+footer{justify-content:space-between;gap:1em;font-size:13px;color:var(--dim);padding:22px 0 38px;border-top:1px solid var(--line);margin-top:44px}
+#catalog{scroll-margin-top:16px}
+#notice{font-size:14px;color:#8e4117}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}.pitch{padding:32px 0 32px 8%}.hero{margin:22px 0 32px}.pitch p{font-size:14px}.categories button{padding:6px 13px}nav{gap:20px}}
+@media(max-width:700px){header .wrap{min-height:64px}.logo{font-size:19px;gap:6px}.logo svg{width:31px;height:31px}nav{font-size:14px;gap:16px;display:grid;width:144px;grid-template-columns:3em 2em 3em}nav svg{display:none}nav button,nav a{width:auto;min-width:0;font-size:inherit}nav button[aria-pressed=true]:after{bottom:-9px}.hero{display:flex;flex-direction:column;align-items:stretch;margin-top:17px;border-radius:20px}.pitch{padding:24px 23px 0}.kicker{font-size:13px}h1{font-size:clamp(25px,7.5vw,39px);margin:12px 0 9px}.primary{margin-top:17px;font-size:15px;min-height:43px;padding:8px 16px}.art{width:min(95%,365px);align-self:center;margin:-5px auto 0;padding:0}.hero:before{mask-image:linear-gradient(140deg,transparent 33%,#000)}.headline{gap:12px}.search{width:100%}.grid{grid-template-columns:1fr;gap:12px}article{padding:17px 19px}article h3{margin-top:11px;font-size:19px}article p{margin-bottom:10px}h2{font-size:23px}.categories{margin:14px 0 18px;gap:7px}.categories{display:grid;grid-template-columns:repeat(3,1fr)}.categories button{width:100%;font-size:13px;min-height:36px;padding:5px 4px}footer{flex-wrap:wrap}.tile{padding:9px}}
+@media(max-width:390px){.logo{font-size:17px}nav{width:128px;gap:12px;font-size:13px}.pitch{padding:20px 17px 0}.categories button{padding:5px 3px}}
+@media print{header,footer,.hero,.fav,.search,.categories{display:none}.grid{display:block}article{break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="./index.html" aria-label="Chem is Try 首页">
+<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#284bd0"/><g fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8h10m-8 0v10l-7 11q-1 3 2 3h16q3 0 2-3l-7-11V8"/><path d="M14 23q4-2 6 0t6 0"/></g><circle cx="18" cy="27" r="1.6" fill="#8eefd1"/><circle cx="27" cy="15" r="2.2" fill="#ffdc66"/></svg>
+<span>Chem <b>is</b> Try</span></a>
+<nav aria-label="主要导航"><button id="all" aria-pressed="true">学案库</button><button id="stars" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>收藏</button><a href="lessons/22.html">错题本</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="hero">
+<div class="pitch"><div class="kicker">互动实验　/　沉淀溶解平衡</div>
+<h1>水量翻倍，<br>沉淀剂也要加倍吗？</h1>
+<p>两杯水含有等量的镁离子。改变水量，追踪氟离子的去向。</p>
+<a href="lab.html" class="primary">动手试一试 <svg width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div>
+<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 327" role="img" aria-label="两个烧杯，甲中有 1 升水样，乙中有 2 升水样，镁离子物质的量相同">
+<path d="M55 287H545" stroke="#3155b5" opacity=".26" stroke-width="1.4"/>
+<g stroke="#3052a3" fill="none" stroke-width="2"><path d="M40 152h16m-8-8v16M504 35h16m-8-8v16M268 213h19m-9.5-9.5v19"/><path stroke-dasharray="5 5" d="M251 138q20-18 47 0"/><path d="M288 138l10 1-1-10"/></g>
+<g fill="#26488e" font-size="17" font-weight="600" text-anchor="middle"><text x="154" y="37">甲</text><text x="405" y="37">乙</text></g>
+<g transform="translate(69 61)">
+<defs>
+ <linearGradient id="liqwaterA" x2="0" y2="1"><stop stop-color="#87d6ff"/><stop offset="1" stop-color="#4691ea"/></linearGradient>
+ <linearGradient id="glasswaterA"><stop stop-color="white" stop-opacity=".83"/><stop offset=".65" stop-color="white" stop-opacity=".25"/><stop offset=".89" stop-color="#96bafa" stop-opacity=".53"/><stop offset="1" stop-color="white"/></linearGradient>
+</defs>
+<ellipse cx="99" cy="222" rx="105" ry="16" fill="#2039ad" opacity=".11"/>
+<path d="M0 16Q0 7 85 7Q170 7 170 16V199Q170 222 147 222H23Q0 222 0 199V37L-14 20Z" fill="url(#glasswaterA)" stroke="#244b9b" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M6 146.0 Q84 162.0 164 146.0V198 Q164 215 145 215H25Q6 215 6 198Z" fill="url(#liqwaterA)"/>
+<ellipse cx="85" cy="146.0" rx="79" ry="8.8" fill="#87d6ff" stroke="#4691ea" stroke-width="1.5"/>
+<path d="M-12 20Q60 40 169 17" fill="none" stroke="#244b9b" stroke-width="2.3"/>
+<path d="M147 38V187" stroke="white" stroke-width="9" opacity=".55" stroke-linecap="round"/>
+<g stroke="#23498b" stroke-width="2" opacity=".85"><path d="M13 194h13"/><path d="M13 178h23"/><path d="M13 162h13"/><path d="M13 146h23"/><path d="M13 130h13"/><path d="M13 114h23"/><path d="M13 98h13"/><path d="M13 82h23"/><path d="M13 66h13"/><path d="M13 50h23"/></g>
+<circle cx="67" cy="163" r="4" fill="white" opacity="0.85"/><circle cx="99" cy="152" r="2.6" fill="white" opacity="0.4"/><circle cx="71" cy="183" r="2.6" fill="white" opacity="0.85"/><circle cx="60" cy="160" r="2.6" fill="white" opacity="0.4"/><circle cx="72" cy="189" r="2.6" fill="white" opacity="0.4"/><circle cx="139" cy="185" r="4" fill="white" opacity="0.85"/><circle cx="41" cy="190" r="2.6" fill="white" opacity="0.85"/><circle cx="49" cy="162" r="2.6" fill="white" opacity="0.85"/><circle cx="120" cy="179" r="2.6" fill="white" opacity="0.4"/><circle cx="36" cy="175" r="2.6" fill="white" opacity="0.4"/><circle cx="26" cy="190" r="4" fill="white" opacity="0.4"/><path d="M70 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M27 210l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M113 211l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M129 202l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M123 201l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M146 203l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M115 212l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M129 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M84 213l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M67 204l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M140 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M51 214l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M140 210l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M40 212l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M124 210l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M125 214l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M73 209l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M126 215l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M32 212l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M147 209l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/>
+<rect x="49" y="109" width="75" height="38" rx="6" fill="#fff" stroke="#244b9b" stroke-width="1.7"/>
+<text x="86" y="134" fill="#193779" font-size="19" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">1.00 L</text>
+</g>
+<g transform="translate(320 61)">
+<defs>
+ <linearGradient id="liqwaterB" x2="0" y2="1"><stop stop-color="#85ebd3"/><stop offset="1" stop-color="#22b9ac"/></linearGradient>
+ <linearGradient id="glasswaterB"><stop stop-color="white" stop-opacity=".83"/><stop offset=".65" stop-color="white" stop-opacity=".25"/><stop offset=".89" stop-color="#96bafa" stop-opacity=".53"/><stop offset="1" stop-color="white"/></linearGradient>
+</defs>
+<ellipse cx="99" cy="222" rx="105" ry="16" fill="#2039ad" opacity=".11"/>
+<path d="M0 16Q0 7 85 7Q170 7 170 16V199Q170 222 147 222H23Q0 222 0 199V37L-14 20Z" fill="url(#glasswaterB)" stroke="#244b9b" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M6 82.0 Q84 98.0 164 82.0V198 Q164 215 145 215H25Q6 215 6 198Z" fill="url(#liqwaterB)"/>
+<ellipse cx="85" cy="82.0" rx="79" ry="8.8" fill="#85ebd3" stroke="#22b9ac" stroke-width="1.5"/>
+<path d="M-12 20Q60 40 169 17" fill="none" stroke="#244b9b" stroke-width="2.3"/>
+<path d="M147 38V187" stroke="white" stroke-width="9" opacity=".55" stroke-linecap="round"/>
+<g stroke="#23498b" stroke-width="2" opacity=".85"><path d="M13 194h13"/><path d="M13 178h23"/><path d="M13 162h13"/><path d="M13 146h23"/><path d="M13 130h13"/><path d="M13 114h23"/><path d="M13 98h13"/><path d="M13 82h23"/><path d="M13 66h13"/><path d="M13 50h23"/></g>
+<circle cx="39" cy="107" r="3" fill="white" opacity="0.85"/><circle cx="50" cy="113" r="3" fill="white" opacity="0.85"/><circle cx="71" cy="143" r="3" fill="white" opacity="0.4"/><circle cx="72" cy="161" r="3" fill="white" opacity="0.85"/><circle cx="143" cy="144" r="2.6" fill="white" opacity="0.4"/><circle cx="24" cy="140" r="3" fill="white" opacity="0.4"/><circle cx="146" cy="111" r="2.6" fill="white" opacity="0.85"/><circle cx="22" cy="163" r="4" fill="white" opacity="0.4"/><circle cx="130" cy="109" r="4" fill="white" opacity="0.4"/><circle cx="104" cy="92" r="4" fill="white" opacity="0.4"/><circle cx="113" cy="183" r="2.6" fill="white" opacity="0.4"/><circle cx="44" cy="114" r="2.6" fill="white" opacity="0.4"/><circle cx="128" cy="110" r="3" fill="white" opacity="0.4"/><circle cx="101" cy="164" r="4" fill="white" opacity="0.4"/><circle cx="41" cy="191" r="3" fill="white" opacity="0.4"/><circle cx="110" cy="165" r="3" fill="white" opacity="0.85"/><circle cx="19" cy="136" r="2.6" fill="white" opacity="0.85"/><circle cx="85" cy="100" r="3" fill="white" opacity="0.85"/><circle cx="142" cy="181" r="4" fill="white" opacity="0.4"/><circle cx="102" cy="179" r="2.6" fill="white" opacity="0.4"/><circle cx="130" cy="192" r="2.6" fill="white" opacity="0.4"/><circle cx="62" cy="100" r="4" fill="white" opacity="0.4"/><path d="M119 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M123 205l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M140 210l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M96 202l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M92 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M68 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M28 211l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M112 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M141 209l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M96 202l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M106 202l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M106 207l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M95 207l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M96 211l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M146 201l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M117 210l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M75 208l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M134 213l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M50 203l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/><path d="M74 201l4 -3 4 3 -4 3Z" fill="white" opacity=".86"/>
+<rect x="49" y="109" width="75" height="38" rx="6" fill="#fff" stroke="#244b9b" stroke-width="1.7"/>
+<text x="86" y="134" fill="#193779" font-size="19" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">2.00 L</text>
+</g>
+<g transform="translate(252 61) rotate(11 31 25)"><rect x="0" y="0" rx="14" width="65" height="34" fill="#ffdf71" stroke="#27468d" stroke-width="2"/><text x="32" y="23" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#243c76">Mg²⁺</text></g>
+<g transform="translate(471 181) rotate(-13 25 20)"><rect rx="15" width="49" height="34" fill="white" stroke="#27468d" stroke-width="2"/><text x="25" y="23" font-family="Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="bold" fill="#243c76">F⁻</text></g></svg>
+
+</section>
+<section id="catalog">
+<div class="headline"><h2><span id="name">全部学案</span><span role="status" id="total"></span></h2>
+<label class="search"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="搜索学案" placeholder="搜索知识点，如滴定、Ksp" autocomplete="off"></label></div>
+<div class="categories" aria-label="学案主题"></div>
+<p id="notice" role="status"></p>
+<div class="grid" id="cards"></div>
+<div id="empty" hidden><p></p><button id="reset">查看全部学案</button></div>
+<noscript>启用 JavaScript 后可以搜索学案、收藏和练习。</noscript>
+</section>
+<footer><span>Chem is Try　·　高中化学</span><span>收藏和错题记录仅保存在当前浏览器</span></footer>
+</main>
+<script>
+// Stable lesson IDs. A group has one default lesson and optional companion versions.
+const topics=['全部','溶液平衡','反应原理','实验与流程','综合复习','学习工具'];
+const styles=[
+ [],['#ddf5ef','#086d65','M9 2h6M10 2v8L3 21h18L14 10V2M7 15h10M10 18h1'],
+ ['#e5edff','#3553bc','M3 3v18h18M6 17Q10 4 15 5h5M6 7q5 10 11 10h3'],
+ ['#fcecd8','#9d4c16','M5 3h14M6 3v14a6 5 0 0 0 12 0V3M6 11h12M6 7h4M6 15h4'],
+ ['#efe9ff','#6744ac','M5 3h12l3 3v15H5ZM8 8h5M8 12h9M8 16h7'],
+ ['#ffe8e7','#a44137','M4 4h16v16H4ZM8 12l3 3 6-7']
+];
+const lessons=[
+[1,1,'沉淀溶解平衡','从氧化还原复习进入溶度积，判断沉淀何时生成，怎样转化。','课堂互动 · 18 页','Ksp 氧化还原 温度 订正',[[2,'基础篇 · 12 页'],[3,'入门篇 · 5 页']]],
+[19,2,'化学平衡读图训练','读懂曲线的起点、交点和平台，逐题验证你的判断。','即时反馈 · 8 题','限度 图像 反应速率'],
+[12,3,'酸碱中和滴定','从滴定管读数到终点判断，追踪实验误差如何影响结果。','翻页讲义 · 折叠答案','酸碱 仪器 操作 中和 计算',[[13,'另一排版 · 16∶9']]],
+[10,1,'水溶液中的三大守恒','列出溶液中的微粒，再写电荷、物料和质子守恒式。','手写批注 · 10 题','离子关系 钠盐'],
+[18,2,'反应速率与平衡移动','把有效碰撞、温度、惰性气体和转化率放回同一条反应里。','专题讲解 · 7 个主题','反应限度 活化能 化学平衡'],
+[20,3,'实验操作链','从粗盐提纯出发，决定试剂的加入顺序，解释每一步的目的。','逐题练习 · 即时反馈','实验设计 除杂 检验'],
+[14,1,'弱电解质的电离平衡','观察浓度、温度与同离子如何改变弱电解质的电离。','课堂互动 · 20 页','电离常数 酸碱'],
+[0,2,'氧化还原与电子转移','标出价态变化，练习介质转换、有效氯和单线桥。','专题练习 · 约 25 分钟','电子守恒 配平 day31'],
+[21,3,'工业制硫酸','跟着一股气体走过生产流程，理解转化器的温度与催化剂选择。','流程图解 · 反应条件','二氧化硫 工业制备 SO2'],
+[15,1,'水溶液平衡复测','先说出判断依据，再展开解析，复测电离、水解和 pH。','错题复测 · 14 页','Kw 离子平衡',[[16,'同内容副本 · 保留原入口']]],
+[17,1,'水的电离与 pH 计算','分清稀释、混合和水的电离，检查 pH 试纸的使用步骤。','例题详解 · 自测','酸碱平衡 复盘'],
+[11,4,'化学反应原理手写本','在电离平衡、错题复测和滴定之间切换，用画笔记录推导。','手写批注 · 三合一','水溶液 pH 复习'],
+[7,4,'期中综合诊断','独立完成滴定、条件改变和电离读图三组题，再核对评分点。','学生卷 · 40 分钟','试卷 答案 讲解 计算',[[6,'答案与评分依据'],[5,'试题与讲解合订版']]],
+[4,4,'四节考点复习','从能量变化到电离平衡，先做综合练习，最后对照解法。','复习讲义 · 11 页','期中 焓变 速率 电离 滴定',[[8,'另一排版 · 11 页'],[9,'考点与预测练习 · 7 页']]],
+[22,5,'化学错题本','按题型检查解题步骤，记录卡住的地方与独立重做情况。','本机记录 · 可删除','自查 订正'],
+[23,5,'两周训练计划','每天做一点，按氧化还原、元素化学和工业流程安排复测。','进度清单 · 14 天','学情 自查 期末']
+];
+const $=s=>document.querySelector(s);
+const mark=$('#stars svg').outerHTML,arrow=$('.primary svg').outerHTML;
+const key='chem-is-try.bookmarks.v1';
+let bookmarks=new Set(),savedOnly=false,topic=0;
+try{const ids=JSON.parse(localStorage.getItem(key)||'[]');bookmarks=new Set(ids.filter(Number.isInteger))}catch{}
+function saveBookmark(id,button){
+ if(bookmarks.has(id))bookmarks.delete(id);else bookmarks.add(id);
+ try{localStorage.setItem(key,JSON.stringify([...bookmarks]))}catch{$('#notice').textContent='浏览器未允许存储，收藏只在本页打开时保留。'}
+ if(savedOnly)render();else button.setAttribute('aria-pressed',bookmarks.has(id));
+}
+function link(id){return 'lessons/'+String(id).padStart(2,'0')+'.html'}
+function render(){
+ const q=$('#query').value.trim().toLowerCase();
+ const show=lessons.filter(([id,t,title,intro,meta,extra,versions])=>
+ (!savedOnly||bookmarks.has(id))&&(!topic||topic===t)&&[topics[t],title,intro,meta,extra,...(versions||[]).map(a=>a[1])].join(' ').toLowerCase().includes(q));
+ $('#name').textContent=savedOnly?'我的收藏':'全部学案';
+ $('#total').textContent=show.length+' 组';
+ $('#empty').hidden=show.length>0;
+ $('#empty p').textContent=savedOnly&&!bookmarks.size?'还没收藏学案。点学案右上方的书签就能放到这里。':'没有匹配的学案，试试其他关键词。';
+ $('#cards').replaceChildren();
+ for(const [id,t,title,intro,meta,,versions] of show){
+  const [c,ink,path]=styles[t], el=document.createElement('article');
+  el.style.cssText='--c:'+c+';--t:'+ink;
+  el.innerHTML='<div class="meta"><span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg></span>'+topics[t]+'<button class="fav" aria-label="收藏'+title+'" aria-pressed="'+bookmarks.has(id)+'">'+mark+'</button></div>'+
+   '<h3><a href="'+link(id)+'">'+title+'</a></h3><p>'+intro+'</p><div class="bottom">'+meta+arrow+'</div>'+
+   (versions?'<details><summary>'+(id===7?'答案与合订版':'其他版本')+'（'+versions.length+'）</summary>'+versions.map(([i,v])=>'<a href="'+link(i)+'">'+v+'</a>').join('')+'</details>':'');
+  const fav=el.querySelector('button'); fav.onclick=()=>saveBookmark(id,fav);
+  $('#cards').append(el);
+ }
+}
+const cats=topics.map((txt,i)=>{const b=document.createElement('button');b.textContent=txt;
+ b.onclick=()=>{topic=i;cats.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));render()};
+ $('.categories').append(b);return b});
+function go(saved){
+ savedOnly=saved;$('#hero').hidden=saved;
+ $('#catalog').style.marginTop=saved?'28px':'';
+ $('#stars').setAttribute('aria-pressed',saved);$('#all').setAttribute('aria-pressed',!saved);
+ $('#query').value='';cats[0].click();
+}
+$('#stars').onclick=()=>go(true);$('#all').onclick=()=>go(false);$('#reset').onclick=()=>go(false);
+$('#query').oninput=render;
+cats[0].click();
+</script>
+</body></html>

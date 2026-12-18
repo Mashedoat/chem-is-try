@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>化学两周训练计划｜Chem is Try</title>
+<style>
+:root{--ink:#223a4b;--red:#993e36;--line:#ded7cd;--muted:#605d58;--sage:#2f675b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 'Songti SC','Noto Serif CJK SC','STSong',serif;background:#ece9e4;color:#292929}
+main{max-width:930px;margin:28px auto;padding:28px clamp(18px,5.3vw,64px) 44px;background:#fcfaf6;box-shadow:0 8px 28px #2b180a0d}
+nav,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}
+nav,footer,.micro,small,select,input,button,progress{font-family:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+nav,footer,.micro,small{color:var(--muted);font-size:14px;line-height:1.65}
+nav{border-bottom:1px solid var(--line);padding-bottom:14px}
+nav span{color:var(--red);letter-spacing:.08em;font-size:12px;font-weight:bold}
+a{color:var(--ink);text-underline-offset:4px}
+h1,h3,strong,b{color:var(--ink)}
+h1{font-size:clamp(25px,5vw,33px);letter-spacing:.035em;text-align:center;margin:28px 0 5px;line-height:1.45}
+.lead{margin:0 auto 24px;text-align:center;color:var(--muted);font-size:15px}
+h2{font-size:21px;color:var(--red);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin:26px 0 14px;line-height:1.5}
+h3,p{margin:5px 0}
+h3{font-size:17px}
+section{break-inside:avoid}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.paper,.callout{padding:15px 18px;margin-top:12px}
+.paper{background:white;border:1px solid var(--line);border-radius:9px}
+.callout{background:#f3eee8;border-left:4px solid var(--red)}
+label{display:flex;gap:10px;align-items:baseline;min-height:39px;padding:6px 0;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;align-self:flex-start;margin:5px 0 0;accent-color:var(--sage);cursor:pointer;flex-shrink:0}
+button,input:not([type=checkbox]),select{font-size:16px;border:1px solid #c7c0b7;border-radius:6px;color:var(--ink);background:white;padding:8px 12px;min-height:44px}
+button,select{cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}
+button.primary{background:var(--ink);color:white;border-color:var(--ink);font-weight:600}
+button.primary:hover{background:#365668}
+button.minor{background:none;border-color:transparent;color:var(--red);font-size:14px}
+button.minor:hover{border-color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #b26034;outline-offset:3px}
+summary{color:var(--ink);cursor:pointer;font-weight:700;padding:8px 0}
+details p{margin-bottom:12px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+#storage{margin-top:6px}
+
+progress{width:100%;accent-color:var(--sage);display:block;height:12px;margin:6px 0 9px}
+#weeks label{border-top:1px solid var(--line);font-size:15px}
+#weeks label:has(:checked){color:var(--sage)}
+#weeks h3{padding:8px 0 4px}
+#weeks small{color:var(--red)}
+#weeks .paper{margin-top:0}
+details+details{border-top:1px solid var(--line);margin-top:6px}
+ol{padding-left:22px}
+li+li{margin-top:7px}
+@media print{#weeks{display:grid;grid-template-columns:1fr 1fr;gap:12px}#weeks label{min-height:20px;font-size:10pt;padding:2px 0}#weeks .paper{padding:6px 12px}#weeks input{margin-top:2px;width:14px;height:14px}.grid{break-inside:avoid}.paper,.callout{margin:4px 0}h2{margin:12px 0 6px}}
+
+@media(max-width:660px){main{margin:0;padding:18px 16px 32px}.grid{grid-template-columns:1fr;gap:4px}.paper,.callout{padding:12px 14px}nav span{font-size:11px}.lead{text-align:left}h2{font-size:19px}}
+@media print{body,main{padding:0;margin:0;background:white;box-shadow:none}nav,footer,button,#storage{display:none}h1{margin-top:0}details[open]{break-inside:avoid}body{font-size:11pt}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<nav><a href="../index.html">← 返回学案库</a><span>CHEM IS TRY　/　自主学习</span></nav>
+<h1>化学两周训练计划</h1>
+<p class="lead">从手头的课本、习题和错题里选题。每天练一个基本动作，做完一项勾一项。</p>
+
+<div class="callout">
+<div class="flex"><b id="progress" aria-live="polite"></b><button id="reset" type="button" class="minor">重置计划</button></div>
+<progress id="bar" aria-label="两周任务进度"></progress>
+<p class="micro" id="next"></p>
+</div>
+<h2>一、两周打卡</h2>
+<p>每天做两道氧化还原小题，约 10 分钟。隔天用 15 分钟整理一组元素反应。每周选两道综合题，先不计时，周末遮住订正重做五道错题。</p>
+<p class="micro">连续三天能完整写出配平步骤后，试着不用提示，说清谁被氧化、谁被还原。</p>
+<div id="weeks" class="grid" style="margin-top:16px"></div>
+<h2>二、四句解题提醒</h2>
+<ol>
+<li><b>氧化还原</b>　先价态，后电子。先守恒，后系数。</li>
+<li><b>解释题</b>　变了什么？为什么变？所以看到什么？</li>
+<li><b>电化学</b>　先判氧化还原，再判阴阳极，最后看装置定正负极。</li>
+<li><b>工业流程</b>　加了什么？拿走什么？留下什么？最后要什么？</li>
+</ol>
+<h2>三、动笔前，打开对应的提示</h2>
+<div class="paper">
+<details><summary>基础概念　·　给选项找反例</summary><p>圈出“总是”“一定”等限定词。读完所有选项，再选一个错误说法，补上能使它成立的条件。例如，两种气体的物质的量相等，能说明反应达到平衡吗？</p></details>
+<details><summary>氧化还原　·　留下四步草稿</summary><p>标化合价 → 定升降 → 配平得失电子 → 配平其余原子。写完离子方程式，再检查原子数和电荷总数。先独立做完，再用第二种方法验算。</p></details>
+<details><summary>元素化学　·　把 Fe、Cl、S 的反应连起来</summary><p>从一种熟悉的物质出发，在箭头上标出试剂与条件，在箭头下写现象，再写产物和方程式。例如，从 Fe²⁺ 变成 Fe³⁺，谁能接收电子？</p></details>
+<details><summary>电化学　·　认清装置再写正负极</summary><p>阳极发生氧化，阴极发生还原。原电池的阳极为负极，电解池的阳极为正极。写电极反应前，先看电解质和介质的酸碱性。</p></details>
+<details><summary>工业流程与综合题　·　从目标倒推</summary><p>圈出原料、产物、条件、循环物和所求量。沿着目标元素走一遍，过滤后分别写出滤液和滤渣中的关键物质。先写守恒关系，标上单位，再代数。</p></details>
+</div>
+<div class="callout"><b>每周最后一次重做</b><p>先遮住答案重建思路，再用不同颜色标出需要提示的地方。能独立解释每一个箭头，才算过关。</p></div>
+
+<footer><a href="22.html">化学错题本 · 逐步自查 →</a><span>本页无上传功能</span></footer>
+<p class="micro" id="storage" role="status">记录仅存于当前浏览器，清除网站数据后会丢失。共用设备请在离开前清除记录。</p>
+<noscript>请在浏览器中启用 JavaScript 后使用互动功能。</noscript>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const key = 'cit.practice.23.v1'
+function warn() {
+  $('storage').textContent = '当前浏览器无法保存记录，刷新或关闭页面后改动会丢失。'
+}
+function read(){
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || '[]')
+    return Array.isArray(data) ? data : []
+  } catch { warn(); return [] }
+}
+function save(data){
+  try {
+    if (data.length) localStorage.setItem(key,JSON.stringify(data))
+    else localStorage.removeItem(key)
+  } catch { warn() }
+}
+
+const groups=['铁 Fe','氯 Cl','硫 S']
+let tasks=[]
+for(let week=0;week<2;week++){
+  const col=document.createElement('section')
+  col.className='paper'
+  const title=document.createElement('h3')
+  title.textContent=week ? '第二周　换个条件再做' : '第一周　写出关键步骤'
+  col.append(title)
+  for(let d=1;d<=7;d++){
+    const day=d+7*week
+    const names=['氧化还原 2 题']
+    if(day%2) names.push(groups[((day-1)/2)%3]+' 的反应网络')
+    if(d===2 || d===5) names.push(d===2?'工业流程 1 题':'图像综合 1 题')
+    if(d===7) names.push('遮住订正，重做 5 题')
+    const heading=document.createElement('small')
+    heading.textContent='第 '+day+' 天'
+    col.append(heading)
+    for(const name of names){
+      const box=document.createElement('input'),label=document.createElement('label')
+      box.type='checkbox'
+      box.setAttribute('aria-label','第 '+day+' 天，'+name)
+      label.append(box,name)
+      col.append(label)
+      tasks.push(box)
+    }
+  }
+  $('weeks').append(col)
+}
+function update(){
+  const total=tasks.filter(b=>b.checked).length
+  const next=tasks.find(b=>!b.checked)
+  $('bar').max=tasks.length
+  $('bar').value=total
+  $('progress').textContent='已完成 '+total+' / '+tasks.length+' 项'
+  $('next').textContent=next?'下一项　'+next.getAttribute('aria-label'):'两周训练完成！翻翻错题本，看看哪些题已经能独立重做。'
+  $('reset').disabled=!total
+}
+const saved=read()
+tasks.forEach((el,i)=>el.checked=saved[i]===true)
+$('weeks').onchange=()=>{update();save(tasks.map(el=>el.checked))}
+$('reset').onclick=()=>{
+  if(confirm('清空两周打卡进度？错题本不会受到影响。')){
+    tasks.forEach(el=>el.checked=false)
+    save([])
+    update()
+  }
+}
+update()
+
+</script></body></html>

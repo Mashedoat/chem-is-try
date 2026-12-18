@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>水溶液中的离子平衡 · 典型错题复测｜16:9 互动课堂</title>
+<style>
+:root{--navy:#15283a;--muted:#6d7c8b;--blue:#315ac9;--cyan:#1a9d9b;--amber:#e5a238;--cream:#f9f7f1;--stroke:#e1e7eb;--green:#147e65;--bad:#c85545}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Inter","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--navy);background:#dbe3e8}button,textarea{font:inherit}button{cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;transform:translate(-50%,-50%);background:var(--cream);overflow:hidden;box-shadow:0 30px 80px #14253444}
+.slide{display:none;position:absolute;inset:0;padding:60px 76px 46px;overflow:hidden}.slide.active{display:block}
+.slide::before{content:"";position:absolute;right:-150px;top:-215px;width:580px;height:580px;border-radius:50%;background:#e1ebe94d;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;letter-spacing:.3px;color:#566878;height:34px}
+.topbar .dot{width:11px;height:11px;background:var(--cyan);border-radius:50%}.topbar .sep{height:18px;width:1px;background:#d0d9de;margin:0 8px}.topbar .right{margin-left:auto;font-size:19px;font-weight:600;color:#788794}
+.title{font-size:54px;line-height:1.2;letter-spacing:-1.4px;margin:18px 0 10px;font-weight:850}
+.sub{font-size:23px;line-height:1.55;color:var(--muted);margin:0 0 24px}
+.two{display:grid;grid-template-columns: 1.11fr .89fr;gap:30px;height:575px}
+.panel{background:#fff;border:1px solid var(--stroke);border-radius:24px;padding:26px 30px;position:relative;overflow:hidden}
+.panel--warm{background:#f6f9f8}.panel--soft{background:#f4f6fa}
+.eyebrow{font-size:17px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.qtext{font-size:30px;font-weight:720;line-height:1.57;margin-bottom:16px;letter-spacing:.1px}
+.qtext small{font-size:22px;font-weight:500;color:#566575}.em{color:var(--blue);font-weight:800}
+.options{display:grid;gap:9px;margin-top:13px}.option{width:100%;border:1.5px solid #dfe5ec;border-radius:14px;background:#fff;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;font-size:21px;line-height:1.32;transition:.15s;color:var(--navy);min-height:56px}
+.option:hover{border-color:#7b9cea;background:#f7faff}.option.selected{border-color:#3863cd;background:#eff4ff;box-shadow:inset 0 0 0 1px #3863cd}.option.correct{border-color:#26a685;background:#eaf9f3}.option.wrong{border-color:#d9645a;background:#fff0ed}.letter{height:32px;width:32px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#ecf1f5;color:#4b5d70;font-size:17px;font-weight:800}
+.prompt{font-size:19px;line-height:1.6;color:#627284}.scribble{width:100%;margin-top:12px;height:82px;resize:none;border:1.5px dashed #c6d3d9;border-radius:13px;background:#fbfdfd;padding:12px 15px;font-size:19px;outline:none;color:#243e54}.scribble:focus{border-color:var(--cyan)}
+.controls{display:flex;gap:12px;align-items:center;margin-top:13px}.btn{padding:13px 21px;background:var(--blue);border:0;color:#fff;border-radius:13px;font-size:18px;font-weight:780;white-space:nowrap}.btn:hover{filter:brightness(.94)}.btn.ghost{background:#edf1f6;color:#344d67}.btn.teal{background:var(--cyan)}.btn:disabled{opacity:.45;cursor:default}
+.feedback{margin-top:11px;font-size:18px;font-weight:750;min-height:28px}.feedback.ok{color:var(--green)}.feedback.no{color:var(--bad)}
+.right-inner{height:100%;display:flex;flex-direction:column}.chip{display:inline-flex;align-self:start;font-size:17px;border-radius:20px;padding:8px 14px;background:#e7f0ff;color:#3158ac;font-weight:750}
+.diagnosis{font-size:29px;font-weight:800;line-height:1.35;margin:18px 0 13px}.fault{font-size:21px;line-height:1.55;color:#4e6070;background:#fff;border-left:5px solid var(--amber);padding:15px 18px;border-radius:0 12px 12px 0}
+.prebox{margin-top:20px;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:15px}.prebox .rowline{padding:12px 0;border-bottom:1px solid #dbe6e4;font-size:21px;line-height:1.55}.prebox .rowline b{color:var(--cyan);margin-right:7px}
+.answer{display:none;overflow:auto;min-height:0;flex:1;margin-top:12px;padding-right:5px}.answer.visible{display:block}.answer p,.answer li{font-size:20px;line-height:1.51;margin:10px 0}.answer h3{margin:10px 0 9px;font-size:23px;color:#16364b}.answer ol{margin:0 0 10px;padding-left:27px}.formula{padding:13px 16px;margin:11px 0;border-radius:11px;background:#eaf0fa;font-size:22px;font-weight:750;line-height:1.45}.key{color:#0d7c6d;font-weight:850}.mistake{color:#c85b46;font-weight:800}.hint{display:none;font-size:19px;background:#fff9e9;border:1px solid #f2dbad;border-radius:12px;padding:13px 16px;margin-top:8px;line-height:1.5}.hint.visible{display:block}
+.bottom{position:absolute;bottom:23px;left:76px;right:76px;display:flex;align-items:center;gap:16px;height:42px;color:#7d8b95;font-size:18px}.progress{height:5px;flex:1;border-radius:99px;background:#e1e6e8;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0;transition:width .2s}.pagenum{min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
+.nav{position:absolute;right:76px;top:120px;display:flex;gap:9px;z-index:5}.nav button{width:46px;height:46px;border:1px solid #dce5ea;background:#fff;border-radius:50%;font-size:23px;color:#405c72;box-shadow:0 3px 12px #334d5011}.nav button:hover{border-color:var(--blue);color:var(--blue)}
+.cover{background:radial-gradient(circle at 84% 30%,#dbf2e9 0,transparent 33%),linear-gradient(125deg,#f8f6ed 55%,#e8f1f2);padding:102px 90px}
+.cover .kicker{font-weight:850;font-size:24px;color:var(--cyan);letter-spacing:4px}.cover h1{font-size:88px;line-height:1.16;letter-spacing:-2px;margin:40px 0 25px;max-width:1050px}.cover .lead{font-size:30px;color:#587080;line-height:1.55;max-width:1000px}.cover .brandline{display:flex;gap:14px;margin-top:44px}.tag{padding:14px 20px;border-radius:12px;background:#fff;border:1px solid #e4e8e6;font-size:20px;color:#4e6473;font-weight:700}.cover .covertop{position:absolute;top:70px;right:90px;font-size:21px;font-weight:750;color:#7b8d95}.cover .bigmark{font-size:300px;position:absolute;right:90px;bottom:50px;opacity:.12;color:#108e91;font-family:Georgia,serif;line-height:1}
+.start{font-size:24px;padding:18px 33px;margin-top:45px}.minibar{font-size:18px;color:#708392;margin-top:18px}
+.introgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:35px}.info{background:#fff;border:1px solid var(--stroke);border-radius:24px;padding:34px;min-height:360px}.info .digit{font-size:20px;color:var(--cyan);font-weight:850}.info h3{font-size:31px;margin:19px 0 22px}.info p{font-size:23px;line-height:1.58;color:#566b7b}.rule{margin-top:28px;background:#eaf2ef;border-radius:20px;font-size:23px;padding:24px 32px;color:#274b47}
+.graph{width:100%;height:220px;display:block;background:#f9fbfc;border:1px solid #e4ebef;border-radius:15px;margin:5px auto 14px}.graph .axis{stroke:#8597a4;stroke-width:2}.graph .grid{stroke:#dce5ea;stroke-dasharray:5 5}.graph .curve{fill:none;stroke-width:3.2;stroke-linecap:round}.graph text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#526577;font-size:24px}.graph .point{fill:#fff;stroke:#162e45;stroke-width:2.8}.graph .pointtext{font-size:27px;font-weight:bold;fill:#152d43}.graph .lab{font-size:23px;font-weight:bold}
+.hasgraph .panel{padding:17px 23px}.hasgraph .eyebrow{margin-bottom:7px}.hasgraph .qtext{font-size:24px;line-height:1.32;margin-bottom:7px}.hasgraph .graph{height:168px;margin:5px auto 4px}.hasgraph .options{gap:5px;margin-top:7px}.hasgraph .option{font-size:18px;min-height:42px;padding:7px 11px}.hasgraph .controls{margin-top:7px}.hasgraph .btn{font-size:16px;padding:9px 14px}.hasgraph .feedback{margin-top:5px;font-size:16px}.hasgraph .diagnosis{font-size:25px}.hasgraph .rowline{font-size:19px;padding:10px 0}.hasgraph .fault{font-size:19px;padding:12px 15px}.hasgraph .prebox{margin-top:10px;gap:8px}.hasgraph .callout{font-size:18px}.compact .qtext{font-size:26px;line-height:1.43;margin-bottom:10px}.compact .options{gap:7px;margin-top:8px}.compact .option{font-size:19px;min-height:48px;padding:9px 12px}.compact .panel{padding:22px 27px}.compact .eyebrow{margin-bottom:8px}.compact .controls{margin-top:8px}.compact .diagnosis{font-size:26px;margin:12px 0}.compact .fault{font-size:19px;padding:12px}.compact .prebox{gap:8px;margin-top:11px}.compact .rowline{font-size:19px;padding:8px 0}.compact .callout{font-size:18px}.listcards{display:grid;grid-template-columns:repeat(2,1fr);gap:19px;margin-top:34px}.checkcard{padding:24px 28px;background:#fff;border-radius:18px;border:1px solid #dde6e6;font-size:24px;line-height:1.48}.checkcard b{display:block;color:#148e83;margin-bottom:10px;font-size:20px}.teacher{background:#e7f1ee;border-radius:22px;margin-top:24px;padding:24px 29px;font-size:22px;line-height:1.55}.callout{font-size:21px;color:#507381;background:#eaf5f5;border-radius:14px;padding:16px 22px;line-height:1.54}
+.note{font-size:17px;color:#8597a4}
+@media print{@page{size:16in 9in;margin:0}html,body{width:16in!important;height:auto!important;overflow:visible!important;background:#fff}#stage{position:static;transform:none!important;box-shadow:none;width:1600px;height:auto;overflow:visible} .slide{display:block!important;position:relative!important;width:1600px;height:900px;page-break-after:always;break-after:page;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}.nav{display:none}.answer{display:block!important}.prebox{display:none!important}.scribble{display:none}.option{padding:7px 12px;min-height:44px}.panel{padding:22px 26px}.answer p,.answer li{font-size:18px}}
+</style>
+</head><body><main id="stage"></main>
+<script>
+const graphSVG = `<svg viewBox="0 0 680 308" class="graph" aria-label="水的离子积曲线，横轴c(H+)，纵轴c(OH-)，a、d在Kw为10负14次方曲线上，c在10负13次方曲线上，b在10负12次方曲线上">
+<line class="axis" x1="73" y1="270" x2="635" y2="270"/><line class="axis" x1="73" y1="270" x2="73" y2="25"/>
+<g class="grid"><line x1="210" y1="35" x2="210" y2="270"/><line x1="374" y1="35" x2="374" y2="270"/><line x1="538" y1="35" x2="538" y2="270"/><line x1="73" y1="202" x2="620" y2="202"/><line x1="73" y1="111" x2="620" y2="111"/></g>
+<text x="186" y="294">10⁻⁸</text><text x="351" y="294">10⁻⁷</text><text x="515" y="294">10⁻⁶</text><text x="20" y="207">10⁻⁷</text><text x="20" y="115">10⁻⁶</text><text x="570" y="295">c(H⁺)</text><text x="79" y="19">c(OH⁻)</text>
+<path class="curve" stroke="#178b86" d="M174 82 C215 122 298 187 374 202 S491 261 552 272"/>
+<path class="curve" stroke="#3674cb" d="M297 66 C356 127 455 189 538 202 S595 210 628 219"/>
+<path class="curve" stroke="#e6a33d" d="M457 52 C494 80 522 104 538 111 S600 144 627 155"/>
+<g><circle class="point" cx="374" cy="202" r="6"/><text class="pointtext" x="384" y="222">a</text><circle class="point" cx="210" cy="111" r="6"/><text class="pointtext" x="190" y="101">d</text><circle class="point" cx="538" cy="202" r="6"/><text class="pointtext" x="547" y="194">c</text><circle class="point" cx="538" cy="111" r="6"/><text class="pointtext" x="548" y="105">b</text></g>
+<text class="lab" x="465" y="256" fill="#178b86">T₁</text><text class="lab" x="605" y="185" fill="#3674cb">T₂</text><text class="lab" x="610" y="134" fill="#e6a33d">T₃</text>
+</svg>`;
+const q=[
+{
+ topic:'01 · 中性与温度', source:'学案 3.1：酸碱性判断表 / 变温曲线',
+ question:'一杯纯水在某温度下测得 <span class="em">K<sub>w</sub>＝1.0×10<sup>−12</sup></span>。此时该纯水的 pH 和酸碱性分别是什么？',
+ opts:['pH＝7，呈中性','pH＝6，呈酸性','pH＝6，呈中性','pH＝12，呈碱性'],correct:2,
+ diagnosis:'把「pH＝7」误当成中性的定义',trap:'中性只看 c(H⁺) 和 c(OH⁻) 是否相等，不看 pH 是否恰好等于 7。',
+ steps:['先列中性的本质条件','再代入该温度下的 K<sub>w</sub>','最后计算 pH；别偷用 pH+pOH＝14'],
+ hint:'中性时 c(H⁺)＝c(OH⁻)＝√K<sub>w</sub>。',
+ answer:'<h3>正确答案：C</h3><div class="formula">c(H⁺)＝c(OH⁻)＝√10<sup>−12</sup>＝10<sup>−6</sup> mol·L<sup>−1</sup></div><p>因此 pH＝6，但仍然是<strong>中性</strong>。只有在 25 ℃、K<sub>w</sub>≈10<sup>−14</sup> 时，中性 pH 才约等于 7。</p><p><span class="key">迁移：</span>不能在所有温度都写 pH＋pOH＝14；应写 pH＋pOH＝pK<sub>w</sub>。</p>',
+ ask:'请孩子先说：我判断中性，是比较哪两个量？'
+},
+{
+ topic:'02 · 水电离的离子', source:'学案 3.1：0.01 mol/L Ba(OH)₂ 例题',
+ question:'25 ℃，<span class="em">0.010 mol·L<sup>−1</sup></span> 的 Ba(OH)<sub>2</sub> 溶液中，<strong>水电离出的 H⁺ 的浓度</strong>是多少？',
+ opts:['2.0×10<sup>−2</sup> mol·L<sup>−1</sup>','1.0×10<sup>−12</sup> mol·L<sup>−1</sup>','5.0×10<sup>−13</sup> mol·L<sup>−1</sup>','1.0×10<sup>−7</sup> mol·L<sup>−1</sup>'],correct:2,
+ diagnosis:'没分清「外来 OH⁻」与「水电离的 H⁺」',trap:'Ba(OH)₂ 一份提供两个 OH⁻，而水自身电离产生的 H⁺ 与 OH⁻ 必须成对。',
+ steps:['写 Ba(OH)<sub>2</sub> → Ba²⁺＋2OH⁻','计算溶液中 c(OH⁻)','由 K<sub>w</sub> 反推水电离的 c(H⁺)'],
+ hint:'c(OH⁻)≈2×0.010＝0.020 mol·L⁻¹；再用 c(H⁺)＝K<sub>w</sub>/c(OH⁻)。',
+ answer:'<h3>正确答案：C</h3><div class="formula">c(OH⁻)≈0.020；c(H⁺)＝10<sup>−14</sup>/0.020＝5×10<sup>−13</sup></div><p>强碱中的 H⁺ 几乎都来自水的电离，因此这里<span class="key">水电离出的 c(H⁺)＝溶液中的 c(H⁺)</span>；但<strong>水电离出的 c(OH⁻) 并不等于溶液中全部 c(OH⁻)</strong>。</p><p>用题目数据反算，水电离出的 OH⁻ 也是约 5×10<sup>−13</sup> mol·L<sup>−1</sup>。</p>',
+ ask:'追问：既然 Ba(OH)₂ 能提供大量 OH⁻，水自己电离出的 OH⁻ 还有多少？'
+},
+{
+ topic:'03 · K<sub>w</sub> 与电离程度', source:'学案 3.1：影响水电离因素表 / 巩固练习',
+ question:'保持 <span class="em">25 ℃ 不变</span>。下列哪一项能使<strong>水的离子积 K<sub>w</sub></strong> 增大？',
+ opts:['向纯水加入少量 HCl','向纯水加入少量 NaOH','向纯水加入少量 NaCl','以上都不能'],correct:3,
+ diagnosis:'将「电离平衡移动」和「K<sub>w</sub> 改变」混为一谈',trap:'向水中加酸或碱，会改变水的电离程度；不变温时，K<sub>w</sub> 仍不变。',
+ steps:['题目问的是 K<sub>w</sub>，不是 c(H⁺)','抓住限制条件：温度不变','再判断各项是否真的改变温度'],
+ hint:'K<sub>w</sub> 和化学平衡常数一样，主要取决于温度。',
+ answer:'<h3>正确答案：D</h3><p>HCl 增大 H⁺，NaOH 增大 OH⁻，都会抑制水的电离，但<span class="key">25 ℃ 下 K<sub>w</sub> 仍约为 10<sup>−14</sup></span>。中性盐 NaCl 对水电离的影响在本题中可忽略。</p><div class="formula">加热 → 水电离增强 → K<sub>w</sub> 增大<br>加酸/加碱（恒温）→ 水电离受抑 → K<sub>w</sub> 不变</div><p>高频陷阱：<strong>K<sub>w</sub> 不变 ≠ c(H⁺)、c(OH⁻) 都不变</strong>。</p>',
+ ask:'请孩子给出一个反例：K<sub>w</sub> 不变，但 c(H⁺) 明显变大的情况。'
+},
+{
+ topic:'04 · 稀释的极限', source:'典型例题 1：pH＝8 的 NaOH 稀释 100 倍',
+ question:'25 ℃，把 <span class="em">pH＝8</span> 的极稀 NaOH 溶液加水稀释 100 倍。最终 pH 最接近哪一个数值？',
+ opts:['6','7.02（略大于 7）','8','10'],correct:1,
+ diagnosis:'套用「稀释 100 倍，pH 改变 2」而不检查适用条件',trap:'强碱无限加水会趋近中性，不能因为稀释而变成酸性。',
+ steps:['先判断：稀释后能否跨过 pH＝7？','区分较浓强碱近似与极稀强碱','水的自身电离不能忽略时，求极限'],
+ hint:'如果直接算成 pH＝6，相当于把一杯 NaOH 溶液用纯水稀释成酸性。合理吗？',
+ answer:'<h3>正确答案：B</h3><p>原液 pH＝8，净强碱浓度约为 c(OH⁻)−c(H⁺)＝10<sup>−6</sup>−10<sup>−8</sup>＝9.9×10<sup>−7</sup> mol·L<sup>−1</sup>。</p><p>稀释 100 倍后净碱浓度为 9.9×10<sup>−9</sup>。设 c(OH⁻)＝x：</p><div class="formula">x－10<sup>−14</sup>/x＝9.9×10<sup>−9</sup><br>解得 pH≈7.02</div><p><span class="key">考试先抓大方向：</span>仍呈碱性，pH 略大于 7；不一定要解二次方程。</p>',
+ ask:'请解释：哪一步使「pH 相差 2」这个套路失效了？'
+},
+{
+ topic:'05 · 弱酸的稀释', source:'典型例题 1：pH＝3 的醋酸稀释 100 倍',
+ question:'25 ℃，将 <span class="em">pH＝3 的 CH₃COOH</span> 溶液用水稀释 100 倍。忽略极端稀释情形，最终 pH 的合理判断是哪一个？',
+ opts:['pH 恰好等于 5','pH 大于 3、小于 5','pH 小于 3','pH 变为 7 以上'],correct:1,
+ diagnosis:'忽略弱电解质的「越稀越电离」',trap:'醋酸不是强酸；稀释使浓度降低的同时，电离程度也会增大。',
+ steps:['写出 CH₃COOH ⇌ H⁺＋CH₃COO⁻','浓度降低后，电离平衡向哪边移动？','最后比较 pH 变化是否恰好为 2'],
+ hint:'若完全不考虑新的电离，才可能机械地增加 2 个 pH 单位。',
+ answer:'<h3>正确答案：B</h3><div class="formula">CH₃COOH ⇌ H⁺＋CH₃COO⁻</div><p>稀释会促进醋酸进一步电离，释放额外 H⁺，所以 c(H⁺) 的下降没有「100 倍」那么多。</p><p>因此 pH 会<span class="key">上升，但增幅小于 2</span>，处于 3 和 5 之间。<strong>强酸与弱酸的稀释，不能用同一个机械套路。</strong></p><p class="note">注：这是该题常用的高中近似判断，且以原溶液确为醋酸水溶液为前提。</p>',
+ ask:'追问：稀释后，醋酸的电离程度是增大还是减小？'
+},
+{
+ topic:'06 · 曲线先算 K<sub>w</sub>', source:'课堂练习 6：a、b、c、d 四点的水电离曲线',
+ question:'图中横轴为 c(H⁺)、纵轴为 c(OH⁻)。<strong>四个点的 K<sub>w</sub> 大小顺序</strong>应当是？'+graphSVG,
+ opts:['b＞c＞a＝d','b＞c＞d＞a','a＝b＝c＝d','a＞d＞c＞b'],correct:0,
+ diagnosis:'按曲线位置直觉排序，没有读取数值并相乘',trap:'同一曲线上乘积相同。不要把横轴或纵轴的大小当成 K<sub>w</sub> 的大小。',
+ steps:['逐个读取 c(H⁺) 和 c(OH⁻)','分别算四点的乘积','最后才比较 K<sub>w</sub>'],
+ hint:'a＝10⁻⁷×10⁻⁷；d＝10⁻⁸×10⁻⁶；c＝10⁻⁶×10⁻⁷；b＝10⁻⁶×10⁻⁶。',
+ answer:'<h3>正确答案：A</h3><div class="formula">K<sub>w,a</sub>＝K<sub>w,d</sub>＝10<sup>−14</sup><br>K<sub>w,c</sub>＝10<sup>−13</sup>；K<sub>w,b</sub>＝10<sup>−12</sup></div><p>所以 <span class="key">b＞c＞a＝d</span>。图中的曲线按水电离的 K<sub>w</sub> 分别对应 T₁、T₂、T₃，且 T₃＞T₂＞T₁。</p><p>思维训练：坐标→代数表达→比较，<strong>不能跳过中间一步</strong>。</p>',
+ ask:'请孩子亲自把 a、d 两点各自的两项浓度读出来。'
+},
+{
+ topic:'07 · 曲线判酸碱', source:'课堂练习 6：同一图像的酸碱性判断',
+ question:'沿用上题图像。四点中<strong>呈酸性</strong>的是哪一个？'+graphSVG,
+ opts:['a','b','c','d'],correct:2,
+ diagnosis:'看 pH 数字大小，而不是直接比 c(H⁺) 与 c(OH⁻)',trap:'b 点虽然 pH＝6，但 H⁺ 和 OH⁻ 相等，恰好为中性。',
+ steps:['不要先算 pH','逐点比较纵坐标与横坐标','只有 c(H⁺)＞c(OH⁻) 才是酸性'],
+ hint:'c 点：c(H⁺)＝10⁻⁶，而 c(OH⁻)＝10⁻⁷。',
+ answer:'<h3>正确答案：C</h3><p>a：两者相等，<strong>中性</strong>。b：两者都为 10<sup>−6</sup>，<strong>仍是中性</strong>。c：c(H⁺)＞c(OH⁻)，<span class="key">酸性</span>。d：c(H⁺)＜c(OH⁻)，<strong>碱性</strong>。</p><div class="formula">中性 ⇔ c(H⁺)＝c(OH⁻)<br>酸性 ⇔ c(H⁺)＞c(OH⁻)</div><p>这题与第一题连起来，正好能拆掉「中性必须是 pH 7」的惯性判断。</p>',
+ ask:'请口头解释：为什么 b 点 pH＝6，却不是酸性？'
+},
+{
+ topic:'08 · 酸中的水电离', source:'典型例题 3：100 ℃ 曲线 B 点及 pH＝2 的硫酸',
+ question:'某高温条件下，题图给出 <span class="em">K<sub>w</sub>＝1.0×10<sup>−12</sup></span>。在该温度的 <span class="em">pH＝2</span> 的稀硫酸中，<strong>水电离产生的 H⁺ 浓度</strong>是多少？',
+ opts:['1.0×10<sup>−2</sup> mol·L<sup>−1</sup>','1.0×10<sup>−6</sup> mol·L<sup>−1</sup>','1.0×10<sup>−10</sup> mol·L<sup>−1</sup>','1.0×10<sup>−12</sup> mol·L<sup>−1</sup>'],correct:2,
+ diagnosis:'把溶液总的 H⁺ 都认成「水电离出来」',trap:'强酸中的 H⁺ 主要由外加酸提供；水电离出的 H⁺ 数量等于水电离出的 OH⁻。',
+ steps:['pH＝2 先得到溶液总 c(H⁺)','用高温下的 K<sub>w</sub> 算 c(OH⁻)','在强酸中 c(H⁺)<sub>水</sub>≈c(OH⁻)<sub>总</sub>'],
+ hint:'c(OH⁻)＝10⁻¹²/10⁻²＝10⁻¹⁰。强酸不提供 OH⁻。',
+ answer:'<h3>正确答案：C</h3><div class="formula">c(OH⁻)＝K<sub>w</sub>/c(H⁺)＝10<sup>−12</sup>/10<sup>−2</sup>＝10<sup>−10</sup></div><p>稀硫酸不提供 OH⁻，因此溶液中的 OH⁻ 可视为来自水。水电离的 H⁺、OH⁻ 成对产生，所以<span class="key">c(H⁺)<sub>水</sub>＝10<sup>−10</sup></span>。</p><p>对比第 2 题：<strong>酸中看 OH⁻，碱中看 H⁺</strong>，用对侧离子追踪水电离贡献。</p><p class="note">本题严格按原练习题图设定的 K<sub>w</sub> 数值计算，不把 10⁻¹² 当成所有 100 ℃ 情形的精确通用值。</p>',
+ ask:'请孩子回答：为什么不直接填 10⁻²？'
+},
+{
+ topic:'09 · 酸碱混合的量', source:'课堂练习 7(1)：pH＝9 NaOH 与 pH＝4 H₂SO₄',
+ question:'25 ℃，将 <span class="em">pH＝9 的 NaOH</span> 溶液与 <span class="em">pH＝4 的 H₂SO₄</span> 溶液混合，恰好得到中性溶液。所需两种溶液的体积比 <strong>V(NaOH)∶V(H₂SO₄)</strong> 是？',
+ opts:['1∶10','1∶1','10∶1','100∶1'],correct:2,
+ diagnosis:'见到 pH 就直接相加/相减，没有转成浓度和物质的量',trap:'题目给的是 pH，不是酸碱浓度；硫酸是二元酸，但 pH 已经体现溶液的 H⁺ 浓度。',
+ steps:['NaOH：由 pH＝9 求 c(OH⁻)','H₂SO₄：由 pH＝4 求 c(H⁺)','列 H⁺ 的量＝OH⁻ 的量'],
+ hint:'25 ℃：碱的 c(OH⁻)＝10⁻⁵；酸的 c(H⁺)＝10⁻⁴。',
+ answer:'<h3>正确答案：C</h3><div class="formula">10<sup>−5</sup>·V<sub>碱</sub>＝10<sup>−4</sup>·V<sub>酸</sub><br>V<sub>碱</sub>∶V<sub>酸</sub>＝10∶1</div><p>浓度越稀，要用越大的体积去提供相同量的 OH⁻。<strong>不要因为 H₂SO₄ 是二元酸，再把已知 c(H⁺) 乘 2。</strong></p><p>标准流程：pH → 离子浓度 → 物质的量 → 比例。</p>',
+ ask:'请解释：为什么这里不需要再为 H₂SO₄ 乘一个 2？'
+},
+{
+ topic:'10 · 两个反应都要算', source:'课堂练习 7(4)：Ba(OH)₂ 与 NaHSO₄ 等体积混合',
+ question:'按题图近似设高温时 <span class="em">K<sub>w</sub>＝10<sup>−12</sup></span>。将 0.020 mol·L<sup>−1</sup> Ba(OH)<sub>2</sub> 与<strong>等物质的量浓度</strong>的 NaHSO<sub>4</sub> 溶液<strong>等体积</strong>混合，忽略体积变化，混合液的 pH 是？',
+ opts:['2','6','10','12'],correct:2,
+ diagnosis:'只看到盐的沉淀反应，忽略 H⁺ 与 OH⁻ 的消耗',trap:'Ba(OH)₂ 每 mol 提供 2 mol OH⁻；NaHSO₄ 每 mol 近似提供 1 mol H⁺。',
+ steps:['分别算等体积 V 内的 OH⁻ 和 H⁺ 的物质的量','先中和，得到剩余 OH⁻ 的量','除以 2V；用 pH＝pK<sub>w</sub>−pOH'],
+ hint:'OH⁻：0.040V；H⁺：0.020V；剩余 0.020V，混合总体积 2V。',
+ answer:'<h3>正确答案：C</h3><div class="formula">c(OH⁻)<sub>余</sub>＝(0.040V−0.020V)/(2V)＝0.010 mol·L<sup>−1</sup></div><p>pOH＝2。此题温度下 pK<sub>w</sub>＝12，所以<span class="key">pH＝12−2＝10</span>。</p><p>硫酸钡沉淀 BaSO₄ 同时生成，但做本题的酸碱定量计算，核心仍是 <strong>先计量 OH⁻ 和 H⁺、再找过量离子</strong>。</p>',
+ ask:'追问：如果在 25 ℃ 进行同样混合，剩余 OH⁻ 不变时 pH 又是多少？（12）'
+},
+{
+ topic:'11 · 变温混合迁移', source:'课堂练习 7(2)：100 体积酸 + 1 体积碱',
+ question:'某温度下 <span class="em">pK<sub>w</sub>＝12</span>。将 100 体积 pH＝a 的某强酸与 1 体积 pH＝b 的某强碱混合，恰好中性（按通常高中的酸碱过量近似）。则 <strong>a＋b＝？</strong>',
+ opts:['10','12','14','16'],correct:2,
+ diagnosis:'机械沿用 25 ℃ 的 pH＋pOH＝14，忽略体积比',trap:'这里 14 是算出来的巧合：pK<sub>w</sub> 为 12，再加上体积比带来的 2。不是先验公式。',
+ steps:['酸提供 H⁺ 的量：100V×10<sup>−a</sup>','碱的 c(OH⁻)：10<sup>b−12</sup>','中和相等，整理指数'],
+ hint:'100×10⁻ᵃ＝10ᵇ⁻¹²；把 100 写成 10²。',
+ answer:'<h3>正确答案：C</h3><div class="formula">100×10<sup>−a</sup>＝10<sup>b−12</sup><br>2−a＝b−12 → a＋b＝14</div><p><span class="key">重要：</span>这道题结果恰好是 14，但不是因为 pH＋pOH＝14；事实上此温度的 <strong>pH＋pOH＝12</strong>。</p><p>如果把酸碱体积比改成 10∶1，同理会得到 a＋b＝13。</p>',
+ ask:'反问：如果体积比由 100∶1 改成 10∶1，答案为什么变成 13？'
+}
+];
+const total=q.length+3;const state=Array.from({length:q.length},()=>({selected:-1,checked:false,shown:false,hint:false,note:''}));let page=0;
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function topbar(i,label){return `<div class="topbar"><i class="dot"></i><span>水溶液中的离子平衡</span><span class="sep"></span><span>${label}</span><span class="right">错题复测 · 课堂版</span></div>`}
+function bottom(i){return `<div class="bottom"><span>根据课堂练习重编 · 点击选项，再核对解析</span><div class="progress"><div class="fill" style="width:${i/(total-1)*100}%"></div></div><span class="pagenum">${String(i+1).padStart(2,'0')} / ${total}</span></div>`}
+function nav(){return `<nav class="nav"><button onclick="go(page-1)" aria-label="上一页" title="上一页 ←">←</button><button onclick="go(page+1)" aria-label="下一页" title="下一页 →">→</button></nav>`}
+function questionHTML(item,idx){const s=state[idx];return `<section class="slide ${item.question.includes('class="graph"')?'hasgraph':''} ${idx>=8?'compact':''} ${page===idx+2?'active':''}" id="slide-${idx+2}">${topbar(idx+2,`复测 ${String(idx+1).padStart(2,'0')} / ${q.length}`)}<div class="title">${item.topic}</div><p class="sub">来源：${item.source} · 题干按课堂复测需要微调</p><div class="two"><div class="panel"><div class="eyebrow">TRY IT FIRST / 先做题</div><div class="qtext">${item.question}</div><div class="options">${item.opts.map((o,k)=>`<button class="option ${s.selected===k?'selected':''} ${s.checked&&k===item.correct?'correct':''} ${s.checked&&s.selected===k&&k!==item.correct?'wrong':''}" onclick="select(${idx},${k})"><span class="letter">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')}</div><div class="controls"><button class="btn" onclick="check(${idx})">核对选择</button><button class="btn ghost" onclick="toggleHint(${idx})">${s.hint?'收起提示':'给一点提示'}</button></div><div class="hint ${s.hint?'visible':''}">💡 ${item.hint}</div><div class="feedback ${s.checked?(s.selected===item.correct?'ok':'no'):''}">${s.checked?(s.selected===item.correct?'✓ 答对了。再把理由完整讲出来。':`✗ 选项 ${'ABCD'[s.selected]} 不对。先检查判断依据。`):'先让孩子说出判断依据，再核对选项。'}</div></div><div class="panel panel--warm"><div class="right-inner"><span class="chip">老师备课 · 可点开解析</span><div class="diagnosis">${item.diagnosis}</div><div class="fault">${item.trap}</div><div class="prebox" style="${s.shown?'display:none':''}"><div class="eyebrow">补齐三步推理</div>${item.steps.map((x,i)=>`<div class="rowline"><b>${i+1}.</b>${x}</div>`).join('')}<div class="callout">课堂追问：${item.ask}</div></div><div class="answer ${s.shown?'visible':''}" id="ans-${idx}">${item.answer}</div><div class="controls" style="margin-top:auto;padding-top:12px"><button class="btn teal" onclick="toggleAnswer(${idx})">${s.shown?'收起解析':'展开分步解析'}</button><span class="note">空格键也可展开</span></div></div></div></div>${bottom(idx+2)}${nav()}</section>`}
+function make(){let h=`<section class="slide cover ${page===0?'active':''}" id="slide-0"><div class="covertop">16:9 · 一题一页 · 点击复测</div><div class="kicker">CHEMISTRY · RETEST LAB</div><h1>水溶液中的<br><span style="color:#168d86">离子平衡</span> · 错题复测</h1><p class="lead">从两页课堂练习里，挑出最值得讲的 11 个推理关口。<br>先回答，再解释；把每一道题的「为什么」说清楚。</p><div class="brandline"><span class="tag">水的电离 · K<sub>w</sub></span><span class="tag">pH 与温度</span><span class="tag">图像 · 稀释 · 混合</span></div><button class="btn start" onclick="go(1)">开始复测 →</button><div class="minibar">投屏建议横屏 · ← / → 翻页 · 空格显示解析</div><div class="bigmark">H₂O</div>${bottom(0)}</section>`;
+h+=`<section class="slide ${page===1?'active':''}" id="slide-1">${topbar(1,'先定三条规则')}<div class="title">这次不争速度，只抓「依据」</div><p class="sub">整套题分为三种思维动作：辨概念、读数值、列物质的量。</p><div class="introgrid"><div class="info"><div class="digit">01 / 判定义</div><h3>中性 ≠ pH 7</h3><p>先判断 c(H⁺) 与 c(OH⁻) 的大小，再谈 pH；温度变了，K<sub>w</sub> 也变。</p></div><div class="info"><div class="digit">02 / 分来源</div><h3>总浓度 ≠ 水电离贡献</h3><p>看题目问的究竟是「溶液里有多少」，还是「水电离了多少」。</p></div><div class="info"><div class="digit">03 / 慢半步</div><h3>先列式，再算数</h3><p>图像先读坐标；稀释先判断极限；混合先列离子物质的量。</p></div></div><div class="rule">讲题约定：<strong>孩子先独立选择 → 说出至少两步理由 → 老师再点开解析。</strong> 做对但说不出依据，也算需要巩固。</div>${bottom(1)}${nav()}</section>`;
+q.forEach((item,idx)=>h+=questionHTML(item,idx));
+h+=`<section class="slide ${page===total-1?'active':''}" id="slide-${total-1}">${topbar(total-1,'教师复盘卡')}<div class="title">复测结束，真正要留下的是这六句话</div><p class="sub">比记答案更重要的，是把下面六条讲顺。</p><div class="listcards"><div class="checkcard"><b>01 · 酸碱性</b>中性就是 c(H⁺)＝c(OH⁻)，未必 pH＝7。</div><div class="checkcard"><b>02 · 离子积</b>恒温时 K<sub>w</sub> 不变；升温会使水电离增强，K<sub>w</sub> 增大。</div><div class="checkcard"><b>03 · 来源</b>酸溶液看水电离的 OH⁻；碱溶液看水电离的 H⁺。</div><div class="checkcard"><b>04 · 稀释</b>强酸强碱趋近中性；弱电解质稀释会改变电离程度。</div><div class="checkcard"><b>05 · 曲线</b>先读坐标，算 c(H⁺)·c(OH⁻)，再比温度与酸碱性。</div><div class="checkcard"><b>06 · 混合</b>离子浓度 → 物质的量 → 谁过量 → 剩余浓度 → pH。</div></div><div class="teacher"><strong>老师使用建议：</strong>首轮只展示题目，记下每题「答案对不对」和「理由能不能讲清」；第二轮只重讲理由不完整的题。要特别盯住第 2、6、9、10 题里最容易发生的跳步。</div>${bottom(total-1)}${nav()}</section>`;
+document.getElementById('stage').innerHTML=h;fit();}
+function fit(){const s=Math.min(window.innerWidth/1600,window.innerHeight/900);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+function go(i){if(i<0||i>=total)return;page=i;make()}
+function select(i,k){state[i].selected=k;state[i].checked=false;state[i].shown=false;make()}
+function check(i){if(state[i].selected<0){alert('先让孩子选一个答案。');return}state[i].checked=true;make()}
+function toggleHint(i){state[i].hint=!state[i].hint;make()}
+function toggleAnswer(i){state[i].shown=!state[i].shown;make()}
+window.addEventListener('resize',fit);
+window.addEventListener('keydown',e=>{if(e.target.closest('textarea,input'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(page+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(page-1)}else if(e.key===' '){e.preventDefault();if(page>=2&&page<total-1)toggleAnswer(page-2)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(total-1)}else if('1234'.includes(e.key)&&page>=2&&page<total-1){select(page-2,Number(e.key)-1)}});
+make();
+</script></body></html>

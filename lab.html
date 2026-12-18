@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一杯水里的两份氟 · Chem is Try</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14294b;--muted:#4c6280;--blue:#274bce;--edge:#d7e1f1;--mint:#008677}
+body{margin:0;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#f6f9fe}
+main,header{max-width:970px;padding:0 24px;margin:auto}
+header,.row,nav,.key,.result,.axis{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{min-height:76px;font-size:15px}header strong,header a{white-space:nowrap}header strong{font:bold 21px Arial,sans-serif;letter-spacing:-.6px}header strong span{color:var(--blue)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}button{appearance:none;height:auto;border:0;background:none;font-weight:600;cursor:pointer}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #627ff4;outline-offset:4px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.03em;line-height:1.4;margin-bottom:8px}h2{font-size:21px;margin:10px 0 14px;line-height:1.5}
+.section{padding:27px 30px;border-radius:21px;border:1px solid var(--edge);background:white;margin:18px 0}
+.intro{background:#e5eeff;border:none;margin-top:4px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.05em;font-size:14px;margin-bottom:10px}
+.intro p{color:#324a6b}
+details{border-top:1px solid var(--edge);margin-top:20px;padding-top:14px}
+details p{margin:9px 0;line-height:1.8}summary{color:var(--blue);font-weight:600;cursor:pointer}
+nav{gap:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-width:0;width:100%;min-height:46px;background:transparent;flex:1;font-size:15px;padding:8px 0;border-bottom:3px solid var(--edge);color:var(--muted)}
+nav button[aria-current=step]{color:var(--blue);border-color:var(--blue)}nav button:disabled{opacity:.6;cursor:default}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.options button{padding:20px 12px;background:#f8faff;border:1.5px solid #ccdaef;border-radius:16px}
+.options button span{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.options button:hover,.options button[aria-pressed=true]{background:#eaf1ff;border-color:var(--blue);color:var(--blue)}
+.next,.linkbtn{display:inline-block;padding:10px 20px;background:var(--blue);color:white;border-radius:11px;margin-top:20px;font-weight:600;min-height:46px}
+.linkbtn{background:#edf2fd;color:var(--blue)}
+[hidden]{display:none!important}
+.memo{color:var(--muted);font-size:14px}
+.feedback{margin-top:16px;padding:14px 17px;background:#fff4dd;color:#744807;border-radius:13px}
+.feedback.good{background:#e0f7ef;color:#075d4d}
+.feedback:empty{display:none}
+.experiment{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:stretch}
+.board{padding:18px 22px;background:#f5f8fe;border-radius:15px}
+.key{font-size:14px;flex-wrap:wrap;justify-content:start;gap:18px;margin:4px 0 24px}
+.key span:before{content:'';display:inline-block;width:11px;height:11px;background:#395ad8;border-radius:3px;margin-right:6px}
+.key span+span:before{background:var(--mint)}
+.bar{display:flex;width:100%;height:40px;border-radius:7px;margin:5px 0;background:#edf1f8;overflow:hidden}
+.bar span{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;color:white;font:600 14px/1.3 Arial,sans-serif;font-variant-numeric:tabular-nums;background:#395ad8}
+.bar span+span{background:var(--mint)}
+.sample{margin:15px 0 24px}
+.sample .row{font-size:14px}.sample strong{color:var(--blue);font-size:16px}
+#vol{width:100%;height:27px;margin:8px 0 0;accent-color:var(--blue)}
+.axis{color:var(--muted);font-size:13px}
+.stats .result{border-bottom:1px solid var(--edge);padding:12px 0;flex-wrap:wrap;gap:4px}
+.stats .result b{font-size:18px}.stats strong{color:var(--blue)}
+.number{font:700 38px/1.5 Arial,sans-serif;color:var(--blue)}
+.formula{background:#edf4ff;font-size:16px;padding:10px 15px;border-radius:10px;font-weight:500;overflow-wrap:anywhere}
+input[type=text]{border:1px solid #aebedc;border-radius:10px;width:145px;padding:9px 12px;margin:8px}
+footer{display:flex;justify-content:space-between;padding:0 3px 40px;flex-wrap:wrap;gap:12px;font-size:14px}
+footer button{font-weight:500;color:var(--muted)}
+@media(max-width:710px){main,header{padding:0 14px}h1{max-width:13em}h1 wbr{display:none}h1 span{display:block}.section{padding:20px 17px;border-radius:17px}.intro p{font-size:15px}
+header{min-height:62px}.experiment{display:block}.options{grid-template-columns:1fr;gap:8px}.options button{padding:13px 15px;display:flex;align-items:center;gap:14px}.options button span{font-size:13px}
+nav button{font-size:14px}.board{padding:14px 10px}.bar span{font-size:clamp(10px,3vw,12px)}.key{gap:10px;margin-bottom:14px;font-size:13px}.stats{margin-top:15px}
+.stats .result{font-size:14px}.stats .result b{font-size:16px}.number{font-size:30px}.row{gap:8px}h2{font-size:19px}.formula{font-size:15px}}
+</style>
+</head>
+<body>
+<header><a href="./index.html">← 返回学案库</a><strong>Chem <span>is</span> Try</strong></header>
+<main>
+<section class="section intro">
+<div class="eyebrow">沉淀溶解平衡　/　互动实验</div>
+<h1>水量翻倍，<span>沉淀剂也要加倍吗？</span></h1>
+<p>甲、乙两杯水样各含 <b>1.00 mmol Mg²⁺</b>。甲有 1.00 L，乙有 2.00 L。加入 NaF 固体除镁，两杯都要使 c(Mg²⁺) 恰好降至 1.00 × 10⁻⁵ mol/L。</p>
+<details><summary>查看反应与计算条件</summary>
+<p>Mg²⁺ + 2F⁻ ⇌ MgF₂(s)　　K<sub>sp</sub> = 7.00 × 10⁻¹¹</p>
+<p>NaF 的摩尔质量为 42.0 g/mol。水样初始不含 F⁻，温度相同，忽略副反应和固体加入导致的体积变化。只按单一沉淀平衡建模。</p></details>
+</section>
+<nav aria-label="实验步骤"><button aria-current="step">01　预测</button><button disabled>02　验证</button><button disabled>03　变式</button></nav>
+<section class="section step" id="predict">
+<h2 tabindex="-1">乙杯要用多少 NaF？</h2>
+<p class="memo">先选一个预测。下一步可以拖动滑块，检验你的想法。</p>
+<div class="options">
+<button aria-pressed="false">一样多<span>两杯的镁一样多</span></button>
+<button aria-pressed="false">介于 1 和 2 倍<span>比甲多，但不到两倍</span></button>
+<button aria-pressed="false">正好两倍<span>水样的体积翻倍了</span></button>
+</div>
+<p class="feedback" id="prediction" role="status"></p>
+<button class="next" id="toCheck" hidden>查看两杯的对比 →</button>
+</section>
+<section class="section step" hidden>
+<h2 tabindex="-1">加入的氟离子，最后去了哪里？</h2>
+<p class="feedback" role="status" id="verdict" style="margin:0 0 18px"></p>
+<div class="experiment">
+<div class="board">
+<div class="key"><span>进入沉淀的 F⁻</span><span>留在水中的 F⁻</span></div>
+<div class="sample"><div class="row"><b>甲 · 1.00 L</b><strong id="baseMass"></strong></div><div class="bar" id="first"><span></span><span></span></div></div>
+<div class="sample"><div class="row"><b>乙 · <output for="vol" id="volume">2.00 L</output></b><strong id="newMass"></strong></div><div class="bar" id="second"><span></span><span></span></div></div>
+<p class="memo">条中数字为 F⁻ 的物质的量（mmol），条长按同一比例绘制。</p>
+<br><div class="row"><label for="vol"><b>调节乙杯水量</b></label><button type="button" id="back2" style="font-size:14px;color:var(--blue)">恢复 2 L</button></div>
+<input type="range" id="vol" min="0.5" max="3" step="0.25" value="2">
+<div class="axis"><span>0.50 L</span><span>3.00 L</span></div>
+</div>
+<div class="stats" aria-live="polite">
+<p class="memo">乙杯所需的 NaF 是甲杯的</p>
+<div><b class="number" id="ratio"></b> 倍</div>
+<div class="result"><span>乙杯剩余 Mg²⁺</span><b id="left"></b></div>
+<div class="result"><span>乙杯生成 MgF₂</span><b id="solid"></b></div>
+<div class="result"><span>乙杯加入 NaF</span><b id="total"></b></div>
+<p id="compare" style="margin-top:16px"></p>
+</div>
+</div>
+<details id="walk"><summary>逐步计算 · 跟着乙杯的体积更新</summary>
+<p><b>① 平衡时，溶液还要留多少 F⁻？</b></p>
+<p>c(F⁻) = √[K<sub>sp</sub> / c(Mg²⁺)] ≈ 2.646 mmol/L。两杯的目标镁离子浓度相同，所以这个浓度也相同。</p>
+<p class="formula" id="freeEq"></p>
+<p><b>② 固体中有多少 F⁻？</b></p>
+<p>水样中剩余 Mg²⁺ 的浓度为 0.0100 mmol/L。每沉淀 1 mmol Mg²⁺，消耗 2 mmol F⁻。</p>
+<p class="formula" id="usedEq"></p>
+<p><b>③ 合起来才是加入量。</b> 1 mmol NaF 提供 1 mmol F⁻。每毫摩尔 NaF 对应 0.0420 g。</p>
+<p class="formula" id="sumEq"></p>
+<p class="memo">演算使用未舍入的数据。表中分项单独四舍五入。</p>
+</details>
+<button class="next" id="toQuiz">再试一道 →</button>
+</section>
+<section class="section step" hidden>
+<h2 tabindex="-1">换一杯水，自己算一次</h2>
+<p>丙杯体积为 <b>1.50 L</b>，初始含 <b>2.00 mmol Mg²⁺</b>。除镁目标和计算条件不变。至少需要加入多少克 NaF？请保留三位小数。</p>
+<form id="quiz">
+<label>m(NaF) = <input type="text" id="mass" inputmode="decimal" autocomplete="off" placeholder="0.000" aria-label="NaF 质量，单位克" required> g</label>
+<button class="next">核对答案</button></form>
+<p class="feedback" id="result" role="status"></p>
+<details id="hint"><summary>给我一个提示</summary><p>在纸上画两栏，一栏写固体中的氟，另一栏写水中的氟。用 1.50 L 乘浓度时，别忘了先把 mol 换成 mmol。</p></details>
+<details id="solve"><summary>展开完整解答</summary>
+<p>剩余 Mg²⁺ 为 0.0100 × 1.50 = 0.0150 mmol。进入固体的 F⁻ 为 2 × (2.00 − 0.0150) = 3.970 mmol。</p>
+<p>溶液中保留的 F⁻ 约为 2.64575 × 1.50 = 3.96863 mmol。</p>
+<p class="formula">m(NaF) ≈ (3.970 + 3.96863) × 0.0420 g ≈ 0.333 g</p>
+<p>两份氟的量在本题里碰巧很接近。只算一份会得到约 0.167 g。</p></details>
+<a class="linkbtn" href="./lessons/01.html">继续学习沉淀溶解平衡 →</a>
+</section>
+<footer><button id="reset">重新开始</button><a href="./lessons/22.html">打开错题本 →</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const steps=[...document.querySelectorAll('.step')],nav=[...document.querySelectorAll('nav button')],opts=[...document.querySelectorAll('.options button')];
+function go(n) {
+ steps.forEach((s,i)=>{s.hidden=n!==i; nav[i].setAttribute('aria-current',n===i?'step':'false')});
+ nav[n].disabled=false;
+ steps[n].querySelector('h2').focus({preventScroll:true});
+ nav[0].parentElement.scrollIntoView({block:'start'});
+}
+nav.forEach((b,i)=>b.onclick=()=>go(i));
+opts.forEach((b,i)=>b.onclick=()=>{
+ opts.forEach((o,j)=>o.setAttribute('aria-pressed',i===j));
+ $('toCheck').hidden=false;
+ $('verdict').classList.toggle('good',i===1);
+ $('verdict').textContent=(i===1?'猜对了！':'对照一下你的预测。')+'乙杯为 2.00 L 时，NaF 约需甲杯的 1.57 倍。体积翻倍，留在水里的氟离子也翻倍，进入沉淀的那份却略少了。';
+ $('prediction').textContent=[
+ '两杯起初确实有同样多的镁。达到目标后，水里的氟离子还剩多少？',
+ '你预计两部分的变化幅度不同。下一步看看哪部分变化更大。',
+ '水量翻倍了。进入沉淀的镁离子也会翻倍吗？'
+ ][i];
+});
+$('toCheck').onclick=()=>{$('vol').value='2';update();go(1)};
+$('toQuiz').onclick=()=>go(2);
+function sample(v,n=1){
+ const left=.01*v, solid=n-left,used=2*solid,free=Math.sqrt(7)*v,total=used+free;
+ return {left,solid,used,free,total,mass:total*.042};
+}
+const fmt=(n,d=3)=>n.toFixed(d);
+function bar(id,s){
+ const max=sample(3).total;
+ [...$(id).children].forEach((el,i)=>{
+  const z=i?s.free:s.used;
+  el.style.width=z/max*100+'%';
+  el.textContent=fmt(z);
+ });
+}
+function update(){
+ const v=Number($('vol').value),a=sample(1),b=sample(v),lit=fmt(v,2);
+ const vals={
+ volume:lit+' L',baseMass:fmt(a.mass)+' g NaF',newMass:fmt(b.mass)+' g NaF',ratio:fmt(b.mass/a.mass,2),
+ left:fmt(b.left,4)+' mmol',solid:fmt(b.solid,4)+' mmol',total:fmt(b.total)+' mmol',
+ compare:v===1?'两杯的初始镁离子量和体积都相同，NaF 用量也相同。':v>1?'乙杯水量更多，溶液中需要保留更多 F⁻。进入沉淀的 F⁻ 反而略少。':'乙杯水量更少，溶液中保留的 F⁻ 减少。进入沉淀的 F⁻ 略多。',
+ freeEq:'溶液中的 F⁻ ≈ 2.64575 × '+lit+' ≈ '+fmt(b.free)+' mmol',
+ usedEq:'沉淀中的 F⁻ = 2 × (1.00 − 0.0100 × '+lit+') = '+fmt(b.used)+' mmol',
+ sumEq:'m(NaF) ≈ ('+fmt(b.used)+' + '+fmt(b.free)+') × 0.0420 g ≈ '+fmt(b.mass)+' g'
+ };
+ for(const [id,str] of Object.entries(vals))$(id).textContent=str;
+ bar('first',a);bar('second',b);
+}
+$('vol').oninput=update;
+$('back2').onclick=()=>{$('vol').value='2';update()};
+$('quiz').onsubmit=e=>{
+ e.preventDefault();
+ const val=$('mass').value.trim().normalize('NFKC').replace(/\s*g$/i,'');
+ const x=Number(val), valid=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(val)&&Number.isFinite(x);
+ const target=sample(1.5,2).mass, ok=valid&&fmt(x)===fmt(target);
+ $('result').classList.toggle('good',ok);
+ const support=$('solve').open||$('solve').dataset.seen?'查看解答后':$('hint').open||$('hint').dataset.seen?'提示后':'独立';
+ $('result').textContent= !valid?'请用十进制正数填写质量，单位是克。':
+ ok?support+'答对了！两份氟都计入后，保留三位小数是 '+fmt(target)+' g。':
+ Math.abs(x-.167)<.002?'这个质量约等于一份氟所需的 NaF。检查一下，另一份氟去了哪里？':
+ x>300?'你写的数值像是毫克。请把 mg 换成 g。':
+ x>7&&x<9?'这可能是物质的量，单位是 mmol。还差一步，换算成克。':
+ '先找出丙杯沉淀了多少 Mg²⁺。检查一下，Mg²⁺ 和 F⁻ 的反应比例是多少？';
+};
+['solve','hint'].forEach(id=>$(id).ontoggle=()=>{if($(id).open)$(id).dataset.seen='yes'});
+$('reset').onclick=()=>{
+ opts.forEach(o=>o.setAttribute('aria-pressed','false'));
+ nav.forEach((b,i)=>b.disabled=i>0);
+ document.querySelectorAll('details').forEach(d=>{d.open=false;delete d.dataset.seen});
+ $('toCheck').hidden=true;$('prediction').textContent='';$('result').textContent='';$('mass').value='';$('vol').value='2';update();go(0);
+};
+update();
+</script></body></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学反应原理｜四节精准复习讲义</title>
+<style>
+:root{--forest:#234d47;--forest2:#36716a;--clay:#a8644f;--paper:#fcfbf8;--ink:#25312f;--muted:#60706c;--soft:#eef3f0;--warm:#f8f1e9;--line:#d7dfda;--red:#8b4238}
+*{box-sizing:border-box}html{background:#e6e7e3}body{margin:0;font:14px/1.58 "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink)}
+.sheet{width:210mm;min-height:297mm;margin:18px auto;padding:15mm 16mm 13mm;background:var(--paper);box-shadow:0 4px 30px #23352e1e;position:relative}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1.2px solid var(--forest);padding-bottom:6px;margin-bottom:17px;font-size:11px;color:var(--forest)}
+.kicker{font-weight:700;letter-spacing:1.3px}.page-num{font-variant-numeric:tabular-nums;color:var(--muted)}
+.footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid var(--line);padding-top:6px;color:#7f8a85;font-size:9px;display:flex;justify-content:space-between}
+h1{font-size:29px;line-height:1.27;color:var(--forest);margin:11px 0}h2{font-size:19px;line-height:1.35;color:var(--forest);margin:16px 0 9px}h3{font-size:14px;color:var(--forest);margin:13px 0 5px}p{margin:7px 0}ul,ol{margin:5px 0 8px;padding-left:21px}li{margin:3px 0}.lead{font-size:16px;color:var(--muted);margin-top:4px}.eyebrow{font-size:11px;color:var(--clay);font-weight:bold;letter-spacing:.9px}.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white}.soft{background:var(--soft);border:0}.warm{background:var(--warm);border:0}.note{padding:9px 12px;border-left:3px solid var(--clay);background:var(--warm);font-size:12px;margin:10px 0}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}.tag{display:inline-block;border-radius:100px;padding:2px 7px;font-size:10px;font-weight:bold;background:var(--soft);color:var(--forest);white-space:nowrap}.tag.old{background:#eee4db;color:#8b4c35}.tag.new{background:#e9f0ee;color:#275a50}.tag.scope{background:#f1ece2;color:#735c3b}
+.tbl{border-collapse:collapse;width:100%;margin:10px 0;font-size:12px}.tbl th,.tbl td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:8px 8px}.tbl th{background:var(--soft);color:var(--forest);font-size:11px}.tbl td:first-child{font-weight:700;white-space:nowrap}
+.q{break-inside:avoid;page-break-inside:avoid;padding:8px 0 10px;border-bottom:1px dashed #d7dcd7}.q:last-child{border-bottom:0}.qhead{font-weight:700;color:var(--forest);font-size:13px;margin-bottom:3px}.qbody{margin:4px 0 0 0}.qbody li{margin:2px 0}.write{height:22px;border-bottom:1px solid #d5dbd7;margin-top:5px}.write.double{height:35px}
+.formula{font-weight:700;color:#245b50;background:var(--soft);border-radius:6px;padding:8px 11px;margin:7px 0;font-size:14px}.alg{counter-reset:step}.alg div{margin:5px 0}.alg b{display:inline-flex;background:var(--forest);color:white;border-radius:100px;width:18px;height:18px;align-items:center;justify-content:center;font-size:10px;margin-right:5px}
+.cols{columns:2;column-gap:20px}.answer{padding:9px 0;border-bottom:1px dotted var(--line);break-inside:avoid}.answer b{color:var(--forest)}.small{font-size:11px}.tight{font-size:12.3px;line-height:1.5}.compact p{margin:5px 0}.answer p{margin:3px 0}.answer ol{margin:3px 0}
+.spark{font-size:12px;color:var(--clay);font-weight:700}.unit{white-space:nowrap}
+@media print{@page{size:A4;margin:0}html{background:white}body{font-size:14px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:15mm 16mm 13mm;box-shadow:none;break-after:page;overflow:hidden}.sheet:last-child{break-after:auto}}
+@media screen and (max-width:780px){html{background:var(--paper)}.sheet{width:100%;min-height:0;margin:0;padding:26px 18px 54px;box-shadow:none;border-bottom:14px solid #e6e7e3}.footer{left:18px;right:18px;bottom:13px}.grid2{grid-template-columns:1fr}.cols{columns:1}}
+</style></head><body>
+<section class="sheet"><div class="header"><span class="kicker">KINDER · 化学期中考前精修</span><span class="page-num">01 / 07</span></div>
+<div class="eyebrow">沪科版 · 选择性必修1《化学反应原理》</div>
+<h1>只复习这四节。<br>每一题都练会推理。</h1>
+<p class="lead">范围：1.1 / 2.3 / 3.2 / 3.3 · 知识卡 + 旧卷题型改编 + 预测练习 + 答案</p>
+<div class="note"><b>最重要的边界修正：</b>1.1只有“系统的内能、化学反应的焓变”；<b>热化学方程式、反应热测量、盖斯定律</b>列在1.2，原则上不作为本讲义主考点。3.3则包括<b>酸碱中和滴定</b>，不能错当成以前考过的“中和热测量”。</div>
+<h2>考点地图：预测题型，而非预测原题</h2>
+<table class="tbl"><thead><tr><th>范围</th><th>复习核心</th><th>最值得练的出题方式</th><th>旧卷依据</th></tr></thead><tbody>
+<tr><td>1.1</td><td>体系与环境；ΔH正负；能量变化及化学键</td><td>能量图、断键成键解释放热/吸热</td><td>旧卷Q3能量分析（定性可用；数值选做）</td></tr>
+<tr><td>2.3</td><td>平均速率、计量系数换算、活化分子、条件影响、变量控制</td><td>计算 + 图像 + 实验设计</td><td>旧卷Q9、Q12、Q22</td></tr>
+<tr><td>3.2</td><td>弱电解质电离、电离常数、稀释/同离子效应</td><td>给定条件后判断浓度与电离程度的变化</td><td>无同节旧题可逐字复用</td></tr>
+<tr><td>3.3</td><td>滴定操作及误差、盐溶液酸碱性、水解方程式、平衡移动与守恒</td><td>滴定实验综合题 + 盐类水解综合题</td><td>旧卷中和热不能冒充中和滴定</td></tr>
+</tbody></table>
+<h2>孩子最该养成的三个动作</h2>
+<div class="grid2"><div class="box soft"><b>计算题：先列关系</b><br>题目给什么 → 要求什么 → 反应式系数 → 算式与单位 → 检查。</div><div class="box soft"><b>平衡题：先写反应</b><br>写出电离/水解方程式 → 标出改变的条件 → 移动方向 → 最后判断浓度。</div></div>
+<div class="box warm" style="margin-top:10px"><b>实验题：看完选项再动笔</b><br>先圈“滴定管/锥形瓶/指示剂/终点/读数”，再判断误差；不能只凭“偏大或偏小”直觉猜。</div>
+<h2>用法</h2><p>先独立做第2–5页（16题，约40分钟），讲评时只指出<b>哪一步漏了</b>。第6–7页是答案和典型错因。标记“旧卷改编”的题，只复用已整理的学校卷子考点/结构，<b>不宣称逐字还原学校原题</b>。</p>
+<div class="footer"><span>给家长：每题订正写“错因”，不要只抄标准答案</span><span>知识边界按沪科版目录；具体考法为推测</span></div></section>
+
+<section class="sheet"><div class="header"><span class="kicker">1.1 内能、焓变 ｜ 2.3 反应速率</span><span class="page-num">02 / 07</span></div>
+<h2>第1组 · 能量与速率（题1–5）</h2>
+<div class="grid2"><div class="box soft tight"><b>1.1 只记两条主线</b><br>放热：体系向环境释放热量，通常 ΔH &lt; 0。吸热：体系从环境吸收热量，通常 ΔH &gt; 0。<br>在等压、只做体积功的常见条件下，反应热与焓变相联系。</div><div class="box soft tight"><b>2.3 只记三条主线</b><br>v = |Δc| / Δt；不同物质浓度变化速率之比等于其化学计量数之比；速率改变要找温度、浓度、接触面积、催化剂等真正原因。</div></div>
+<div class="q"><div class="qhead">01 <span class="tag new">预测 · 能量图</span> 反应物总能量高于生成物</div><p class="qbody">某反应的反应物、生成物能量分别为150 kJ、70 kJ（按该反应式所对应的反应进度计）。判断吸热或放热，写出能量变化数值，并说明反应过程体系与环境的热交换方向。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">02 <span class="tag old">旧卷Q3改编·选做</span> 先数键，再判断热效应</div><p class="qbody">【可能涉及1.2的数值计算；若教师严格限定1.1，仅做定性解释】H₂(g) + Cl₂(g) → 2HCl(g)。已知键能 E(H—H)=436、E(Cl—Cl)=243、E(H—Cl)=431 kJ·mol⁻¹。由键能估算该反应的ΔH（按反应式），写出计算的两步。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">03 <span class="tag old">旧卷Q12/Q22题型改编</span> 平均速率</div><p class="qbody">2NO(g) + O₂(g) → 2NO₂(g)。恒容容器内2 min，c(NO)由0.80降到0.56 mol·L⁻¹。分别求以NO、O₂表示的平均反应速率，并写出速率之比。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">04 <span class="tag old">旧卷Q9题型改编</span> 条件与有效碰撞</div><p class="qbody">判断下列操作是否通常能加快相应反应速率，并写理由：①升高温度；②在恒温恒容的气体反应容器中充入少量氩气；③将同质量块状锌改为锌粒与稀盐酸反应；④加入合适催化剂。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">05 <span class="tag new">预测 · 实验设计</span> 只改一个变量</div><p class="qbody">要比较温度对Na₂S₂O₃与稀硫酸反应速率的影响（以出现相同浑浊程度所需时间衡量），应保持哪些条件相同？如果温度升高、所需时间缩短，能够得出什么结论？</p><div class="write double"></div></div>
+<div class="note">审题提醒：<b>速率题</b>不等于<b>化学平衡移动题</b>；本次2.2未列入考试范围，旧卷有关K、Q、平衡图像的部分不直接搬来。</div>
+<div class="footer"><span>旧卷题型来自先前学校试卷的考点总结</span><span>02 / 07</span></div></section>
+
+<section class="sheet"><div class="header"><span class="kicker">3.2 弱电解质的电离平衡</span><span class="page-num">03 / 07</span></div>
+<h2>第2组 · 把“方向、程度、浓度”分开</h2>
+<div class="box soft tight"><b>用一个模型解大多数题：</b><div class="formula">CH₃COOH ⇌ H⁺ + CH₃COO⁻　　Kₐ = c(H⁺)·c(CH₃COO⁻) / c(CH₃COOH)</div>
+<p>① 弱电解质在水中部分电离，存在动态平衡。② Kₐ在温度一定时为定值；Kₐ越大，通常酸性越强（相同条件下比较）。③ 同离子抑制电离；消耗电离产生的离子促进电离。④ <b>稀释通常使电离程度升高，但各离子的浓度不一定升高。</b></p></div>
+<h3>解题程序（写在草稿最上面）</h3><div class="alg tight"><div><b>1</b>写平衡：谁电离？生成哪些离子？</div><div><b>2</b>找扰动：加水、加酸、加盐、加碱、升温？</div><div><b>3</b>判断平衡方向、电离程度、各粒子浓度——分别判断，不要一口气得结论。</div></div>
+<hr>
+<div class="q"><div class="qhead">06 <span class="tag new">预测 · 基础辨析</span> 强、弱电解质</div><p class="qbody">下列说法中正确的有哪几项？并改正错误说法。<br>①强电解质溶液一定比弱电解质溶液导电能力强。<br>②CH₃COOH是弱电解质，因为它在水中部分电离。<br>③难溶于水的盐一定是弱电解质。<br>④同温、同物质的量浓度下，HCl溶液中的离子浓度一般高于CH₃COOH溶液。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">07 <span class="tag new">预测 · 变化比较</span> 一张表处理四种扰动</div><p class="qbody">对一定浓度的CH₃COOH溶液，在温度不变时分别：A. 加入少量CH₃COONa；B. 加水稀释；C. 加入少量NaOH；D. 加入少量HCl。分别判断电离平衡的移动方向；并回答哪一种操作通常使电离程度增大、但c(H⁺)降低。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">08 <span class="tag new">预测 · Kₐ辨析</span> 不要把“常数”理解成“浓度”</div><p class="qbody">25 ℃下，HA、HB两种一元弱酸的Kₐ分别为1.8×10⁻⁵、1.8×10⁻⁴。①同温、同起始浓度下哪种酸电离程度更大？②将HA溶液稀释10倍，Kₐ是否改变？③能否断言HB的电离程度恰好是HA的10倍？</p><div class="write double"></div></div>
+<h3>三种高频偷换概念</h3><div class="grid2 tight"><div class="box warm"><b>电离平衡向右 ≠ c(H⁺)必增</b><br>稀释后电离程度增大，但总体被稀释。</div><div class="box warm"><b>Kₐ不变 ≠ 平衡不移动</b><br>温度不变时，改变浓度仍可使平衡移动。</div></div>
+<div class="footer"><span>此页为预测练习，未冒称学校原题</span><span>03 / 07</span></div></section>
+
+<section class="sheet"><div class="header"><span class="kicker">3.3（一）酸碱中和滴定</span><span class="page-num">04 / 07</span></div>
+<h2>第3组 · 滴定是最值得防“粗心失分”的实验</h2>
+<div class="box soft tight"><b>区分两个容易混淆的实验：</b><p><b>中和热测量</b>：测温度变化，算放出热量，属于1.2。<b>酸碱中和滴定</b>：用已知浓度的标准酸/碱，测未知浓度，属于3.3。</p>
+<div class="formula">一元强酸与一元强碱：c(酸)·V(酸) = c(碱)·V(碱)</div><p>一般情形必须先按<b>反应方程式的化学计量关系</b>算，不能无条件套1∶1。体积单位统一。</p></div>
+<h3>实验题固定阅读路线</h3><div class="alg tight"><div><b>1</b>确认已知、未知：标准液在哪个滴定管？待测液在哪个容器？</div><div><b>2</b>确认操作：洗涤 → 润洗滴定管 → 排气泡 → 调液面 → 读数 → 滴定。</div><div><b>3</b>确认终点：指示剂颜色变化持续约半分钟；不要把终点误写成“pH恰好等于7”。</div><div><b>4</b>误差先问：标准液体积读数偏大还是偏小？再代公式判断。</div></div>
+<hr>
+<div class="q"><div class="qhead">09 <span class="tag new">预测 · 滴定计算</span> 先确定谁在滴定管</div><p class="qbody">用0.1000 mol·L⁻¹的标准盐酸滴定20.00 mL未知浓度NaOH溶液，盐酸消耗24.30 mL。求NaOH的物质的量浓度（保留4位有效数字）。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">10 <span class="tag new">预测 · 偏差判断</span> 高命中率题型</div><p class="qbody">沿用第09题，逐项判断测得NaOH浓度“偏高/偏低/不变”并解释：<br>①盛放标准盐酸的滴定管只用蒸馏水洗，未以盐酸润洗；<br>②滴定前滴定管尖嘴有气泡，滴定后气泡消失；<br>③在滴定前，已经量入锥形瓶的NaOH溶液不慎溅出少量；<br>④锥形瓶仅经蒸馏水洗净，内壁残留几滴水；<br>⑤锥形瓶用待测NaOH溶液润洗后再量取20.00 mL待测液。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">11 <span class="tag new">预测 · 操作与终点</span> 指示剂与读数</div><p class="qbody">仍以盐酸滴定NaOH，并在锥形瓶内加酚酞。①滴定过程中锥形瓶内颜色怎样变化才算到达终点？②为什么只应加入少量指示剂？③为什么读数时视线应与凹液面最低处保持水平？</p><div class="write double"></div></div>
+<div class="note">实验误差分析可以迁移到不同情境。这次请留意<b>滴定管润洗、气泡、读数和终点判断</b>。</div>
+<div class="footer"><span>每个“偏高/偏低”答案必须写出原因</span><span>04 / 07</span></div></section>
+
+<section class="sheet"><div class="header"><span class="kicker">3.3（二）盐类水解</span><span class="page-num">05 / 07</span></div>
+<h2>第4组 · 盐类水解是“电离平衡”的迁移题</h2>
+<div class="box soft tight"><b>从盐中的离子出发，而不是看到“盐”就猜酸碱性：</b><div class="formula">CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻</div>
+<div class="formula">NH₄⁺ + H₂O ⇌ NH₃·H₂O + H⁺</div><p>弱酸根水解常使溶液显碱性；弱碱阳离子水解常使溶液显酸性。强酸强碱形成的常见盐一般不发生显著水解。</p></div>
+<div class="q"><div class="qhead">12 <span class="tag new">预测 · 盐分类</span> 先分清酸、碱来源</div><p class="qbody">分别判断CH₃COONa、NH₄Cl、NaCl、Na₂CO₃、FeCl₃水溶液通常呈酸性、碱性还是中性。任选其中两种，写出水解离子方程式。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">13 <span class="tag new">预测 · 守恒与排序</span> 做前先写平衡</div><p class="qbody">在25 ℃、0.10 mol·L⁻¹的CH₃COONa溶液中：<br>①写出电荷守恒式；②写出醋酸根相关的物料守恒式；③按浓度从大到小排列 Na⁺、CH₃COO⁻、OH⁻、H⁺四种离子。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">14 <span class="tag new">预测 · 水解条件</span> 看“程度”和“浓度”</div><p class="qbody">将一定浓度的CH₃COONa溶液用水稀释，分析其水解程度如何变化；为什么不能凭“水解程度增大”就断言c(OH⁻)一定增大？</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">15 <span class="tag new">预测 · 实验应用</span> 配制FeCl₃溶液</div><p class="qbody">配制FeCl₃溶液时，常先用少量稀盐酸溶解FeCl₃，再加水稀释至所需体积。解释这样做的原因，并写出Fe³⁺水解的一种简化离子方程式。</p><div class="write double"></div></div>
+<div class="q"><div class="qhead">16 <span class="tag new">预测 · 综合判断</span> 中和 ≠ 中性</div><p class="qbody">等物质的量的CH₃COOH和NaOH充分反应，得到的主要溶质是什么？溶液通常呈酸性、碱性还是中性？解释其微观原因。</p><div class="write double"></div></div>
+<div class="note"><b>不要死记排序：</b>先写盐的解离，再写谁水解，然后套电荷守恒、物料守恒。复杂混合液问题若超出老师所教内容，先守住基础分。</div>
+<div class="footer"><span>先写微粒与平衡，再进行大小判断</span><span>05 / 07</span></div></section>
+
+<section class="sheet"><div class="header"><span class="kicker">学生答案核对 · 1–8</span><span class="page-num">06 / 07</span></div>
+<h2>参考答案（上）</h2>
+<div class="answer"><b>01 · 放热</b><p>ΔH = E(生成物) − E(反应物) = 70 − 150 = <b>−80 kJ</b>（以题设反应进度计）。体系向环境放出热量。易错：把“放出80 kJ”误写成ΔH=+80 kJ。</p></div>
+<div class="answer"><b>02 · ΔH ≈ −183 kJ·mol⁻¹（按该反应式）</b><p>断键吸收：436 + 243 = 679 kJ；成键释放：2×431 = 862 kJ。<b>ΔH ≈ 679 − 862 = −183 kJ·mol⁻¹</b>。易错：忘记新形成的是<b>两条</b>H—Cl键。</p></div>
+<div class="answer"><b>03 · v(NO)=0.12；v(O₂)=0.060 mol·L⁻¹·min⁻¹</b><p>v(NO)=(0.80−0.56)/2=0.12；依反应系数2∶1，v(NO):v(O₂)=2:1。易错：NO减少0.24 mol·L⁻¹不是O₂也减少0.24。</p></div>
+<div class="answer"><b>04 · ①能 ②不能（一般）③能 ④能</b><p>①升温使更多碰撞具有足够能量，通常加快反应；②恒温恒容加惰性气体不改变反应气体浓度，通常不改变其速率；③锌的接触面积增大；④合适催化剂降低活化能，增加有效碰撞比例。</p></div>
+<div class="answer"><b>05 · 控制变量</b><p>两组实验应使用相同体积、浓度的反应物，保持混合总体积、容器及判定浑浊程度的标准等一致，只改变温度；温度升高使出现同等浑浊所需时间缩短，说明该条件下反应速率加快。易错：同时改变温度和浓度，却把变化归因于温度。</p></div>
+<div class="answer"><b>06 · ②④正确（注意④的比较条件）</b><p>①错误：导电能力还受浓度、离子迁移率等影响，不能只看“强/弱”。②正确。③错误：溶解度与溶解部分的电离程度不是一回事，难溶盐仍可能是强电解质。④同温同浓度下强酸HCl完全电离，而弱酸CH₃COOH部分电离，通常离子浓度更高。</p></div>
+<div class="answer"><b>07 · A左移，B右移，C右移，D左移</b><p>A加醋酸根，同离子效应；B稀释促进弱酸电离；C消耗H⁺，促进电离；D增加H⁺，抑制电离。<b>B</b>通常出现“电离程度上升而c(H⁺)下降”。<span class="small muted">提示：C、D同时涉及中和/加入离子的过程，判断的是醋酸电离反应的响应。</span></p></div>
+<div class="answer"><b>08 · HB更强；Kₐ不变；不能断言10倍</b><p>同温同浓度，HB的Kₐ较大，电离程度更大；稀释不改变温度，Kₐ不变；Kₐ比值10不等于电离度比值10。易错：把平衡常数当成电离度，或把稀释对Kₐ的影响猜成“减小”。</p></div>
+<h3>给孩子的检查表</h3><div class="box warm tight"><b>每一题最后10秒：</b>是否漏了计量数？数值有没有单位？“平衡右移”和“浓度增大”是不是混为一谈？实验是否只改变一个变量？</div>
+<div class="footer"><span>评分以推理链和单位为重，不只看结果</span><span>06 / 07</span></div></section>
+
+<section class="sheet"><div class="header"><span class="kicker">学生答案核对 · 9–16</span><span class="page-num">07 / 07</span></div>
+<h2>参考答案（下）</h2>
+<div class="answer"><b>09 · c(NaOH)=0.1215 mol·L⁻¹</b><p>HCl + NaOH → NaCl + H₂O；c(NaOH)=0.1000×24.30/20.00=0.1215 mol·L⁻¹。</p></div>
+<div class="answer"><b>10 · ①偏高 ②偏高 ③偏低 ④不变 ⑤偏高</b><p>①滴定管中残留水稀释盐酸，所需盐酸体积增大。②尖嘴气泡消失使读数体积包含填充尖嘴的液体，计入的标准液体积偏大。③部分待测NaOH损失，所需盐酸体积变小。④锥形瓶中的水不改变NaOH的物质的量。⑤锥形瓶残留额外NaOH，使所需盐酸体积偏大。<b>判断路径：实际反应的碱量 → 所耗酸体积 → 计算结果。</b></p></div>
+<div class="answer"><b>11 · 红色/粉红色褪去且约30秒不恢复</b><p>此处NaOH在锥形瓶，加入酚酞显粉红；以标准盐酸滴定至刚好无色。指示剂少量即可观察终点，避免对待测体系造成额外影响。读数时平视凹液面最低处，避免视差。</p></div>
+<div class="answer"><b>12 · 碱、酸、中、碱、酸</b><p>CH₃COONa碱性；NH₄Cl酸性；NaCl近中性；Na₂CO₃碱性；FeCl₃酸性。示例：CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻；NH₄⁺ + H₂O ⇌ NH₃·H₂O + H⁺。<span class="small muted">写其他合理的水解反应亦可。</span></p></div>
+<div class="answer"><b>13 · 守恒与排序</b><p>电荷：<b>c(Na⁺)+c(H⁺)=c(CH₃COO⁻)+c(OH⁻)</b>。<br>物料：<b>c(Na⁺)=c(CH₃COO⁻)+c(CH₃COOH)</b>。<br>浓度：<b>c(Na⁺) &gt; c(CH₃COO⁻) &gt; c(OH⁻) &gt; c(H⁺)</b>。</p></div>
+<div class="answer"><b>14 · 水解程度通常增大，但c(OH⁻)不由此推出增大</b><p>稀释一般促进盐类离子的水解（比例增大），但同时总体积增大、各物种浓度降低。题目若问“程度”还是“浓度”，必须分别推理。</p></div>
+<div class="answer"><b>15 · 抑制Fe³⁺水解</b><p>Fe³⁺ + H₂O ⇌ FeOH²⁺ + H⁺（可用简化表示）。预先加少量稀盐酸增加H⁺，抑制Fe³⁺水解，避免生成难溶氢氧化物造成浑浊。易错：把盐酸写成“催化剂”。</p></div>
+<div class="answer"><b>16 · 主要溶质CH₃COONa；通常呈碱性</b><p>醋酸与NaOH完全中和后形成醋酸钠，CH₃COO⁻发生水解生成OH⁻，所以通常显碱性。<b>“酸碱恰好反应完”并不意味着最终溶液必呈中性。</b></p></div>
+<h3>阅卷诊断：不是所有错题都叫“不会”</h3>
+<div class="box soft tight"><b>按错因记录，不按章节重复刷：</b>□ 概念边界（1.1/1.2、3.1/3.3）　□ 没列方程式　□ 漏计量系数/单位　□ 未控制变量　□ 只写结论没解释　□ 未读完选项<br><span class="muted">如果15–16题错得多，应优先补“微粒—平衡—现象”因果链；如果9–11题错得多，优先重做一次纸上滴定流程。</span></div>
+<div class="footer"><span>核对后把错题归类，第二轮只重做错因对应的题</span><span>07 / 07</span></div></section>
+</body></html>
